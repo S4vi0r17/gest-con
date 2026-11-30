@@ -18,14 +18,8 @@ Minimalista pero robusto.
 
 ## Stack fijado
 
-| Pieza | Elección |
-|---|---|
-| Backend | Python + FastAPI |
-| Base de datos | PostgreSQL 16 + pgvector (Docker Compose): relacional y vectorial en una sola base |
-| Embeddings | BGE-M3 local |
-| LLM | Groq, `qwen/qwen3-32b` (gratis), cliente compatible con OpenAI |
-| Frontend | Svelte 5 + Vite + Tailwind. SPA; sin SvelteKit salvo que simplifique algo; sin librerías pesadas |
-| Mockups navegables | Los hace el equipo en Excalidraw, fuera del código (ver [mockups](mockups.md)) |
+Python + FastAPI, PostgreSQL 16 + pgvector, BGE-M3 local, Groq con `qwen/qwen3-32b` y Svelte 5. Detalle en [stack](stack.md).
+Los mockups los hace el equipo en Excalidraw, fuera del código ([mockups](mockups.md)).
 
 ## Funciones incluidas
 

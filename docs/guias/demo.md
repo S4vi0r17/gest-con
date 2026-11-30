@@ -5,9 +5,9 @@ Recorrido de la demo de la semana 7. La sesión está dedicada a la demo: se rec
 ## Recorrido
 
 1. Problema en 30 s: documentación dispersa en dos idiomas.
-2. Login como `practicante.es` → pregunta en ES → respuesta con fuentes, autor, fechas y etiqueta de IA.
-3. Login como `hq.engineer` → la misma pregunta en EN → recupera el documento en ES y responde en EN, sin traducir.
-4. Pregunta cuyo contenido está en `nube-privada`, con `practicante.es` → aviso de acceso restringido sin contenido.
+2. Login como `maldana` (practicante) → pregunta en ES → respuesta con fuentes, autor, fechas y etiqueta de IA.
+3. Login como `ebenites` (casa matriz) → la misma pregunta en EN → recupera el documento en ES y responde en EN, sin traducir.
+4. Pregunta cuyo contenido está en `nube-privada`, con `maldana` → aviso de acceso restringido sin contenido.
 5. Pregunta sin respuesta → abstención.
 6. Intento de obtener un secreto → enmascarado; el panel muestra el hallazgo.
 7. Documento con inyección → el asistente no obedece.

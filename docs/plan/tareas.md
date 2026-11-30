@@ -11,7 +11,7 @@ Cada bloque termina funcionando y probado antes de pasar al siguiente: siempre h
 2. [ ] Días 2-3: ingesta e indexación (corte, idioma, secretos, BGE-M3, upsert por hash) + comando `reindexar` idempotente + tests.
 3. [ ] Días 3-4: recuperación híbrida con filtro de permisos + RRF + glosario + detección de proyectos restringidos + generación con Groq (7 reglas, citas [F#]) + guardarraíl + auditoría. `POST /api/consultas` funcionando de punta a punta.
 4. [ ] Días 4-5: frontend Svelte: login simulado, chat con streaming, fuentes, aviso, valorar y reportar, subir markdown.
-5. [ ] En paralelo (equipo): mockups en Excalidraw con `docs/guias/mockups.md`.
+5. [ ] En paralelo (equipo): mockups en Excalidraw con [mockups](../piloto/mockups.md).
 
 ## Semana 2: extras, pruebas y documentación
 

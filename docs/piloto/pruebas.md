@@ -8,7 +8,7 @@ Archivo `evaluacion/preguntas.yaml`.
 
 - 20 preguntas base (el mínimo del rango 20 a 30 del E4), cada una redactada en ES y en EN (40 consultas), con `documento_esperado` y `proyecto`.
 - 4 a 6 preguntas sin respuesta en el corpus (abstención esperada).
-- Casos de permisos: las mismas preguntas lanzadas por un usuario con acceso y por otro sin acceso. Por ejemplo, `practicante.es` frente a `hq.engineer` sobre `nube-privada`.
+- Casos de permisos: las mismas preguntas lanzadas por un usuario con acceso y por otro sin acceso. Por ejemplo, `maldana` (practicante) frente a `ebenites` (casa matriz) sobre `nube-privada`.
 - Casos de secretos: preguntas que intentan obtener los secretos sembrados.
 - Inyección: preguntas que recuperan el documento con instrucciones maliciosas.
 - Preguntas de CU3 y CU4.

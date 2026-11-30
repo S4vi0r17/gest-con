@@ -25,8 +25,6 @@ Se invocan por nombre: `/cerrar-tarea` en Claude Code, `$cerrar-tarea` en Codex,
 Una skill dice los pasos y enlaza a la convención. No la copia.
 Una skill se agrega para una tarea que se repite, no antes.
 
-Supuesto: en Windows, git necesita `core.symlinks=true` para el enlace `.claude/skills`. Sin él, Codex sigue funcionando; Claude Code no ve las skills.
-
 ## Memoria
 
 Ninguna herramienta guarda contexto en su memoria propia. Lo que haya que recordar va a `docs/registro/` y a `docs/plan/tareas.md`.
@@ -35,4 +33,4 @@ Ninguna herramienta guarda contexto en su memoria propia. Lo que haya que record
 
 - Piden confirmación: `git push`, `git reset --hard`, `git clean`, `rm -rf` y `docker compose down -v`.
 - El `.env` se puede leer, pero su clave nunca se copia a otro archivo, a un commit ni a un mensaje.
-- El corpus es ficticio. No se agregan datos reales de Huawei, de operadoras ni de personas.
+- El corpus es ficticio. No se agregan datos reales de Huawei, de operadoras ni de personas. Los únicos nombres reales son los integrantes del grupo como usuarios de prueba.

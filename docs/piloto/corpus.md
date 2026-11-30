@@ -7,7 +7,7 @@ Los datos de prueba: los markdown ficticios y los usuarios simulados de GitLab.
 100 % ficticio.
 
 - Unos 18 a 25 markdown realistas pero inventados.
-- Sin nombres reales de operadoras, clientes ni personas, y sin datos de Huawei.
+- Sin nombres reales de operadoras, clientes ni personas, y sin datos de Huawei. Los autores de los documentos también son ficticios.
 
 ### Distribución
 
@@ -33,13 +33,15 @@ Los datos de prueba: los markdown ficticios y los usuarios simulados de GitLab.
 
 ## Usuarios y permisos simulados
 
-| Usuario | Rol | Proyectos | Idioma |
-|---|---|---|---|
-| `practicante.es` | Practicante | big-data | ES |
-| `ingeniero.bd` | Ingeniero | big-data, almacenamiento | ES |
-| `hq.engineer` | Casa matriz | big-data, almacenamiento, nube-privada | EN |
-| `gestor.pm` | Gestor de proyecto | big-data | ES |
-| `admin.gc` | Administrador del conocimiento | todos + panel | ES |
+Los usuarios de prueba son los integrantes del grupo, con un rol asignado en orden alfabético.
+
+| Usuario | Integrante | Rol | Proyectos | Idioma |
+|---|---|---|---|---|
+| `maldana` | Mauricio Aldana | Practicante | big-data | ES |
+| `hasencios` | Herberth Asencios | Ingeniero | big-data, almacenamiento | ES |
+| `ebenites` | Eder Benites | Casa matriz | big-data, almacenamiento, nube-privada | EN |
+| `hcampos` | Henry Campos | Gestor de proyecto | big-data | ES |
+| `wvaldiviezo` | Wisner Valdiviezo | Administrador del conocimiento | todos + panel | ES |
 
 - Los permisos viven en `corpus/gitlab.yaml`, que lee `MockGitLab` en **cada** consulta.
 - Cambiarlo en caliente demuestra D7.

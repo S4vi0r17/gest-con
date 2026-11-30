@@ -65,5 +65,5 @@ Lo que se construye.
 
 `fuentes/`: entregables anteriores. No se editan.
 
-- Entregable 4 consolidado (`.docx`): apartados 1 a 3. Manda ante una duda de diseño.
-- Entregable 5 (`.pdf`): indicadores, capital intelectual, comunidades, cultura, ética y seguridad.
+- `entregable-4.docx`: documento consolidado, apartados 1 a 3. Manda ante una duda de diseño.
+- `entregable-5.pdf`: indicadores, capital intelectual, comunidades, cultura, ética y seguridad.

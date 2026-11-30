@@ -20,5 +20,5 @@ Un término nuevo se agrega aquí antes de usarlo.
 | Hallazgo | Un secreto encontrado al indexar, ya enmascarado | `hallazgo_secreto` |
 | Reporte | Aviso de un usuario de que un documento está desactualizado | `reporte_obsoleto` |
 | Valoración | Puntaje de 1 a 5 a una respuesta | `valoracion` |
-| Usuario de prueba | Usuario simulado de GitLab: `practicante.es`, `hq.engineer`... | `usuario` |
+| Usuario de prueba | Integrante del grupo como usuario simulado de GitLab, con un rol: `maldana`, `ebenites`... | `usuario` |
 | Piloto | Esta versión académica del diseño, sobre el corpus ficticio | — |

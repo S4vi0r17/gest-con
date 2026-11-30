@@ -5,6 +5,10 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Los usuarios de prueba son los integrantes del grupo, con un rol asignado en orden alfabético.** Los autores de los documentos del corpus siguen siendo ficticios.
+  Motivo: pedido del equipo. En la demo cada integrante se reconoce en su rol.
+- **Cada archivo tiene una función: si otro lo cubre, se borra.** El stack vive solo en `stack.md`, los comandos solo en `docker.md`, y la guía de pantallas de los mockups va dentro de `piloto/mockups.md`.
+  Motivo: pedido del equipo. Una sola fuente para cada cosa.
 - **`AGENTS.md` es la guía única para Claude Code y Codex. No hay `CLAUDE.md`.**
   Motivo: pedido del equipo. Las dos herramientas leen `AGENTS.md`; una sola fuente, sin copias.
 - **La documentación se separa en archivos chicos por tema: `curso/`, `diseno/`, `piloto/`, `convenciones/`, `plan/`, `registro/` y `guias/`.**

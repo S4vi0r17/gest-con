@@ -4,32 +4,26 @@ Prototipo RAG del Entregable 6 de Gestión del Conocimiento (UNMSM, FISI, Grupo 
 Responde preguntas en español o inglés sobre documentación markdown, con citas a las fuentes y respetando los permisos de cada usuario.
 Datos 100 % ficticios.
 
-## Primera vez
+## Levantar el entorno
 
-Requiere Docker (Docker Desktop en Windows y macOS) y git. Nada más.
+Requiere Docker (Docker Desktop en Windows y macOS) y git.
 
 ```sh
+git clone <repo> && cd gest-con
 cp .env.example .env     # poner LLM_API_KEY: clave gratuita de console.groq.com
-docker compose up -d     # base de datos y API; la primera vez construye la imagen
+docker compose up -d
 ```
 
-La primera vez tarda: la imagen descarga PyTorch y el primer uso descarga BGE-M3 (≈ 2,3 GB) a `.cache/`.
+- API con Swagger: `localhost:8000/docs`.
+- PostgreSQL: `localhost:5433` (`gc` / `gc` / `asistente`).
+- La primera vez tarda: la imagen descarga PyTorch y el primer uso descarga BGE-M3 (≈ 2,3 GB).
+- Comandos del día a día en [docker.md](docs/convenciones/docker.md).
 
-## Comandos
+En Windows, activar el modo de desarrollador y clonar con enlaces simbólicos; si no, Claude Code no ve las skills:
 
-| Comando                                       | Qué hace                                               |
-| --------------------------------------------- | ------------------------------------------------------ |
-| `docker compose up -d`                        | Levanta todo. La API aplica el esquema al arrancar     |
-| `docker compose logs -f api`                  | Registros de la API                                    |
-| `docker compose exec api python -m app.cli`   | Comandos de administración                             |
-| `docker compose exec api pytest`              | Pruebas                                                |
-| `scripts/verificar.sh`                        | Formato, lint y pruebas. Debe terminar en `Todo en orden.` |
-| `docker compose down`                         | Detiene todo. Con `-v` borra también la base           |
-
-| Dirección                    | Qué es                                  |
-| ---------------------------- | --------------------------------------- |
-| `localhost:8000/docs`        | API con Swagger                         |
-| `localhost:5433`             | PostgreSQL (usuario, clave y base: `gc`, `gc`, `asistente`) |
+```sh
+git clone -c core.symlinks=true <repo>
+```
 
 ## Más
 

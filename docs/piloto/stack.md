@@ -12,7 +12,7 @@ Herramientas del piloto y variables de entorno.
 | Embeddings | `sentence-transformers` con `BAAI/bge-m3`: vectores normalizados, similitud coseno |
 | Búsqueda léxica | `tsvector` de PostgreSQL con configuración `simple` (sirve para ambos idiomas) + índice GIN |
 | Fusión | Reciprocal Rank Fusion (k = 60) |
-| Idioma | `lingua-language-detector` o `langdetect`, por fragmento |
+| Idioma | `langdetect`, por fragmento |
 | Markdown | `python-frontmatter` + corte propio por encabezados, que conserva bloques de código y tablas |
 | Secretos | Reglas regex al estilo gitleaks (claves AWS, tokens tipo `glpat-`, `password=`, claves privadas PEM, cadenas de conexión) + entropía. El hallazgo se enmascara antes del embedding |
 | LLM | SDK `openai` → Groq |
@@ -27,7 +27,4 @@ Herramientas del piloto y variables de entorno.
 
 ## Variables de entorno
 
-- `.env.example` se copia a `.env` (ignorado por git).
-- Lleva solo la clave y los parámetros del LLM, de los embeddings y de la recuperación: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_TEMPERATURE`, `EMBED_MODEL`, `EMBED_DIM`, `TOP_K_FUSION`, `TOP_K_LLM`, `UMBRAL_EVIDENCIA`, `UMBRAL_AVISO_RESTRINGIDO` y `MESES_ANTIGUEDAD`.
-- La conexión a la base (`DB_URL`) la pone `compose.yaml`.
-- El README levanta todo en Windows, macOS y Linux solo con Docker y git.
+Están en `.env.example`, que se copia a `.env`. La conexión a la base la pone `compose.yaml`.

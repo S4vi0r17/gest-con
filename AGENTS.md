@@ -16,7 +16,7 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 - [Alcance](docs/piloto/alcance.md): qué se construye y qué no. Manda sobre el resto.
 - [Contexto](docs/diseno/contexto.md): el proyecto en una página.
 - [Tareas](docs/plan/tareas.md): orden de trabajo y estado.
-- Ante una duda de diseño manda el Entregable 4 (`docs/fuentes/`). Lo que cambia en el piloto se registra como [adaptación](docs/piloto/adaptaciones.md).
+- Ante una duda de diseño manda el Entregable 4 (`docs/fuentes/entregable-4.docx`). Lo que cambia en el piloto se registra como [adaptación](docs/piloto/adaptaciones.md).
 
 ## Estructura
 
@@ -30,8 +30,8 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 | `docs/convenciones/` | Código, documentación, vocabulario, commits, Docker y agentes |
 | `docs/plan/` | `tareas.md`: orden de trabajo y estado |
 | `docs/registro/` | `bitacora.md`, `decisiones.md` y `preguntas-abiertas.md` |
-| `docs/guias/` | Para personas: guion de la demo y guía de los mockups |
-| `docs/fuentes/` | E4 (`.docx`) y E5 (`.pdf`). No se editan |
+| `docs/guias/` | Para personas: guion de la demo |
+| `docs/fuentes/` | `entregable-4.docx` y `entregable-5.pdf`. No se editan |
 | `backend/` | API. FastAPI, PostgreSQL con pgvector, BGE-M3 y Groq |
 | `frontend/` | Interfaz. Svelte 5, Vite y Tailwind |
 | `corpus/` | GitLab simulado: una carpeta por repositorio con sus markdown y `gitlab.yaml` con proyectos y usuarios. 100 % ficticio |
