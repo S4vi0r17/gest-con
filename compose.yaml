@@ -1,0 +1,45 @@
+name: asistente
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: gc
+      POSTGRES_PASSWORD: gc
+      POSTGRES_DB: asistente
+    ports:
+      # 5432 suele estar ocupado por otra instalación
+      - "5433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gc -d asistente"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: backend
+    env_file: .env
+    environment:
+      DB_URL: postgresql://gc:gc@db:5432/asistente
+      HF_HOME: /repo/.cache/huggingface
+      HOME: /tmp
+    # En Linux, lo que escribe en el repo queda a nombre del usuario y no de root
+    user: "1000:1000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/repo
+    working_dir: /repo/backend
+    command: sh -c "python -m app.cli init-db && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/salud')\""]
+      interval: 5s
+      start_period: 60s
+      retries: 30
+
+volumes:
+  postgres:

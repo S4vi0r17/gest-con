@@ -1,0 +1,21 @@
+# Variables locales: la clave del LLM no va al repo
+.env
+
+# Modelo de embeddings descargado (≈ 2,3 GB)
+.cache/
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Claude Code: configuración personal
+.claude/settings.local.json
+
+# Archivos temporales de Office
+~$*

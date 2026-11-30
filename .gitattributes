@@ -1,0 +1,7 @@
+# LF en todo: los scripts .sh y los markdown del corpus se leen igual en Windows, macOS y Linux
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary

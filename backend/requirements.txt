@@ -1,0 +1,16 @@
+# torch se instala en el Dockerfile, desde el índice de CPU
+
+fastapi[standard]~=0.165.0
+psycopg[binary]~=3.3
+pgvector~=0.5.1
+pydantic-settings~=2.16
+pyyaml~=6.0
+
+sentence-transformers~=6.3
+python-frontmatter~=1.3
+langdetect~=1.0.9
+
+openai~=3.61
+
+pytest~=9.2
+ruff~=0.17.6
