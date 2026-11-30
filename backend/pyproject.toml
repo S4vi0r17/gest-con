@@ -1,0 +1,14 @@
+# Solo configuración de herramientas. Las dependencias están en requirements.txt.
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
