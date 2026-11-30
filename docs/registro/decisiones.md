@@ -1,0 +1,31 @@
+# Decisiones
+
+Formato: fecha, decisión, motivo. Las más nuevas arriba.
+Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto/adaptaciones.md).
+
+## 2026-11-30
+
+- **`AGENTS.md` es la guía única para Claude Code y Codex. No hay `CLAUDE.md`.**
+  Motivo: pedido del equipo. Las dos herramientas leen `AGENTS.md`; una sola fuente, sin copias.
+- **La documentación se separa en archivos chicos por tema: `curso/`, `diseno/`, `piloto/`, `convenciones/`, `plan/`, `registro/` y `guias/`.**
+  Motivo: pedido del equipo. Un documento, una responsabilidad; cada tarea lee solo lo que necesita.
+- **El alcance es [alcance.md](../piloto/alcance.md): minimalista pero robusto, 12 funciones, 2 semanas.**
+  Motivo: pedido del equipo. Lo que no está ahí no se construye.
+- **Todo corre en Docker: `db` (PostgreSQL 16 + pgvector) y `api` (FastAPI); luego `web` (Svelte).**
+  Motivo: nadie instala Python ni PostgreSQL. Mismo resultado en Windows, macOS y Linux, y en la laptop de la demo.
+- **La imagen de la API lleva solo dependencias; el código llega montado desde el repo.**
+  Motivo: la API recarga al guardar sin reconstruir la imagen. El corpus y los resultados se escriben en el repo.
+- **PyTorch solo CPU.**
+  Motivo: la versión con CUDA pesa varios GB y la laptop no tiene GPU dedicada.
+- **Módulos, funciones, tablas y rutas en español, con el vocabulario del E4.**
+  Motivo: la API (3.8) y el modelo de datos (3.9) del E4 ya están en español. El informe cita tablas y rutas tal cual.
+- **SQL directo con psycopg y un solo `schema.sql`, sin ORM ni migraciones.** El esquema se aplica al arrancar la API. Si cambia una tabla que ya existe: `docker compose down -v` y reindexar.
+  Motivo: piloto de 2 semanas y datos reproducibles. Una herramienta menos que explicar.
+- **Sin tabla de etiquetas: `tipo` y `tema` son columnas del documento.**
+  Motivo: cada documento tiene un tipo y un tema. El etiquetado automático quedó fuera del alcance.
+- **Un vacío de conocimiento no tiene tabla: se calcula agrupando las respuestas sin evidencia por pregunta normalizada. El borrador sí tiene tabla.**
+  Motivo: una tabla menos y una sola fuente para "preguntas sin evidencia" (IO8).
+- **GitLab simulado = carpeta `corpus/`: una subcarpeta por repositorio y `corpus/gitlab.yaml` con proyectos y usuarios.**
+  Motivo: GitLab es la fuente de verdad del contenido y de los permisos (E4, 3.9). Agregar un proyecto es una carpeta y una entrada (RNF8).
+- **PostgreSQL publicado en el puerto 5433.**
+  Motivo: 5432 suele estar ocupado por otra instalación. Solo hace falta para ver las tablas; la API usa la red interna.
