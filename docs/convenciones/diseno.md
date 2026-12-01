@@ -74,3 +74,9 @@ node scripts/captura.mjs 'http://localhost:5173/#/preguntar' oscuro.png 390 844 
 ```
 
 Cada cambio de pantalla se revisa en 1280 × 820 y 390 × 844, en los dos temas.
+
+Con salida `.pdf`, el script imprime la página con su `@page`. Así se regenera el PDF del sistema:
+
+```sh
+node scripts/captura.mjs "file://$PWD/docs/identidad/sistema.html" docs/identidad/sistema.pdf --esperar 2500 --js 'document.documentElement.dataset.theme="dark"'
+```

@@ -33,6 +33,7 @@ Una línea por avance. Lo más nuevo arriba.
   - Stack modernizado: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7, Node 26 LTS. Todo verificado.
   - Páginas de direcciones y paletas borradas: queda solo el sistema elegido.
   - Frontend pasado al sistema: shadcn-svelte (Button, Checkbox, Label, Skeleton), tokens de `app.css`, tema claro, oscuro y del sistema, Bricolage Grotesque, Figtree y Geist Mono, y animaciones con `@starting-style`, `linear()` y View Transitions. Tokens comparados con la página del sistema: 23 de 23 primitivos y todos los semánticos iguales.
+  - PDF del sistema en `identidad/sistema.pdf`: 8 hojas, en oscuro con copias de celular y web en claro, revisadas en hoja de contactos. `captura.mjs` ahora también saca PDF.
   - Capturas revisadas: computador en claro con respuesta real, computador en oscuro con aviso y abstención, celular con el login y con un error al subir en oscuro. Corregidos: casilla sin relleno, cabecera del celular y fondo del login.
-- Prompts del ícono en `identidad/prompts-icono.md`: el § con la mitad de abajo en rosa, sobre grafito. Tres prompts: a sangre, con ficha y capa para iOS 26 y Android. Falta: generar y elegir; luego vectorizar y armar todos los tamaños con un script de marca.
-- Después del rediseño: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6), mockups y pruebas piloto.
+- Prompts del ícono en `identidad/prompts-icono.md`. Se descartó el § por genérico. Dos conceptos propios del proyecto: Convergencia (repositorios que se unen en un nodo rosa, uno ámbar sin acceso) y Línea citada. Falta: generar y elegir; luego vectorizar y armar todos los tamaños con un script de marca.
+- Rediseño terminado. Próximo paso: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6) con el sistema nuevo; después mockups y pruebas piloto.

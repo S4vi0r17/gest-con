@@ -1,28 +1,39 @@
 # Prompts del ícono
 
-Para generar el ícono del asistente con IA. Sale del [sistema Grafito y rosa](sistema.html) y del [brief](brief.md).
+Para generar el ícono del asistente con IA. Sale del [sistema Grafito y rosa](sistema.html), del [brief](brief.md) y del [contexto](../diseno/contexto.md).
 Con la imagen elegida se arman todos los tamaños para web y celular, como en los repos de LagartoSoft y Barrabás.
 
 ## Qué representa
 
-- **§, el signo de sección.** Ya es la marca de la interfaz. Dice lo que hace el producto: cada respuesta apunta a la sección exacta de un markdown de GitLab.
-- **La mitad de abajo en rosa.** Es el fragmento citado: el resaltado de la interfaz cuando se toca F1.
-- **La esquina corta.** La firma del sistema: un cuadro redondeado con una esquina menos curva, abajo a la izquierda.
-- **Grafito de fondo.** El tema oscuro y el color principal.
+Lo que solo tiene este proyecto:
+
+- **Muchos repositorios, un punto de consulta.** La documentación está repartida en los repositorios de GitLab; el asistente la junta en una respuesta.
+- **Solo lo que puedes leer.** Si hay algo relevante en un proyecto sin acceso, avisa sin mostrarlo. En la interfaz ese aviso es ámbar.
+- **La fuente exacta.** Cada respuesta cita el documento y la sección de donde sale.
+- **Red de telecomunicaciones.** El área opera nodos y señales: la línea y el nodo son su lenguaje.
 
 Lo que no lleva, por el brief: robot, burbuja de chat, destellos de «IA», degradado violeta a azul, libros, cerebros ni lupas.
+
+Se descartó el §: es un signo genérico, de leyes y normas, y en la prueba se leía como una S o un 8.
+
+## Conceptos
+
+| Concepto | Qué se ve | Qué dice |
+|---|---|---|
+| **Convergencia** (recomendado) | Tres ramas que bajan y se unen en un nodo rosa. Una de las tres, ámbar y punteada | Varios repositorios dan una respuesta; uno no se muestra porque no tienes acceso |
+| **Línea citada** | Un bloque de líneas de texto; una sola en rosa, con un nodo en su extremo | La respuesta sale de esa línea exacta |
 
 ## Colores
 
 | Nombre | Hex | Uso en el ícono |
 |---|---|---|
 | Grafito 950 | `#111012` | Fondo |
-| Grafito 800 | `#232226` | Profundidad suave del fondo |
-| Tiza 50 | `#F7F5F7` | Mitad de arriba del § |
-| Rosa 500 | `#F83894` | Mitad de abajo del § y la ficha |
-| Rosa 700 | `#A4045C` | Sombra del rosa, si hace falta |
+| Tiza 50 | `#F7F5F7` | Ramas y líneas |
+| Rosa 500 | `#F83894` | El nodo y la línea citada |
+| Ámbar 300 | `#F5D389` | La rama sin acceso |
 
 Los valores salen de los tokens OKLCH de `sistema.html`.
+Forma de la dirección Expresiva: trazos gruesos, puntas redondas, curvas amplias.
 
 ## Cómo usarlos
 
@@ -30,40 +41,38 @@ Los valores salen de los tokens OKLCH de `sistema.html`.
 - Un prompt por conversación. Generar 2 o 3 veces cada uno.
 - Prompts en inglés: los generadores responden mejor.
 - Fondo para recortar: verde `#00FF00`, no magenta. El magenta se confunde con el rosa de la marca.
-- Si el § se deforma, responder: `Keep the section sign § correct: two stacked S-shaped loops that interlock in the middle, like the glyph in a font.`
 
-## 1. Ícono a sangre
-
-El principal. Plano, para vectorizarlo después.
+## 1. Convergencia
 
 ```
-Design a premium app icon for an internal knowledge assistant that answers questions from technical documentation and always cites the exact section it comes from.
+Design a premium app icon for an internal knowledge assistant. It reads the technical documentation spread across many separate code repositories and turns it into one answer, using only the repositories the person is allowed to read.
 
-The symbol is the section sign §, drawn as a heavy, slightly condensed modern grotesque glyph, like Bricolage Grotesque ExtraBold: confident, slightly quirky curves, flat terminals. It must be a correct § with two interlocking S-shaped loops.
-
-Color split: the upper loop is chalk white #F7F5F7, the lower loop is electric pink #F83894, as if the lower half were highlighted as a citation. The split is a clean horizontal cut at the middle of the glyph.
+The symbol: three thick lines with fully rounded ends start at the top of the icon, evenly spaced, and flow down with smooth wide curves until they merge into a single filled circle near the bottom, like branches merging in a version-control graph or links reaching a network node.
+- The left and right lines are chalk white #F7F5F7.
+- The middle line is amber #F5D389 and dashed with rounded dashes: a source that exists but is not shown.
+- The merge node is a filled electric pink #F83894 circle, clearly larger than the line width.
+All lines share the same thick stroke, about 7% of the icon width. Geometric, bold, friendly, like Material 3 Expressive.
 
 Background: flat graphite #111012, edge to edge.
 
-Completely flat vector style: no gradients, no glow, no shadows, no texture, no 3D, no outlines. Big simple shapes that read at 16x16 pixels.
-Square image filled edge to edge with the background: no rounded corners, no frame, no margin. The § centered, about 60% of the height. 1024x1024. No text, no other symbols.
+Completely flat vector style: no gradients, no glow, no shadows, no texture, no 3D, no outlines. Few big shapes that still read at 32x32 pixels.
+Square image filled edge to edge with the background: no rounded corners, no frame, no margin. The symbol centered, filling about 60% of the height. 1024x1024. No text, no letters, no robot, no chat bubble, no sparkles, no book, no brain, no magnifying glass.
 ```
 
-## 2. Ícono con ficha
-
-Variante con la firma del sistema. Más reconocible en tamaños chicos.
+## 2. Línea citada
 
 ```
-Design a premium app icon for an internal knowledge assistant that cites the exact section of a document in every answer.
+Design a premium app icon for an internal knowledge assistant that answers from technical documentation and always points to the exact line its answer comes from.
+
+The symbol: four thick horizontal bars with fully rounded ends, stacked like lines of text in a document, left aligned, with slightly different lengths.
+- Three bars are chalk white #F7F5F7.
+- The third bar is electric pink #F83894 and is the longest: it continues to the right and ends in a filled pink circle, like a cited line connected to a node.
+All bars share the same thickness, about 8% of the icon width, with generous equal gaps. Geometric, bold, friendly, like Material 3 Expressive.
 
 Background: flat graphite #111012, edge to edge.
 
-In the center, an electric pink #F83894 tile: a rounded square with three large rounded corners and one noticeably tighter corner at the bottom left (radius about one third of the others). The tile takes about 62% of the icon width.
-
-On the tile, the section sign § in graphite #111012, drawn as a heavy, slightly condensed modern grotesque glyph, like Bricolage Grotesque ExtraBold, filling about 70% of the tile height. It must be a correct § with two interlocking S-shaped loops.
-
-Completely flat vector style: no gradients, no glow, no shadows, no texture, no 3D, no outlines. Must read at 16x16 pixels.
-Square image filled edge to edge with the background: no rounded corners on the image, no frame, no margin. 1024x1024. No text.
+Completely flat vector style: no gradients, no glow, no shadows, no texture, no 3D, no outlines. Few big shapes that still read at 32x32 pixels.
+Square image filled edge to edge with the background: no rounded corners, no frame, no margin. The symbol centered, filling about 60% of the width. 1024x1024. No text, no letters, no robot, no chat bubble, no sparkles, no book, no brain, no magnifying glass.
 ```
 
 ## 3. Capa para iOS 26 y Android
@@ -74,7 +83,7 @@ Adjuntar la imagen elegida del 1 o del 2.
 ```
 The attached image is our final app icon. Recreate only its foreground symbol as a flat layer for an iOS 26 Liquid Glass icon.
 
-Do not redraw or restyle it. Keep the exact shape, proportions and colors of the symbol. Remove the graphite background.
+Do not redraw or restyle it. Keep the exact shapes, proportions and colors of the symbol. Remove the graphite background.
 
 Completely flat colors: no gradients, no shading, no highlights, no glow, no outlines.
 Plain solid green #00FF00 background, edge to edge, with no green reflected on the symbol.
@@ -89,4 +98,4 @@ Con la imagen elegida, el agente la vectoriza a SVG y arma todos los tamaños co
 - Celular: capa de iOS 26, Android adaptativo (fondo, frente y monocromo de 432) y pantalla de carga.
 - Variantes: claro y oscuro, una tinta con `currentColor`, avatar social e imagen de vista previa de 1200 × 630.
 
-El § es una letra: también puede salir directo de Bricolage Grotesque, pasado a trazos. Queda exacto y sin vectorizar.
+Los dos conceptos son formas geométricas simples: también se pueden dibujar directo en SVG, sin IA, y quedan exactos.

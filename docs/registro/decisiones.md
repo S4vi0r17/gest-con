@@ -5,6 +5,8 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **El ícono no usa el §.**
+  Motivo: pedido del equipo. Es un signo genérico, de leyes y normas, y no representa al proyecto. El ícono sale de lo propio: varios repositorios, una respuesta, solo lo que se puede leer.
 - **Frontend con el sistema Grafito y rosa sobre shadcn-svelte 1.8 (bits-ui 2), `mode-watcher` y animaciones solo con CSS.**
   Motivo: tokens semánticos con los nombres de shadcn y componentes accesibles ya resueltos; el movimiento con `@starting-style`, `linear()` y View Transitions no suma librerías.
 - **Solo cuatro componentes de shadcn (Button, Checkbox, Label, Skeleton); lo propio del asistente se arma con los tokens.**

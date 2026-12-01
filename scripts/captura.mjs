@@ -1,5 +1,5 @@
-// Captura una pantalla con Chrome sin ventana: para revisar el diseño y para las evidencias del informe.
-// Uso: node scripts/captura.mjs <url> <salida.png> [ancho] [alto] [--usuario maldana] [--js "código"] [--esperar ms]
+// Captura una pantalla con Chrome sin ventana: PNG para revisar el diseño y las evidencias, PDF para presentar.
+// Uso: node scripts/captura.mjs <url> <salida.png|salida.pdf> [ancho] [alto] [--usuario maldana] [--js "código"] [--esperar ms]
 // --usuario entra con ese usuario de prueba. --js corre en la página antes de capturar (puede ser async).
 // Requiere Node 22 o más y google-chrome-stable (o el Chrome que diga la variable CHROME).
 import { spawn } from 'node:child_process';
@@ -65,13 +65,19 @@ try {
   if (codigo) await evaluar(enviar, `(async () => { ${codigo} })()`);
   await pausa(espera);
 
-  const { cssContentSize } = await enviar('Page.getLayoutMetrics');
-  const { data } = await enviar('Page.captureScreenshot', {
-    format: 'png',
-    captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height: Math.max(height, Math.ceil(cssContentSize.height)), scale: 1 },
-  });
-  writeFileSync(salida, Buffer.from(data, 'base64'));
+  if (salida.endsWith('.pdf')) {
+    // El tamaño de hoja lo pone el @page de la página
+    const { data } = await enviar('Page.printToPDF', { printBackground: true, preferCSSPageSize: true });
+    writeFileSync(salida, Buffer.from(data, 'base64'));
+  } else {
+    const { cssContentSize } = await enviar('Page.getLayoutMetrics');
+    const { data } = await enviar('Page.captureScreenshot', {
+      format: 'png',
+      captureBeyondViewport: true,
+      clip: { x: 0, y: 0, width, height: Math.max(height, Math.ceil(cssContentSize.height)), scale: 1 },
+    });
+    writeFileSync(salida, Buffer.from(data, 'base64'));
+  }
   console.log(salida);
 } finally {
   chrome.kill();

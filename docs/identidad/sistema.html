@@ -97,6 +97,8 @@
   --muted-foreground: var(--grafito-500); --accent: var(--rosa-100); --accent-foreground: var(--rosa-700); --border: var(--tiza-200);
   --input: var(--grafito-400); --ring: var(--rosa-500); --warning: var(--ambar-100); --warning-foreground: var(--ambar-700);
   --resalte: var(--rosa-500); color-scheme: light;
+  color: var(--foreground);
+  background: var(--background);
 }
 
 * { box-sizing: border-box; }
@@ -247,11 +249,11 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
   @page { size: 1280px 880px; margin: 0; }
   html { font-size: 100%; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .envoltura { max-width: none; padding: 36px 48px; gap: 0; }
+  .envoltura { max-width: none; padding: 0; gap: 0; }
   .no-print { display: none !important; }
   .solo-impresion { display: grid; }
-  .seccion, .portada { break-before: page; min-height: 808px; align-content: start; }
-  .portada { break-before: auto; height: 808px; overflow: hidden; }
+  .seccion, .portada { break-before: page; min-height: 880px; padding: 36px 48px; align-content: start; }
+  .portada { break-before: auto; height: 860px; min-height: 0; overflow: hidden; }
   .celular { width: 300px; }
 }
 </style>
@@ -301,8 +303,8 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
   <section class="seccion" id="color">
     <header><h2>Color</h2><p class="suave">Tres capas. Los primitivos tienen nombre de material; las pantallas usan solo los semánticos, con los nombres de shadcn; los de componente nombran lo propio del asistente.</p></header>
     <div class="primitivos" id="primitivos"></div>
-    <div class="tabla-envoltura"><table id="semanticos"></table></div>
-    <div class="tabla-envoltura"><table>
+    <div class="tabla-envoltura no-print"><table id="semanticos"></table></div>
+    <div class="tabla-envoltura no-print"><table>
       <thead><tr><th>Componente</th><th>Usa</th><th>Dónde</th></tr></thead>
       <tbody>
         <tr><td><code>--cita</code></td><td><code>accent</code></td><td>Las marcas F1, F2 dentro de la respuesta</td></tr>
