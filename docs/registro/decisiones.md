@@ -5,6 +5,16 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Interfaz: IBM Plex Sans y Mono, un solo acento verde petróleo y fuentes con aspecto de referencia de repositorio.** Ver `convenciones/diseno.md`.
+  Motivo: lo que distingue al asistente es que cita de dónde sale cada dato; la monoespaciada marca lo que viene de los repositorios.
+- **Filtros por tipo de documento, no por tema.**
+  Motivo: así lo muestra el wireframe del E4 (figura 5), que manda sobre la especificación.
+- **La abstención no lleva la etiqueta de IA.**
+  Motivo: el texto no lo escribe el LLM; la etiqueta sería falsa.
+- **El LLM menciona fecha y autores en una sola frase al final.**
+  Motivo: los listaba en viñetas y duplicaba la tarjeta de la fuente. La regla 4 se sigue cumpliendo con menos tokens.
+- **`scripts/captura.mjs` propio, con Chrome sin ventana y el protocolo de DevTools, sin dependencias.**
+  Motivo: el informe pide capturas de cada pantalla y hay que revisar el diseño sin depender de una extensión del navegador.
 - **LLM: `qwen/qwen3.8-27b` en Groq, en lugar de `qwen/qwen3-32b`.**
   Motivo: `qwen/qwen3-32b` ya no está en Groq. Es la misma familia Qwen, así que se mantiene la justificación de D2.
 - **Una respuesta sin ninguna cita válida se trata como abstención.**

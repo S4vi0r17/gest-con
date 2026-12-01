@@ -7,7 +7,7 @@ La imagen de la API lleva solo dependencias. El código se monta desde el repo: 
 |---|---|---|
 | `db` | PostgreSQL 16 + pgvector | `5433` (`gc` / `gc` / `asistente`) |
 | `api` | FastAPI. Aplica `schema.sql` al arrancar | `8000` (Swagger en `/docs`) |
-| `web` | Svelte. Se agrega con el frontend | `5173` |
+| `web` | Svelte con Vite. Recarga al guardar | `5173`: la app |
 
 ## Comandos
 
@@ -21,10 +21,12 @@ La imagen de la API lleva solo dependencias. El código se monta desde el repo: 
 | `docker compose exec api pytest` | Pruebas |
 | `scripts/verificar.sh` | Formato, lint y pruebas. Debe terminar en `Todo en orden.` |
 | `docker compose build api` | Reconstruye la imagen tras cambiar `requirements.txt` o el `Dockerfile` |
+| `docker compose exec web pnpm add <paquete>` | Agrega una dependencia al frontend y actualiza `pnpm-lock.yaml` |
 | `docker compose down -v` | Borra la base. Se usa si cambia una tabla existente; luego se reindexa |
 
 ## Notas
 
 - El modelo de embeddings se descarga una vez a `.cache/` (≈ 4,3 GB, ignorado por git).
-- La API corre con el usuario `1000:1000`: en Linux, lo que escribe en el repo no queda a nombre de root. En Windows y macOS no importa.
+- `node_modules` del frontend vive en un volumen de Docker, no en la carpeta del repo.
+- La API y `web` corren con el usuario `1000:1000`: en Linux, lo que escribe en el repo no queda a nombre de root. En Windows y macOS no importa.
 - Sin migraciones: `schema.sql` usa `IF NOT EXISTS`. Una columna nueva en una tabla existente pide `down -v`.

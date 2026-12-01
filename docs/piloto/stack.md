@@ -20,9 +20,11 @@ Herramientas del piloto y variables de entorno.
 
 ## Frontend
 
-- Svelte 5 + Vite + Tailwind con pnpm.
-- SPA que consume la API de FastAPI: en desarrollo, con el proxy de Vite; en la demo, se puede compilar y servir desde FastAPI.
-- Limpio y profesional, en español, con un selector ES/EN de la interfaz.
+- Svelte 5 + Vite 8 + Tailwind 4 + TypeScript, con pnpm. Sin SvelteKit ni librería de componentes.
+- SPA que consume la API de FastAPI con el proxy de Vite. Navegación por hash: `#/preguntar` y `#/subir`.
+- Markdown de las respuestas con `marked`, saneado con `DOMPurify`: el texto viene de documentos que no controlamos.
+- IBM Plex Sans y Mono, incluidas en el proyecto con `@fontsource`.
+- Español e inglés con un selector en la cabecera (`frontend/src/lib/textos.ts`).
 - El streaming se consume con `fetch` + `ReadableStream` (SSE).
 
 ## Variables de entorno

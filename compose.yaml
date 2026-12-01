@@ -41,5 +41,25 @@ services:
       start_period: 60s
       retries: 30
 
+  web:
+    build: frontend
+    environment:
+      API_URL: http://api:8000
+      HOME: /tmp
+      # pnpm se descarga una vez y queda en el volumen
+      COREPACK_HOME: /repo/frontend/node_modules/.corepack
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
+    user: "1000:1000"
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/repo/frontend
+      - node_modules:/repo/frontend/node_modules
+    working_dir: /repo/frontend
+    command: sh -c "pnpm install --frozen-lockfile && exec pnpm dev"
+
 volumes:
   postgres:
+  node_modules:

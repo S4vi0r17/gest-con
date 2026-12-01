@@ -46,6 +46,7 @@ Lo que se construye.
 - [Código](convenciones/codigo.md)
 - [Documentación](convenciones/documentacion.md): nombres, estructura y redacción. Incluye qué leer para empezar.
 - [Vocabulario](convenciones/vocabulario.md)
+- [Diseño](convenciones/diseno.md): color, letra, reglas de las pantallas y capturas.
 - [Commits](convenciones/commits.md)
 - [Docker](convenciones/docker.md)
 - [Agentes](convenciones/agentes.md)

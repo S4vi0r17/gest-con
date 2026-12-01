@@ -27,7 +27,7 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 | `docs/curso/` | Datos del curso, pedido del docente y formato del informe |
 | `docs/diseno/` | Diseño de los entregables 1 a 5. No se contradice |
 | `docs/piloto/` | Especificación de lo que se construye |
-| `docs/convenciones/` | Código, documentación, vocabulario, commits, Docker y agentes |
+| `docs/convenciones/` | Código, documentación, vocabulario, diseño, commits, Docker y agentes |
 | `docs/plan/` | `tareas.md`: orden de trabajo y estado |
 | `docs/registro/` | `bitacora.md`, `decisiones.md` y `preguntas-abiertas.md` |
 | `docs/guias/` | Para personas: guion de la demo |
@@ -38,7 +38,7 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 | `evaluacion/` | Preguntas de evaluación, `evaluar.py` y una carpeta de resultados por corrida |
 | `mockups/` | `.excalidraw` y sus PNG. Los hace el equipo |
 | `informe/` | Genera el `.docx` del E6 |
-| `scripts/` | `verificar.sh` |
+| `scripts/` | `verificar.sh` (formato, lint, pruebas y build) y `captura.mjs` (capturas de pantalla) |
 | `compose.yaml` | `db`, `api` y `web` en Docker |
 | `.agents/skills/` | Skills, una carpeta por skill. Claude Code las lee por `.claude/skills` |
 
@@ -63,6 +63,7 @@ Leer la que aplique antes de tocar algo.
 | [codigo.md](docs/convenciones/codigo.md) | Principios, idioma, estilo, comentarios, módulos del backend y pruebas |
 | [documentacion.md](docs/convenciones/documentacion.md) | Nombres, estructura y redacción de todo documento |
 | [vocabulario.md](docs/convenciones/vocabulario.md) | Las palabras del proyecto y su nombre en el código |
+| [diseno.md](docs/convenciones/diseno.md) | Pantallas: color, letra, reglas y capturas |
 | [commits.md](docs/convenciones/commits.md) | Todo mensaje de commit |
 | [docker.md](docs/convenciones/docker.md) | Servicios, puertos y comandos |
 | [agentes.md](docs/convenciones/agentes.md) | Claude Code y Codex, skills, memoria y límites |

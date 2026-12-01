@@ -14,6 +14,7 @@ cp .env.example .env     # poner LLM_API_KEY: clave gratuita de console.groq.com
 docker compose up -d
 ```
 
+- La app: `localhost:5173`.
 - API con Swagger: `localhost:8000/docs`.
 - PostgreSQL: `localhost:5433` (`gc` / `gc` / `asistente`).
 - La primera vez tarda: la imagen descarga PyTorch y el primer uso descarga BGE-M3 a `.cache/` (≈ 4,3 GB).

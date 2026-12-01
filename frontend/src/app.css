@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-tinta: #18222e;
+  --color-pizarra: #4a5868;
+  --color-tenue: #7b8794;
+  --color-linea: #d9dfe6;
+  --color-fondo: #f3f5f7;
+  --color-superficie: #ffffff;
+  --color-acento: #12667a;
+  --color-acento-oscuro: #0c4d5c;
+  --color-acento-suave: #e3f1f4;
+  --color-ambar: #9a5a06;
+  --color-ambar-suave: #fbf1e1;
+  --color-error: #b3261e;
+  --color-error-suave: #fcedec;
+}
+
+@layer base {
+  body {
+    @apply bg-fondo font-sans text-tinta antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-acento;
+  }
+}
+
+/* Texto de la respuesta: markdown que escribe el LLM */
+@layer components {
+  .prosa {
+    @apply space-y-3 leading-relaxed text-tinta;
+  }
+
+  .prosa ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+
+  .prosa ol {
+    @apply list-decimal space-y-1 pl-5;
+  }
+
+  .prosa strong {
+    @apply font-semibold;
+  }
+
+  .prosa code {
+    @apply rounded bg-fondo px-1 py-0.5 font-mono text-[0.9em];
+  }
+
+  .prosa pre {
+    @apply overflow-x-auto rounded-md bg-fondo p-3 font-mono text-sm;
+  }
+
+  .prosa pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .cita {
+    @apply mx-0.5 inline-flex -translate-y-px cursor-pointer items-center rounded bg-acento-suave px-1.5 font-mono text-xs font-medium text-acento-oscuro transition-colors hover:bg-acento hover:text-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

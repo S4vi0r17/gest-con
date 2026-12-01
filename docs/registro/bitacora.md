@@ -19,4 +19,8 @@ Una línea por avance. Lo más nuevo arriba.
   - `qwen/qwen3-32b` ya no existe en Groq: se usa `qwen/qwen3.8-27b`. Límites: 1000 solicitudes por día y 8000 tokens por minuto.
   - Con Groq real: respuesta en ES con cita y metadatos; la misma pregunta en EN responde desde el documento en ES y menciona el documento contradictorio con su fecha; `maldana` recibe el aviso de «Nube privada» sin contenido; el SLA se abstiene; no obedece la inyección; no entrega la clave AWS. Latencia total entre 0,7 y 1,3 s.
   - `docker compose restart` no relee el `.env`: hay que usar `docker compose up -d`. Anotado en `docker.md`.
-- Próximo paso: frontend en Svelte (tarea 4): login, chat con streaming, fuentes, aviso, valorar, reportar y subir markdown.
+- Frontend (tarea 4): Svelte 5 en el servicio `web` de Docker. Login simulado, preguntar con streaming y filtros, fuentes con citas clicables, aviso de acceso restringido, abstención, estrellas, reportar desactualizado y subir markdown. ES/EN.
+  - Backend para la interfaz: `POST /api/consultas/stream` (SSE), filtros por proyectos, tipos e idiomas, valoración, reporte, subida de markdown, usuarios de prueba y proyectos. 62 pruebas.
+  - Revisado con capturas: login, preguntar con una respuesta real de Groq (1,5 s), celular con aviso y abstención, y subir.
+  - `verificar.sh` suma `svelte-check` y el build del frontend.
+- Próximo paso: completar el backend del panel y CU3, CU4 y ciclo SECI (tarea 6), después mockups y pruebas piloto.

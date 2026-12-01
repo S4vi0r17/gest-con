@@ -56,6 +56,25 @@ Rutas dentro de `backend/app/`. Un módulo por servicio del diseño ([arquitectu
 | `vacios.py` | Ciclo SECI: vacíos, borrador y publicación |
 | `admin.py` | Datos del panel |
 
+## Frontend
+
+Rutas dentro de `frontend/src/`. Sin capas: el negocio vive en el backend; el frontend muestra y pide.
+
+| Carpeta o archivo | Qué va ahí |
+|---|---|
+| `App.svelte` | Elige la vista según la sesión y la ruta |
+| `vistas/` | Una pantalla por archivo: `Login`, `Preguntar`, `Subir` |
+| `componentes/` | Piezas de las pantallas: `Respuesta`, `Fuente`, `Filtros`, `Estrellas`, `Cabecera` |
+| `lib/api.ts` | Todas las llamadas a la API y sus tipos |
+| `lib/sesion.svelte.ts` | Sesión e idioma de la interfaz |
+| `lib/textos.ts` | Textos de la interfaz en español e inglés |
+| `lib/markdown.ts` | Markdown seguro con citas clicables |
+| `lib/ruta.svelte.ts` | Navegación por hash |
+
+- Svelte 5 con runas (`$state`, `$derived`, `$props`) y TypeScript estricto.
+- Componentes en `PascalCase`; lo demás, en minúsculas.
+- `pnpm check` (svelte-check) sin errores ni advertencias.
+
 ## Pruebas
 
 - `backend/tests/test_<tema>.py`, con `pytest`, contra la base real del contenedor.
