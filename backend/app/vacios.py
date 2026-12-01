@@ -50,11 +50,13 @@ def listar(con) -> list[dict]:
         """SELECT DISTINCT ON (b.pregunta_normalizada) b.id, b.pregunta_normalizada, b.estado,
                p.ruta AS proyecto, d.ruta AS documento
            FROM borrador b JOIN proyecto p ON p.id = b.proyecto_id
-           LEFT JOIN documento d ON d.id = b.documento_id
+           LEFT JOIN documento d ON d.id = b.documento_id AND d.estado = 'vigente'
            WHERE b.pregunta_normalizada = ANY(%s) ORDER BY b.pregunta_normalizada, b.id DESC""",
         [list(grupos)],
     ).fetchall()
     for borrador in borradores:
+        if borrador['estado'] == 'publicado' and not borrador['documento']:
+            continue  # su documento se borró o se archivó: el vacío vuelve a quedar abierto
         vacio = grupos[borrador['pregunta_normalizada']]
         vacio['borrador'] = {'id': borrador['id'], 'estado': borrador['estado']}
         if borrador['documento']:
@@ -82,12 +84,14 @@ def redactar(consulta_id: int, proyecto: str, usuario: str) -> tuple[dict, bool]
             raise HTTPException(404, 'No se encontró ese vacío de conocimiento.')
         clave = normalizar(consulta['texto'])
         previo = con.execute(
-            'SELECT id, estado FROM borrador WHERE pregunta_normalizada = %s ORDER BY id DESC LIMIT 1',
+            """SELECT b.id, b.estado, d.id AS vigente FROM borrador b
+               LEFT JOIN documento d ON d.id = b.documento_id AND d.estado = 'vigente'
+               WHERE b.pregunta_normalizada = %s ORDER BY b.id DESC LIMIT 1""",
             [clave],
         ).fetchone()
-        if previo and previo['estado'] == 'publicado':
+        if previo and previo['estado'] == 'publicado' and previo['vigente']:
             raise HTTPException(409, 'Ese vacío ya se resolvió con un documento publicado.')
-        if previo:
+        if previo and previo['estado'] == 'borrador':
             return _detalle(con, previo['id']), False
 
     # Fuera de la conexión: no se retiene la base mientras el LLM escribe
@@ -194,7 +198,14 @@ def _detalle(con, borrador_id: int) -> dict:
     ).fetchone()
     if not borrador:
         raise HTTPException(404, 'No se encontró ese borrador.')
-    return borrador | {'advertencia': None, 'marcadores': borrador['contenido'].count(generacion.MARCADOR)}
+    enlace = (
+        gitlab_simulado.enlace(borrador['proyecto'], borrador['documento']) if borrador['documento'] else None
+    )
+    return borrador | {
+        'advertencia': None,
+        'marcadores': borrador['contenido'].count(generacion.MARCADOR),
+        'enlace': enlace,
+    }
 
 
 def _pendiente(con, borrador_id: int) -> dict:

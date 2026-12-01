@@ -87,6 +87,8 @@ def test_el_ciclo_completo_hace_que_la_misma_pregunta_se_responda(
     resuelto = vacios(cliente, admin)[0]
     assert resuelto['documento']['ruta'] == 'reinicio-de-zentrix.md'
     assert resuelto['borrador']['estado'] == 'publicado'
+    reabierto = cliente.get(f'/api/borradores/{borrador["id"]}', headers=admin).json()
+    assert reabierto['enlace'] == 'https://gitlab.simulado/big-data/-/blob/main/reinicio-de-zentrix.md'
 
     llm_falso.respuesta = 'Se reinicia con zentrixctl restart [F1].'
     respondida = preguntar(cliente, entrar('maldana'))
@@ -161,3 +163,24 @@ def test_editar_valida_el_encabezado_yaml(cliente, entrar, llm_falso):
     )
 
     assert respuesta.status_code == 400
+
+
+def test_si_el_documento_publicado_se_borra_el_vacio_vuelve_a_quedar_abierto(
+    cliente, entrar, llm_falso, indexado
+):
+    sin_respuesta(cliente, llm_falso, entrar('maldana'))
+    admin = entrar('wvaldiviezo')
+    llm_falso.respuesta = BORRADOR
+    borrador = redactar(cliente, admin, vacios(cliente, admin)[0]['id']).json()
+    cliente.put(f'/api/borradores/{borrador["id"]}', json={'contenido': COMPLETO}, headers=admin)
+    cliente.post(f'/api/borradores/{borrador["id"]}/publicar', headers=admin)
+
+    indexado.borrar('big-data/reinicio-de-zentrix.md')
+    cliente.post('/api/admin/reindexar', headers=admin)
+
+    vacio = vacios(cliente, admin)[0]
+    assert vacio['documento'] is None
+    assert vacio['borrador'] is None
+    nuevo = redactar(cliente, admin, vacio['id'])
+    assert nuevo.status_code == 201
+    assert nuevo.json()['id'] != borrador['id']
