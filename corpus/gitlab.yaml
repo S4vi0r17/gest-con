@@ -1,0 +1,153 @@
+# GitLab simulado. MockGitLab lo lee en cada consulta: un cambio aquí rige desde la siguiente (D7).
+
+proyectos:
+  big-data:
+    id: 101
+    nombre: Big Data
+    lider: rquispe
+  almacenamiento:
+    id: 102
+    nombre: Almacenamiento
+    lider: cparedes
+  nube-privada:
+    id: 103
+    nombre: Nube privada
+    lider: lmendoza
+  glosario:
+    id: 104
+    nombre: Glosario
+    lider: jrios
+
+usuarios:
+  maldana:
+    nombre: Mauricio Aldana
+    rol: practicante
+    idioma: es
+    proyectos: [big-data, glosario]
+  hasencios:
+    nombre: Herberth Asencios
+    rol: ingeniero
+    idioma: es
+    proyectos: [big-data, almacenamiento, glosario]
+  ebenites:
+    nombre: Eder Benites
+    rol: casa-matriz
+    idioma: en
+    proyectos: [big-data, almacenamiento, nube-privada, glosario]
+  hcampos:
+    nombre: Henry Campos
+    rol: gestor
+    idioma: es
+    proyectos: [big-data, glosario]
+  wvaldiviezo:
+    nombre: Wisner Valdiviezo
+    rol: administrador
+    idioma: es
+    proyectos: [big-data, almacenamiento, nube-privada, glosario]
+
+historial:
+  big-data/README.md:
+    autor_original: rquispe
+    fecha_creacion: 2025-03-03
+    ultimo_editor: jrios
+    fecha_modificacion: 2026-10-06
+  big-data/despliegue-cluster-hadoop.md:
+    autor_original: rquispe
+    fecha_creacion: 2025-03-10
+    ultimo_editor: aflores
+    fecha_modificacion: 2026-07-22
+  big-data/kafka-configuracion.md:
+    autor_original: jrios
+    fecha_creacion: 2026-09-02
+    ultimo_editor: rquispe
+    fecha_modificacion: 2026-09-18
+  big-data/kafka-broker-setup.md:
+    autor_original: dlee
+    fecha_creacion: 2025-11-05
+    ultimo_editor: dlee
+    fecha_modificacion: 2026-02-20
+  big-data/kafka-instalacion-zookeeper.md:
+    autor_original: rquispe
+    fecha_creacion: 2025-04-14
+    ultimo_editor: jrios
+    fecha_modificacion: 2026-09-02
+  big-data/respaldo-hdfs.md:
+    autor_original: aflores
+    fecha_creacion: 2025-05-20
+    ultimo_editor: aflores
+    fecha_modificacion: 2026-06-30
+  big-data/troubleshooting-yarn.md:
+    autor_original: jrios
+    fecha_creacion: 2025-08-11
+    ultimo_editor: dlee
+    fecha_modificacion: 2026-10-27
+  big-data/spark-tuning.md:
+    autor_original: dlee
+    fecha_creacion: 2025-04-02
+    ultimo_editor: dlee
+    fecha_modificacion: 2025-06-03
+  big-data/notas-operacion.md:
+    autor_original: aflores
+    fecha_creacion: 2025-09-15
+    ultimo_editor: aflores
+    fecha_modificacion: 2026-03-09
+  big-data/estado-2026-10.md:
+    autor_original: rquispe
+    fecha_creacion: 2026-10-30
+    ultimo_editor: rquispe
+    fecha_modificacion: 2026-10-30
+  big-data/estado-2026-11.md:
+    autor_original: rquispe
+    fecha_creacion: 2026-11-27
+    ultimo_editor: rquispe
+    fecha_modificacion: 2026-11-27
+  almacenamiento/README.md:
+    autor_original: cparedes
+    fecha_creacion: 2025-06-02
+    ultimo_editor: cparedes
+    fecha_modificacion: 2026-05-12
+  almacenamiento/ampliacion-volumenes.md:
+    autor_original: dlee
+    fecha_creacion: 2025-10-08
+    ultimo_editor: cparedes
+    fecha_modificacion: 2026-08-25
+  almacenamiento/politica-snapshots.md:
+    autor_original: cparedes
+    fecha_creacion: 2025-07-21
+    ultimo_editor: cparedes
+    fecha_modificacion: 2026-09-29
+  almacenamiento/migracion-nfs.md:
+    autor_original: cparedes
+    fecha_creacion: 2026-01-19
+    ultimo_editor: dlee
+    fecha_modificacion: 2026-10-14
+  almacenamiento/status-2026-11.md:
+    autor_original: dlee
+    fecha_creacion: 2026-11-24
+    ultimo_editor: dlee
+    fecha_modificacion: 2026-11-24
+  nube-privada/README.md:
+    autor_original: lmendoza
+    fecha_creacion: 2025-09-01
+    ultimo_editor: dlee
+    fecha_modificacion: 2026-06-17
+  nube-privada/aprovisionamiento-vm.md:
+    autor_original: dlee
+    fecha_creacion: 2025-09-12
+    ultimo_editor: lmendoza
+    fecha_modificacion: 2026-10-02
+  nube-privada/base-de-datos-catalogo.md:
+    autor_original: lmendoza
+    fecha_creacion: 2026-02-03
+    ultimo_editor: lmendoza
+    fecha_modificacion: 2026-08-11
+  nube-privada/estado-2026-11.md:
+    autor_original: lmendoza
+    fecha_creacion: 2026-11-26
+    ultimo_editor: lmendoza
+    fecha_modificacion: 2026-11-26
+  glosario/glosario.md:
+    autor_original: jrios
+    fecha_creacion: 2025-05-05
+    ultimo_editor: jrios
+    fecha_modificacion: 2026-09-10
