@@ -5,6 +5,10 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Dirección visual: Expresiva (Material 3 Expressive), con animación.** Forma, letra (Bricolage Grotesque y Figtree) y esquinas de la propuesta; la paleta se elige aparte entre seis (`identidad/paletas.html`).
+  Motivo: elección del equipo. La paleta de la propuesta (coral sobre menta) no convenció.
+- **Movimiento: resorte corto en lo que entra, respuesta en streaming, fuentes que saltan una tras otra y botón que cambia de forma al presionarlo. Todo se apaga con «reducir movimiento».**
+  Motivo: M3 Expressive se define también por su movimiento; Google reporta que ayuda a encontrar los elementos clave.
 - **Rediseño de la interfaz con el método de direcciones de diseño. Brief en `identidad/brief.md`.**
   Motivo: pedido del equipo: más moderna, en tendencia y sin aspecto genérico de IA, con tokens semánticos. Se permite shadcn-svelte.
 - **El modo oscuro entra al alcance.** Reemplaza «modo oscuro» en la lista de lo que no se construye.

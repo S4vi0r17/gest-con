@@ -1,0 +1,313 @@
+<title>Paletas para Expresiva</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&family=Geist+Mono:wght@400..600&family=Geist:wght@400..700&display=swap">
+<style>
+/* Elección de paleta para la dirección Expresiva: una vista grande con animación y seis paletas en claro y oscuro */
+:root {
+  --pg-bg: oklch(0.975 0.004 250);
+  --pg-fg: oklch(0.22 0.014 255);
+  --pg-soft: oklch(0.47 0.016 255);
+  --pg-card: oklch(0.995 0.002 250);
+  --pg-line: oklch(0.9 0.006 250);
+  --pg-accent: oklch(0.45 0.09 200);
+  --pg-ok: oklch(0.46 0.1 150);
+  --pg-bad: oklch(0.5 0.17 28);
+  --pg-font: 'Geist', system-ui, sans-serif;
+  --pg-mono: 'Geist Mono', ui-monospace, monospace;
+  --resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --suave: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pg-bg: oklch(0.17 0.01 255); --pg-fg: oklch(0.93 0.006 250); --pg-soft: oklch(0.72 0.012 250);
+    --pg-card: oklch(0.205 0.011 255); --pg-line: oklch(0.3 0.012 255); --pg-accent: oklch(0.78 0.09 200);
+    --pg-ok: oklch(0.78 0.12 150); --pg-bad: oklch(0.72 0.15 28); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --pg-bg: oklch(0.17 0.01 255); --pg-fg: oklch(0.93 0.006 250); --pg-soft: oklch(0.72 0.012 250);
+  --pg-card: oklch(0.205 0.011 255); --pg-line: oklch(0.3 0.012 255); --pg-accent: oklch(0.78 0.09 200);
+  --pg-ok: oklch(0.78 0.12 150); --pg-bad: oklch(0.72 0.15 28); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--pg-bg); color: var(--pg-fg); font: 16px/1.55 var(--pg-font); }
+a { color: var(--pg-accent); }
+:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.02em; font-weight: 650; }
+h2 { font-size: 1.4rem; font-weight: 620; }
+p { margin: 0; }
+.suave { color: var(--pg-soft); }
+.mono { font-family: var(--pg-mono); font-variant-numeric: tabular-nums; }
+.envoltura { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; display: grid; gap: 48px; }
+.cabeza { display: grid; gap: 12px; }
+.cabeza p { max-width: 70ch; }
+
+.escenario { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .escenario { grid-template-columns: minmax(0, 1fr); } }
+.panel { display: grid; gap: 18px; }
+.grupo { display: grid; gap: 8px; }
+.grupo > span { font-size: 0.9rem; color: var(--pg-soft); }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion { font: inherit; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--pg-line); background: var(--pg-card); color: var(--pg-fg); cursor: pointer; }
+.opcion[aria-pressed="true"] { border-color: var(--pg-fg); box-shadow: inset 0 0 0 1px var(--pg-fg); }
+.punto { display: inline-flex; }
+.punto i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--pg-card); margin-left: -6px; }
+.punto i:first-child { margin-left: 0; }
+.segmento { display: inline-flex; border: 1px solid var(--pg-line); border-radius: 10px; padding: 3px; background: var(--pg-card); }
+.segmento button { font: inherit; font-size: 0.9rem; border: 0; background: transparent; color: var(--pg-soft); padding: 8px 14px; border-radius: 7px; cursor: pointer; min-height: 40px; }
+.segmento button[aria-pressed="true"] { background: var(--pg-fg); color: var(--pg-bg); }
+.reproducir { font: inherit; font-weight: 600; min-height: 48px; border-radius: 16px; border: 0; padding: 0 20px; background: var(--pg-fg); color: var(--pg-bg); cursor: pointer; justify-self: start; transition: border-radius 300ms var(--resorte), transform 300ms var(--resorte); }
+.reproducir:active { border-radius: 10px; transform: scale(0.96); }
+.movimiento { font-size: 0.92rem; display: grid; gap: 6px; }
+.movimiento ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.paletas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 28px; }
+.paleta { display: grid; gap: 14px; border: 1px solid var(--pg-line); border-radius: 16px; padding: 18px; background: var(--pg-card); }
+.paleta-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.paleta-cabeza button { font: inherit; font-size: 0.88rem; min-height: 40px; border-radius: 999px; padding: 0 14px; border: 1px solid var(--pg-line); background: transparent; color: var(--pg-fg); cursor: pointer; }
+.pares { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .pares { grid-template-columns: 1fr; } }
+.muestras { display: flex; flex-wrap: wrap; gap: 6px; }
+.muestra { display: grid; gap: 2px; width: 84px; font-size: 0.7rem; }
+.muestra i { display: block; height: 26px; border-radius: 8px; border: 1px solid var(--pg-line); }
+.muestra code { font-family: var(--pg-mono); color: var(--pg-soft); font-size: 0.62rem; line-height: 1.25; overflow-wrap: anywhere; }
+.contraste { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.contraste th { text-align: right; font-weight: 500; color: var(--pg-soft); padding: 4px 0; }
+.contraste th:first-child { text-align: left; }
+.contraste td { padding: 4px 0; border-top: 1px solid var(--pg-line); text-align: right; font-family: var(--pg-mono); font-variant-numeric: tabular-nums; }
+.contraste td:first-child { text-align: left; font-family: var(--pg-font); }
+.ok { color: var(--pg-ok); }
+.mal { color: var(--pg-bad); font-weight: 600; }
+
+.escala { position: relative; width: 100%; overflow: hidden; border-radius: 14px; }
+.escala > .m { position: absolute; top: 0; left: 0; transform-origin: top left; }
+
+/* ---------------------------------------------------------- Maqueta Expresiva, 760 px */
+.m { width: 760px; background: var(--bg); color: var(--fg); font-family: 'Figtree', system-ui, sans-serif; font-size: 13px; line-height: 1.5; border-radius: 22px; overflow: hidden; border: 1px solid var(--border); }
+.m * { box-sizing: border-box; }
+.m p { margin: 0; }
+.m .bar { display: flex; align-items: center; gap: 18px; padding: 12px 18px; }
+.m .marca { display: flex; align-items: center; gap: 8px; font-weight: 700; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.m .marca i { width: 26px; height: 26px; border-radius: 9px 9px 9px 3px; background: var(--primary); color: var(--primaryFg); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.m .nav { display: flex; gap: 4px; font-size: 12px; }
+.m .nav span { padding: 6px 12px; border-radius: 99px; color: var(--mutedFg); }
+.m .nav span.on { background: var(--accent); color: var(--accentFg); font-weight: 600; }
+.m .usuario { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mutedFg); }
+.m .usuario i { width: 26px; height: 26px; border-radius: 50%; background: var(--tertiary); color: var(--tertiaryFg); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 11px; }
+.m .cuerpo { padding: 6px 18px 18px; display: grid; gap: 12px; }
+.m .pregunta-grande { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 27px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.m .pregunta-grande mark { background: var(--tertiary); color: var(--tertiaryFg); border-radius: 12px; padding: 0 8px; }
+.m .tarjeta { background: var(--card); border-radius: 22px; padding: 18px; display: grid; gap: 12px; }
+.m .texto { font-size: 14px; min-height: 64px; }
+.m .chip { display: inline-block; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; background: var(--accent); color: var(--accentFg); border-radius: 8px; padding: 1px 6px; margin: 0 2px; vertical-align: 1px; }
+.m .fuentes { display: flex; gap: 8px; flex-wrap: wrap; }
+.m .pastilla { background: var(--muted); border-radius: 99px; padding: 8px 16px 8px 8px; display: flex; gap: 10px; align-items: center; font-size: 12px; }
+.m .pastilla .n { background: var(--primary); color: var(--primaryFg); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 11px; }
+.m .pastilla .meta { color: var(--mutedFg); font-size: 11px; }
+.m .pastilla .meta span { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.m .ia { font-size: 11px; color: var(--mutedFg); }
+.m .aviso { display: flex; gap: 10px; align-items: center; background: var(--warn); color: var(--warnFg); border-radius: 18px; padding: 10px 14px; font-size: 12px; }
+.m .aviso b { font-weight: 700; }
+.m .pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.m .estrellas { color: var(--mutedFg); font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.m .estrellas b { color: var(--primary); letter-spacing: 2px; font-size: 15px; }
+.m .flotante { background: var(--primary); color: var(--primaryFg); border-radius: 18px; padding: 14px 20px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+
+/* Animación de la vista grande */
+.m.anima .pregunta-grande { animation: entra 520ms var(--resorte) both; }
+.m.anima .tarjeta { animation: crece 560ms var(--resorte) 120ms both; }
+.m.anima .pastilla { animation: salta 520ms var(--resorte) both; }
+.m.anima .pastilla:nth-child(1) { animation-delay: 1500ms; }
+.m.anima .pastilla:nth-child(2) { animation-delay: 1580ms; }
+.m.anima .aviso { animation: entra 480ms var(--resorte) 1750ms both; }
+.m.anima .flotante { animation: forma 900ms var(--resorte) 1950ms both; }
+.m .cursor { display: inline-block; width: 7px; height: 15px; vertical-align: -2px; background: var(--primary); border-radius: 3px; margin-left: 2px; animation: late 900ms steps(2) infinite; }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+@keyframes crece { from { opacity: 0; transform: scale(0.94); } }
+@keyframes salta { from { opacity: 0; transform: scale(0.6); } }
+@keyframes forma { 0% { border-radius: 18px; transform: scale(1); } 40% { border-radius: 28px; transform: scale(1.06); } 100% { border-radius: 18px; transform: scale(1); } }
+@keyframes late { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .m.anima *, .reproducir { animation: none !important; transition: none !important; }
+  .m .cursor { animation: none; }
+}
+</style>
+
+<div class="envoltura">
+  <header class="cabeza">
+    <p class="suave mono">Asistente de conocimiento · IT Delivery · dirección Expresiva · 2026-11-30</p>
+    <h1>Seis paletas para Expresiva</h1>
+    <p>La forma, la letra y las esquinas ya están elegidas. Cada paleta trae su color principal, un contenedor para citas y navegación, un terciario para los detalles con carácter y neutros teñidos hacia el principal. Ninguna usa índigo ni violeta, ni el crema con terracota.</p>
+  </header>
+
+  <section class="escenario" aria-label="Vista con animación">
+    <div class="escala" id="vista"></div>
+    <div class="panel">
+      <div class="grupo">
+        <span>Paleta</span>
+        <div class="opciones" id="opciones" role="group" aria-label="Paleta"></div>
+      </div>
+      <div class="grupo">
+        <span>Tema</span>
+        <div class="segmento" role="group" aria-label="Tema de la vista">
+          <button type="button" data-tema="light">Claro</button>
+          <button type="button" data-tema="dark">Oscuro</button>
+        </div>
+      </div>
+      <button type="button" class="reproducir" id="reproducir">Reproducir animación</button>
+      <div class="movimiento">
+        <b>Cómo se mueve el producto</b>
+        <ul>
+          <li>La pregunta entra con un resorte corto.</li>
+          <li>La respuesta aparece mientras el modelo escribe.</li>
+          <li>Las fuentes saltan una tras otra, como en M3 Expressive.</li>
+          <li>El botón principal cambia de forma al presionarlo.</li>
+          <li>Con «reducir movimiento» del sistema, todo queda quieto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="paletas" id="paletas" aria-label="Las seis paletas"></section>
+</div>
+
+<script>
+const P = '¿Qué puerto usan los clientes de Kafka?';
+const TEXTO = 'Los clientes usan el puerto 9093 con el listener SASL_SSL [F1]. Un documento anterior indicaba el 9092 sin cifrado; quedó cerrado tras la migración a KRaft [F2].';
+const F = [
+  { titulo: 'Configuración de Kafka', autor: 'jrios', editor: 'rquispe', fecha: '2026-09-18' },
+  { titulo: 'Kafka broker setup', autor: 'dlee', editor: 'dlee', fecha: '2026-02-20' },
+];
+
+// Colores [L, C, H] en OKLCH
+const PALETAS = [
+  { id: 'fibra', nombre: 'Fibra', idea: 'Azul eléctrico de la luz en la fibra óptica, con un verde lima que marca los detalles.',
+    claro: { bg: [0.975, 0.008, 238], fg: [0.22, 0.03, 250], card: [1, 0, 0], muted: [0.94, 0.015, 238], mutedFg: [0.46, 0.03, 245], border: [0.88, 0.015, 238], primary: [0.52, 0.16, 238], primaryFg: [0.99, 0.005, 238], accent: [0.92, 0.05, 238], accentFg: [0.38, 0.12, 242], tertiary: [0.88, 0.16, 125], tertiaryFg: [0.3, 0.08, 130], warn: [0.94, 0.05, 85], warnFg: [0.45, 0.1, 72] },
+    oscuro: { bg: [0.18, 0.02, 245], fg: [0.95, 0.008, 238], card: [0.225, 0.025, 245], muted: [0.26, 0.03, 245], mutedFg: [0.76, 0.025, 240], border: [0.34, 0.03, 245], primary: [0.78, 0.12, 238], primaryFg: [0.2, 0.04, 245], accent: [0.34, 0.08, 240], accentFg: [0.9, 0.06, 238], tertiary: [0.82, 0.16, 125], tertiaryFg: [0.22, 0.06, 130], warn: [0.33, 0.06, 80], warnFg: [0.88, 0.1, 88] } },
+  { id: 'pino', nombre: 'Pino y durazno', idea: 'Verde pino sereno y confiable, con un durazno cálido que da cercanía.',
+    claro: { bg: [0.975, 0.008, 160], fg: [0.22, 0.025, 165], card: [1, 0, 0], muted: [0.94, 0.015, 160], mutedFg: [0.46, 0.025, 165], border: [0.88, 0.015, 160], primary: [0.45, 0.1, 160], primaryFg: [0.99, 0.005, 160], accent: [0.92, 0.045, 160], accentFg: [0.36, 0.08, 162], tertiary: [0.86, 0.08, 50], tertiaryFg: [0.36, 0.08, 40], warn: [0.94, 0.05, 85], warnFg: [0.45, 0.1, 72] },
+    oscuro: { bg: [0.19, 0.015, 165], fg: [0.95, 0.008, 160], card: [0.23, 0.018, 165], muted: [0.27, 0.02, 165], mutedFg: [0.76, 0.02, 160], border: [0.35, 0.022, 165], primary: [0.8, 0.11, 160], primaryFg: [0.2, 0.03, 165], accent: [0.34, 0.06, 162], accentFg: [0.9, 0.07, 158], tertiary: [0.82, 0.09, 50], tertiaryFg: [0.24, 0.05, 40], warn: [0.33, 0.06, 80], warnFg: [0.88, 0.1, 88] } },
+  { id: 'marino', nombre: 'Marino y ámbar', idea: 'Azul petróleo profundo, como el de la interfaz actual, con ámbar para los detalles.',
+    claro: { bg: [0.975, 0.007, 225], fg: [0.21, 0.03, 230], card: [1, 0, 0], muted: [0.94, 0.013, 225], mutedFg: [0.46, 0.03, 228], border: [0.88, 0.013, 225], primary: [0.4, 0.09, 225], primaryFg: [0.99, 0.004, 225], accent: [0.92, 0.04, 222], accentFg: [0.34, 0.08, 228], tertiary: [0.88, 0.12, 80], tertiaryFg: [0.36, 0.08, 65], warn: [0.93, 0.04, 30], warnFg: [0.45, 0.13, 30] },
+    oscuro: { bg: [0.19, 0.025, 235], fg: [0.95, 0.008, 225], card: [0.235, 0.03, 235], muted: [0.27, 0.035, 235], mutedFg: [0.77, 0.025, 228], border: [0.36, 0.035, 235], primary: [0.8, 0.09, 222], primaryFg: [0.2, 0.04, 235], accent: [0.34, 0.06, 228], accentFg: [0.9, 0.05, 222], tertiary: [0.84, 0.13, 80], tertiaryFg: [0.25, 0.06, 65], warn: [0.33, 0.07, 30], warnFg: [0.88, 0.08, 40] } },
+  { id: 'coral', nombre: 'Coral y pizarra', idea: 'El coral de la propuesta, sobre neutros fríos de pizarra en vez del verde menta.',
+    claro: { bg: [0.975, 0.005, 250], fg: [0.22, 0.02, 255], card: [1, 0, 0], muted: [0.945, 0.008, 250], mutedFg: [0.47, 0.02, 255], border: [0.885, 0.01, 250], primary: [0.53, 0.17, 32], primaryFg: [0.99, 0.005, 32], accent: [0.93, 0.035, 35], accentFg: [0.43, 0.14, 33], tertiary: [0.86, 0.08, 195], tertiaryFg: [0.34, 0.06, 200], warn: [0.94, 0.05, 85], warnFg: [0.45, 0.1, 72] },
+    oscuro: { bg: [0.18, 0.012, 255], fg: [0.95, 0.006, 250], card: [0.22, 0.014, 255], muted: [0.26, 0.016, 255], mutedFg: [0.75, 0.015, 250], border: [0.34, 0.018, 255], primary: [0.76, 0.14, 35], primaryFg: [0.2, 0.04, 30], accent: [0.35, 0.07, 33], accentFg: [0.9, 0.06, 35], tertiary: [0.8, 0.09, 195], tertiaryFg: [0.22, 0.04, 200], warn: [0.33, 0.06, 80], warnFg: [0.88, 0.1, 88] } },
+  { id: 'magenta', nombre: 'Magenta y agua', idea: 'Magenta con decisión y verde agua de contrapunto: la más expresiva de las seis.',
+    claro: { bg: [0.975, 0.007, 350], fg: [0.22, 0.025, 355], card: [1, 0, 0], muted: [0.945, 0.012, 350], mutedFg: [0.47, 0.025, 355], border: [0.885, 0.012, 350], primary: [0.5, 0.19, 355], primaryFg: [0.99, 0.005, 355], accent: [0.93, 0.04, 355], accentFg: [0.42, 0.15, 358], tertiary: [0.87, 0.09, 185], tertiaryFg: [0.34, 0.07, 190], warn: [0.94, 0.05, 85], warnFg: [0.45, 0.1, 72] },
+    oscuro: { bg: [0.185, 0.015, 355], fg: [0.95, 0.007, 350], card: [0.225, 0.018, 355], muted: [0.265, 0.02, 355], mutedFg: [0.76, 0.02, 350], border: [0.35, 0.022, 355], primary: [0.78, 0.14, 355], primaryFg: [0.2, 0.05, 355], accent: [0.35, 0.08, 355], accentFg: [0.9, 0.06, 352], tertiary: [0.82, 0.1, 185], tertiaryFg: [0.22, 0.05, 190], warn: [0.33, 0.06, 80], warnFg: [0.88, 0.1, 88] } },
+  { id: 'senal', nombre: 'Naranja señal y azul', idea: 'Naranja de alta visibilidad, como las señales de una obra de red, con azul de contrapunto.',
+    claro: { bg: [0.975, 0.006, 240], fg: [0.21, 0.02, 245], card: [1, 0, 0], muted: [0.945, 0.01, 240], mutedFg: [0.46, 0.02, 245], border: [0.885, 0.012, 240], primary: [0.68, 0.17, 50], primaryFg: [0.2, 0.04, 45], accent: [0.93, 0.04, 55], accentFg: [0.45, 0.12, 45], tertiary: [0.88, 0.06, 240], tertiaryFg: [0.36, 0.1, 245], warn: [0.94, 0.05, 95], warnFg: [0.45, 0.1, 85] },
+    oscuro: { bg: [0.18, 0.012, 245], fg: [0.95, 0.006, 240], card: [0.22, 0.015, 245], muted: [0.26, 0.018, 245], mutedFg: [0.75, 0.015, 240], border: [0.34, 0.02, 245], primary: [0.76, 0.15, 52], primaryFg: [0.2, 0.04, 45], accent: [0.36, 0.07, 50], accentFg: [0.9, 0.07, 55], tertiary: [0.36, 0.07, 240], tertiaryFg: [0.88, 0.06, 240], warn: [0.33, 0.06, 90], warnFg: [0.88, 0.1, 92] } },
+];
+
+const oklch = ([l, c, h]) => `oklch(${l} ${c} ${h})`;
+function luminancia([L, C, H]) {
+  const h = (H * Math.PI) / 180, a = C * Math.cos(h), b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const lim = (v) => Math.min(1, Math.max(0, v));
+  return 0.2126 * lim(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s)
+    + 0.7152 * lim(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s)
+    + 0.0722 * lim(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s);
+}
+function contraste(x, y) {
+  const [a, b] = [luminancia(x), luminancia(y)].sort((p, q) => q - p);
+  return (a + 0.05) / (b + 0.05);
+}
+const variables = (c) => Object.entries(c).map(([k, v]) => `--${k}:${oklch(v)}`).join(';');
+
+const textoCitas = (t) => t.replace(/\[F(\d)\]/g, '<span class="chip">F$1</span>');
+function maqueta(c, conAnimacion = false) {
+  return `<div class="m ${conAnimacion ? 'anima' : ''}" style="${variables(c)}">
+    <div class="bar"><div class="marca"><i>§</i>Asistente de conocimiento</div><div class="nav"><span class="on">Preguntar</span><span>Subir documento</span></div><div class="usuario">Mauricio Aldana<i>MA</i></div></div>
+    <div class="cuerpo">
+      <p class="pregunta-grande">¿Qué <mark>puerto</mark> usan los clientes de Kafka?</p>
+      <div class="tarjeta">
+        <p class="texto">${conAnimacion ? '<span class="escrito"></span><span class="cursor"></span>' : textoCitas(TEXTO)}</p>
+        <div class="fuentes">${F.map((f, i) => `<span class="pastilla"><span class="n">${i + 1}</span><span><b>${f.titulo}</b><br><span class="meta">${f.autor} → ${f.editor} · <span>${f.fecha}</span></span></span></span>`).join('')}</div>
+        <p class="ia">Respuesta generada por IA; verifique la fuente.</p>
+      </div>
+      <div class="aviso"><b>Acceso restringido:</b> puede haber información relevante en «Nube privada». Solicita acceso a su responsable.</div>
+      <div class="pie"><span class="estrellas">¿Te sirvió? <b>★★★★☆</b></span><span class="flotante">Nueva pregunta</span></div>
+    </div>
+  </div>`;
+}
+
+const observador = new ResizeObserver((entradas) => entradas.forEach(({ target }) => encajar(target)));
+function encajar(contenedor) {
+  const m = contenedor.firstElementChild;
+  if (!m) return;
+  const k = contenedor.clientWidth / 760;
+  m.style.transform = `scale(${k})`;
+  contenedor.style.height = `${m.offsetHeight * k}px`;
+}
+function montar(contenedor, html) {
+  contenedor.innerHTML = html;
+  observador.observe(contenedor);
+  encajar(contenedor);
+}
+
+const PARES = [
+  ['Texto', 'fg', 'bg'], ['Secundario', 'mutedFg', 'bg'], ['Botón', 'primaryFg', 'primary'],
+  ['Cita y navegación', 'accentFg', 'accent'], ['Terciario', 'tertiaryFg', 'tertiary'], ['Aviso', 'warnFg', 'warn'],
+];
+const celda = (r) => `<td class="${r >= 4.5 ? 'ok' : 'mal'}">${r.toFixed(2).replace('.', ',')}${r >= 4.5 ? '' : ' bajo'}</td>`;
+
+let elegida = 'fibra';
+let tema = 'light';
+const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+let escritura = null;
+
+function vista(conAnimacion) {
+  const p = PALETAS.find((x) => x.id === elegida);
+  const contenedor = document.getElementById('vista');
+  montar(contenedor, maqueta(tema === 'dark' ? p.oscuro : p.claro, conAnimacion && !reducir.matches));
+  clearInterval(escritura);
+  const destino = contenedor.querySelector('.escrito');
+  if (!destino) return;
+  // Escribe la respuesta como llega en streaming
+  let i = 0;
+  setTimeout(() => {
+    escritura = setInterval(() => {
+      i += 3;
+      destino.innerHTML = textoCitas(TEXTO.slice(0, i).replace(/\[F?\d?$/, ''));
+      if (i >= TEXTO.length) { clearInterval(escritura); contenedor.querySelector('.cursor')?.remove(); }
+    }, 18);
+  }, 650);
+}
+
+function render() {
+  document.getElementById('opciones').innerHTML = PALETAS.map((p) => `<button type="button" class="opcion" data-paleta="${p.id}" aria-pressed="${p.id === elegida}"><span class="punto"><i style="background:${oklch(p.claro.primary)}"></i><i style="background:${oklch(p.claro.tertiary)}"></i><i style="background:${oklch(p.oscuro.bg)}"></i></span>${p.nombre}</button>`).join('');
+  document.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === tema)));
+
+  document.getElementById('paletas').innerHTML = PALETAS.map((p) => `
+    <article class="paleta" id="${p.id}">
+      <div class="paleta-cabeza"><h2>${p.nombre}</h2><button type="button" data-ver="${p.id}">Ver con animación</button></div>
+      <p class="suave">${p.idea}</p>
+      <div class="pares"><div class="escala" data-claro="${p.id}"></div><div class="escala" data-oscuro="${p.id}"></div></div>
+      <div class="muestras">${['primary', 'accent', 'tertiary', 'bg', 'fg', 'warn'].map((k) => `<span class="muestra"><i style="background:${oklch(p.claro[k])}"></i>${k}<code>${oklch(p.claro[k])}</code></span>`).join('')}</div>
+      <table class="contraste"><thead><tr><th>Contraste (mínimo 4,5)</th><th>Claro</th><th>Oscuro</th></tr></thead><tbody>${PARES.map(([n, a, b]) => `<tr><td>${n}</td>${celda(contraste(p.claro[a], p.claro[b]))}${celda(contraste(p.oscuro[a], p.oscuro[b]))}</tr>`).join('')}</tbody></table>
+    </article>`).join('');
+  PALETAS.forEach((p) => {
+    montar(document.querySelector(`[data-claro="${p.id}"]`), maqueta(p.claro));
+    montar(document.querySelector(`[data-oscuro="${p.id}"]`), maqueta(p.oscuro));
+  });
+  vista(false);
+}
+
+document.addEventListener('click', (evento) => {
+  const boton = evento.target.closest('button');
+  if (!boton) return;
+  if (boton.dataset.paleta) { elegida = boton.dataset.paleta; render(); vista(true); }
+  if (boton.dataset.tema) { tema = boton.dataset.tema; render(); vista(true); }
+  if (boton.dataset.ver) { elegida = boton.dataset.ver; render(); document.getElementById('vista').scrollIntoView({ behavior: reducir.matches ? 'auto' : 'smooth', block: 'center' }); vista(true); }
+  if (boton.id === 'reproducir') vista(true);
+});
+document.fonts?.ready.then(render);
+render();
+</script>

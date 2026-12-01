@@ -27,5 +27,6 @@ Una línea por avance. Lo más nuevo arriba.
   - Brief aprobado por el equipo: `identidad/brief.md`. Modo oscuro dentro del alcance; computador primero; página y PDF.
   - Investigación de tendencias de 2026 con fuentes: `identidad/investigacion.md`.
   - Diez direcciones sobre la pantalla Preguntar en `identidad/direcciones.html`, publicadas como artifact. Recomendación: Margen, con la calma de Calma y el fondo oscuro de Nocturno.
-  - Falta: que el equipo elija o combine; después, la página del sistema elegido con tokens shadcn en OKLCH, el PDF, pasar el frontend a shadcn-svelte con tokens semánticos y capturas en los dos temas.
+  - El equipo eligió Expresiva, con animación. La paleta no convenció: seis alternativas en `identidad/paletas.html`, publicadas como artifact.
+  - Falta: elegir la paleta; después, la página del sistema con tokens shadcn en OKLCH, el PDF, pasar el frontend a shadcn-svelte con tokens semánticos y animación, y capturas en los dos temas.
 - Después del rediseño: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6), mockups y pruebas piloto.
