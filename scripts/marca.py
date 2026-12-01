@@ -252,6 +252,9 @@ def main():
     escribir(MARCA / 'simbolo.svg', svg(simbolo(), w, h, f'{x} {y} {w} {h}'))
     escribir(MARCA / 'simbolo-claro.svg', svg(simbolo(GRAFITO, AMBAR_OSCURO), w, h, f'{x} {y} {w} {h}'))
     escribir(MARCA / 'simbolo-tinta.svg', svg(simbolo(tinta=True), w, h, f'{x} {y} {w} {h}'))
+    # La interfaz usa el símbolo según el tema: claro sobre fondo claro y el normal sobre oscuro
+    escribir(WEB / 'simbolo.svg', svg(simbolo(), w, h, f'{x} {y} {w} {h}'))
+    escribir(WEB / 'simbolo-claro.svg', svg(simbolo(GRAFITO, AMBAR_OSCURO), w, h, f'{x} {y} {w} {h}'))
 
     print('Ícono')
     escribir(MARCA / 'icono.svg', svg(fondo() + simbolo()))

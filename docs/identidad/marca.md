@@ -60,6 +60,7 @@ En `frontend/public/`, enlazados desde `frontend/index.html`:
 | `icon-mask.png` | Manifest, maskable: el símbolo cabe en el círculo de 80 % |
 | `manifest.webmanifest` | Nombre, colores e íconos de la app instalable |
 | `og.png` | 1200 × 630, vista previa al compartir el enlace |
+| `simbolo.svg`, `simbolo-claro.svg` | El símbolo en la interfaz, según el tema (componente `Marca`) |
 
 ## Regenerar
 
@@ -77,3 +78,4 @@ uv run scripts/marca.py
 - No se estira, no se gira ni se cambian sus colores fuera de esta tabla.
 - Sin sombras, brillos ni degradados: en iOS 26 el sistema pone el vidrio.
 - Aire alrededor: la altura de la píldora, 128 de 1024.
+- En la interfaz va el símbolo sin ficha: sobre el fondo de la app, la ficha sobra.

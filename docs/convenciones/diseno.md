@@ -40,7 +40,6 @@ Base de 17 px en porcentaje (`html { font-size: 106.25% }`). Nada menor a 14 px.
 | `rounded-lg` | 24 px | Tarjetas |
 | `rounded-xl` | 32 px | Contenedor de la respuesta y formularios |
 | `rounded-full` | Píldora | Fuentes, navegación, caja de pregunta, ejemplos |
-| `forma-firma` | Esquina corta | Marca § |
 
 Controles de 44 a 48 px de alto. Etiquetas siempre visibles.
 
@@ -56,6 +55,12 @@ Solo con CSS: `@starting-style`, `linear()` y View Transitions.
 | View Transitions | Cambio entre Preguntar y Subir documento |
 
 No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el modelo escribe, sin parallax. Con «reducir movimiento» del sistema, todo queda quieto.
+
+## Marca
+
+- En la interfaz va el símbolo Convergencia, no la ficha: `frontend/public/simbolo-claro.svg` en el tema claro y `simbolo.svg` en el oscuro (componente `Marca`).
+- 32 px de alto en la cabecera; 64 px con el nombre al lado en el login.
+- Qué significa, colores y archivos para web y celular: [marca](../identidad/marca.md).
 
 ## Componentes
 

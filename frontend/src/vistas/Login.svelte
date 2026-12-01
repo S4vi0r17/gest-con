@@ -34,13 +34,13 @@
 </script>
 
 <div class="flex min-h-screen flex-col">
-  <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 md:px-8">
-    <Marca />
-    <div class="flex items-center gap-2"><SelectorIdioma /><BotonTema /></div>
+  <header class="mx-auto flex w-full max-w-7xl items-center justify-end gap-2 px-4 py-4 md:px-8">
+    <SelectorIdioma /><BotonTema />
   </header>
 
   <main class="flex flex-1 items-start justify-center px-4 pt-10 pb-16 md:pt-20">
     <section class="entra-resorte w-full max-w-md space-y-6">
+      <Marca grande />
       <h1 class="text-5xl leading-none font-extrabold md:text-6xl">{sesion.t.bienvenida}</h1>
       <p class="text-lg text-muted-foreground">{sesion.t.explicacionLogin}</p>
 

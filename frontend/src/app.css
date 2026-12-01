@@ -150,11 +150,6 @@
   }
 }
 
-/* La esquina corta de la firma: marca § y resaltado */
-@utility forma-firma {
-  border-radius: var(--radius) var(--radius) var(--radius) calc(var(--radius) / 3);
-}
-
 /* Botón que cambia de forma al presionarlo */
 @utility presionable {
   transition:
