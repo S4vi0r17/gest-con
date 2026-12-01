@@ -130,8 +130,8 @@ p { margin: 0; }
 /* Símbolo Convergencia (docs/identidad/marca.md): sus colores salen de los tokens y cambian con el tema */
 .simbolo { height: 28px; width: auto; flex: none; }
 .portada .simbolo { height: 44px; }
-.boton { font: inherit; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); cursor: pointer; transition: border-radius 350ms var(--resorte), transform 350ms var(--resorte); }
-.boton:active { border-radius: var(--radius-sm); transform: scale(0.96); }
+.boton { font: inherit; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); cursor: pointer; transition: scale 500ms var(--resorte); }
+.boton:active { scale: 0.95; transition: scale 120ms var(--suave); }
 .boton.contorno { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1.5px var(--input); }
 .cita { display: inline-block; font: 600 0.72em/1.5 var(--font-mono); background: var(--cita); color: var(--cita-foreground); border-radius: 7px; padding: 0 0.42em; margin: 0 0.12em; vertical-align: 0.1em; }
 .pastilla { display: flex; gap: 10px; align-items: center; background: var(--muted); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: 0.86rem; min-width: 0; }
@@ -327,7 +327,7 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
       <div class="forma"><i style="border-radius:16px 16px 16px 5px"></i><b>Firma</b><span class="suave">El resaltado y la ficha del ícono: una esquina corta</span></div>
     </div>
     <div class="reglas">
-      <div class="regla"><b>Se mueve</b><ul><li>La tarjeta de respuesta entra con resorte, 600 ms.</li><li>Las fuentes saltan una tras otra, cada 90 ms.</li><li>El botón cambia de forma al presionarlo: de 16 a 10 px y 96 %.</li><li>Al tocar F1, su fuente late una vez con el anillo rosa.</li><li>El cambio de pantalla usa View Transitions.</li></ul></div>
+      <div class="regla"><b>Se mueve</b><ul><li>La tarjeta de respuesta entra con resorte, 600 ms.</li><li>Las fuentes saltan una tras otra, cada 90 ms.</li><li>El botón se hunde al presionarlo (95 %) y vuelve con resorte; su forma no cambia.</li><li>Al tocar F1, su fuente late una vez con el anillo rosa.</li><li>El cambio de pantalla usa View Transitions.</li><li>El cambio de tema se abre en círculo desde su botón.</li></ul></div>
       <div class="regla"><b>No se mueve</b><ul><li>El texto de la respuesta una vez escrito.</li><li>Nada en bucle, salvo el cursor mientras el modelo escribe.</li><li>Sin parallax ni animación al desplazarse.</li><li>Sin transparencias debajo del texto.</li><li>Con «reducir movimiento» del sistema, todo queda quieto.</li></ul></div>
     </div>
     <div class="demo no-print">
@@ -545,10 +545,15 @@ ${['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-fo
   --ease-suave: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Botón que cambia de forma al presionarlo */
+/* Al presionar se hunde rápido; al soltar vuelve con resorte. La forma no cambia */
 @utility presionable {
-  transition: border-radius 350ms var(--ease-resorte), transform 350ms var(--ease-resorte);
-  &:active { border-radius: calc(var(--radius) - 6px); transform: scale(0.96); }
+  transition: scale 500ms var(--ease-resorte);
+  &:active:not(:disabled) { scale: 0.95; transition: scale 120ms var(--ease-suave); }
+}
+
+/* Todo lo que se puede presionar muestra la mano */
+@layer base {
+  button:not(:disabled), [role='button'], summary { cursor: pointer; }
 }
 
 /* Entrada con resorte, sin JavaScript */

@@ -55,3 +55,10 @@ Estado al cierre del 2026-11-30. Una sesión nueva empieza aquí y en [tareas](.
   - La cabecera y el login usan el símbolo según el tema (`simbolo-claro.svg` y `simbolo.svg`, que ahora también genera `marca.py`). En el login, grande con el nombre; sin repetirlo en la cabecera.
   - La página del sistema y su PDF muestran el símbolo en vez del §. `forma-firma` se quitó: quedó sin uso.
 - Rediseño terminado.
+- Pulido de la interacción, pedido del equipo:
+  - El botón ya no cambia de radio al presionarlo: se hunde a 95 % y vuelve con resorte.
+  - Mano (`cursor: pointer`) en todo lo que se presiona.
+  - Select de shadcn ajustado al sistema en «Subir documento» (campo de 48 px, menú que entra con resorte, flecha que gira).
+  - Cambio de tema con View Transitions: el tema nuevo se abre en círculo desde el botón.
+  - Revisado con capturas: el menú abierto en claro y en oscuro, y el cambio de tema a mitad de camino. Página del sistema y PDF al día.
+  - Borrados los artifacts de direcciones y paletas y el volumen `asistente_postgres`.

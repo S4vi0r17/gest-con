@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Al presionar, el botón se hunde (95 %) y vuelve con resorte; ya no cambia de radio.**
+  Motivo: pedido del equipo. Pasar de redondo a cuadrado y volver se sentía raro y poco nativo, sobre todo en las píldoras. Hundirse rápido y soltar con resorte es lo que hacen iOS y Android.
+- **El cambio de tema usa View Transitions: el tema nuevo se abre en círculo desde el botón. Sin librerías.**
+  Motivo: pedido del equipo, para que el tema se mueva igual que el resto. Son unas líneas con la API del navegador; una librería no suma nada. `ModeWatcher` va con `synchronousModeChanges` para que la clase cambie dentro de la transición.
+- **Select de shadcn en vez del `<select>` nativo; `cursor: pointer` en todo lo que se presiona.**
+  Motivo: pedido del equipo. El menú nativo no sigue el sistema ni se anima; Tailwind 4 ya no pone la mano en los botones.
+- **Se borraron los artifacts de direcciones y paletas y el volumen `asistente_postgres` de PostgreSQL 16.**
+  Motivo: decisión del equipo. Ya no servían: queda solo el sistema elegido y el volumen `postgres19`.
 - **En la interfaz va el símbolo Convergencia sin ficha, según el tema: `simbolo-claro.svg` en claro y `simbolo.svg` en oscuro. `marca.py` los copia a `frontend/public/`.**
   Motivo: sobre el fondo de la app la ficha sobra; y el contenedor `web` solo ve `frontend/`, así que el símbolo tiene que estar ahí, generado desde la misma geometría.
 - **Símbolo de la marca: Convergencia, en horizontal y con la galleta de M3 Expressive.** La geometría vive en `scripts/marca.py`; los archivos se generan.

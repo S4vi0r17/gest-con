@@ -41,7 +41,7 @@ Base de 17 px en porcentaje (`html { font-size: 106.25% }`). Nada menor a 14 px.
 | `rounded-xl` | 32 px | Contenedor de la respuesta y formularios |
 | `rounded-full` | Píldora | Fuentes, navegación, caja de pregunta, ejemplos |
 
-Controles de 44 a 48 px de alto. Etiquetas siempre visibles.
+Controles de 44 a 48 px de alto. Etiquetas siempre visibles. Todo lo que se presiona muestra la mano (`cursor: pointer`, regla base en `app.css`).
 
 ## Movimiento
 
@@ -50,9 +50,10 @@ Solo con CSS: `@starting-style`, `linear()` y View Transitions.
 | Utilidad o recurso | Qué hace |
 |---|---|
 | `entra-resorte` | Lo que aparece entra con resorte; `style:--i={i}` escalona una lista cada 90 ms |
-| `presionable` | El botón cambia de forma al presionarlo: de 16 a 10 px y 96 % |
+| `presionable` | Al presionar se hunde rápido a 95 % y al soltar vuelve con resorte. La forma no cambia: un botón redondo sigue redondo |
 | `latido` | La fuente elegida late una vez con el anillo rosa |
 | View Transitions | Cambio entre Preguntar y Subir documento |
+| Cambio de tema | El tema nuevo se abre en círculo desde su botón (`BotonTema`), con View Transitions y sin librerías |
 
 No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el modelo escribe, sin parallax. Con «reducir movimiento» del sistema, todo queda quieto.
 
@@ -64,7 +65,7 @@ No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el mode
 
 ## Componentes
 
-- shadcn-svelte en `frontend/src/lib/components/ui/`: Button, Checkbox, Label y Skeleton, ajustados al sistema.
+- shadcn-svelte en `frontend/src/lib/components/ui/`: Button, Checkbox, Label, Select y Skeleton, ajustados al sistema. Nada de controles nativos del navegador a la vista: un `<select>` se hace con Select.
 - Lo propio del asistente (respuesta, fuente, filtros, estrellas) está en `frontend/src/componentes/` y usa los tokens.
 - Tema claro, oscuro o del sistema con `mode-watcher`. Íconos SVG de `@lucide/svelte`; sin emojis.
 - Textos en `frontend/src/lib/textos.ts`, en español e inglés. Ningún texto de interfaz escrito directo en un componente.
