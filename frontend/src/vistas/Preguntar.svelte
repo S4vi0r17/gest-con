@@ -76,7 +76,7 @@
         maxlength="1000"
         placeholder={sesion.t.placeholderPregunta}
         aria-label={sesion.t.placeholderPregunta}
-        class="field-sizing-content block max-h-48 min-h-12 flex-1 resize-none bg-transparent py-3 text-[1.05rem] outline-none placeholder:text-muted-foreground"
+        class="field-sizing-content block min-h-12 flex-1 resize-none bg-transparent py-3 text-[1.05rem] outline-none placeholder:text-muted-foreground"
       ></textarea>
       <Button type="submit" class="rounded-full" disabled={enCurso || pregunta.trim().length < 3}>{sesion.t.preguntar}</Button>
     </form>

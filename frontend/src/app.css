@@ -131,8 +131,22 @@
     background-color: var(--background);
   }
 
+  /* El texto de la interfaz no se selecciona: un doble clic en un botón o una tarjeta no pinta nada.
+     Se selecciona lo que se copia: campos, respuestas, código y rutas de archivos (select-text) */
   body {
-    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased select-none;
+  }
+
+  input,
+  textarea,
+  .prosa,
+  pre,
+  code {
+    @apply select-text;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--resalte) 35%, transparent);
   }
 
   * {
@@ -247,11 +261,13 @@ details[open]::details-content {
   }
 
   .prosa code {
-    @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.88em];
+    @apply box-decoration-clone rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.88em];
   }
 
+  /* Se desliza de lado sin barra: una barra dentro de una caja redonda corta sus esquinas */
   .prosa pre {
     @apply overflow-x-auto rounded-md bg-muted p-3 font-mono text-sm;
+    scrollbar-width: none;
   }
 
   .prosa pre code {
@@ -282,7 +298,12 @@ details[open]::details-content {
   }
 }
 
-/* La fuente elegida late una vez con el anillo rosa */
+/* Late una vez con el anillo rosa: la fuente elegida, el marcador al que se salta y «Publicar» cuando ya se puede.
+   Para repetirlo, se quita y se vuelve a poner la clase */
+.latiendo {
+  animation: latido 600ms var(--ease-resorte);
+}
+
 @keyframes latido {
   40% {
     scale: 1.015;

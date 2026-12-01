@@ -35,14 +35,14 @@
 </script>
 
 <!-- El latido marca la fuente recién elegida; se repite al cambiar de fuente porque el bloque se vuelve a crear -->
-<article class="space-y-2 rounded-md bg-muted p-4 ring-2 ring-resalte motion-safe:animate-[latido_600ms_var(--ease-resorte)]">
+<article class="space-y-2 rounded-md bg-muted p-4 ring-2 ring-resalte latiendo">
   <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
     <h3 class="font-sans text-base font-semibold tracking-normal">{fuente.titulo}</h3>
     {#if fuente.antiguo}
       <span class="rounded-full bg-warning px-2.5 py-0.5 text-xs font-medium text-warning-foreground">{sesion.t.antiguo}</span>
     {/if}
   </div>
-  <p class="font-mono text-sm break-words text-muted-foreground">
+  <p class="font-mono text-sm break-words text-muted-foreground select-text">
     {fuente.proyecto} / {fuente.documento}{#if seccion}<span class="text-accent-foreground">&nbsp;§ {seccion}</span>{/if}
   </p>
   <p class="text-sm text-muted-foreground">
@@ -61,7 +61,7 @@
   </div>
 
   {#if abierta}
-    <pre class="entra-resorte max-h-72 overflow-auto rounded-sm bg-card p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">{fuente.texto}</pre>
+    <pre class="entra-resorte rounded-sm bg-card p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">{fuente.texto}</pre>
   {/if}
 
   {#if reporte === 'escribiendo' || reporte === 'enviando'}

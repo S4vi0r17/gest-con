@@ -35,7 +35,7 @@
     for (const [elemento, texto] of despues) {
       if (antes.get(elemento) === texto) continue;
       elemento.animate(
-        { opacity: [0, 1], filter: ['blur(6px)', 'blur(0)'], translate: ['0 0.35em', '0 0'] },
+        { opacity: [0, 1], translate: ['0 0.35em', '0 0'] },
         { duration: 700, easing: resorte, delay: Math.min(orden++, 24) * 16, fill: 'backwards' },
       );
     }

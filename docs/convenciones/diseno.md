@@ -56,7 +56,8 @@ Las piezas:
 | `entra-resorte` | Lo que aparece sube con resorte; `style:--i={i}` escalona una lista cada 90 ms |
 | `salta` | Lo pequeño que aparece (la marca de la casilla, una estrella) salta desde chico; `--i` escalona cada 50 ms |
 | `presionable` | Al presionar se hunde rápido a 95 % y al soltar vuelve con resorte. La forma no cambia |
-| `latido` | La fuente elegida late una vez con el anillo rosa |
+| `latiendo` | Late una vez con el anillo rosa (keyframe `latido`). Para repetirlo se quita y se vuelve a poner la clase |
+| Barra de avance | El relleno crece con resorte (`transition-[width]` con `--ease-resorte`) |
 | `conTransicion` (`lib/transicion.ts`) | Cambio de pantalla, entrar y salir: la cabecera queda y el contenido viejo se va mientras el nuevo sube |
 
 Dónde se usa:
@@ -65,7 +66,7 @@ Dónde se usa:
 |---|---|
 | Entrar, cambiar de pantalla, salir | `conTransicion` |
 | Navegación de la cabecera | La pastilla oscura se desliza al enlace activo y cambia de ancho con el idioma |
-| Idioma | La pastilla clara se desliza; los textos que cambian se enfocan en ola de arriba abajo |
+| Idioma | La pastilla clara se desliza; los textos que cambian suben y aparecen en ola de arriba abajo, sin desenfoque |
 | Tema | El tema nuevo se abre en círculo desde su botón |
 | Botones, enlaces, fuentes, ejemplos, estrellas, casillas | `presionable` |
 | Casilla | La marca salta |
@@ -75,7 +76,14 @@ Dónde se usa:
 | Zona de arrastre | Crece a 102 % con resorte mientras se arrastra un archivo |
 | Respuesta, fuentes, aviso, pie | `entra-resorte`, escalonados |
 | Mensajes de estado y error | `entra-resorte` |
-| Fuente elegida | `latido` |
+| Fuente elegida | `latiendo` |
+| Editor de borrador: entrada | Título, herramientas, editor y vista previa con `entra-resorte`, escalonados |
+| Editor de borrador: avance | La barra crece con resorte; el número de completados `salta` cada vez que cambia |
+| Editor de borrador: listo | El ✓ `salta`, la barra se llena y «Publicar» hace `latiendo` una vez |
+| Editor de borrador: ir al siguiente | Las dos ventanas van al marcador (en el celular, la página) y el marcador hace `latiendo` en la vista previa |
+| Panel: entrada | Métricas, tarjetas de vacíos y de reportes y tablas con `entra-resorte`, escalonadas |
+| Panel: redactar borrador | Mientras la IA escribe, la tarjeta del vacío muestra un esqueleto, como la respuesta en Preguntar |
+| Editor de borrador: publicado | `conTransicion`, como un cambio de pantalla; el ✓ rosa `salta` y el resto entra escalonado |
 
 No se mueve:
 
@@ -99,6 +107,11 @@ Una pantalla nueva usa estas piezas. Si necesita otra, se agrega aquí y en la p
 - Un botón deshabilitado no se aclara con opacidad: pasa a `muted` con texto `muted-foreground`, que se lee igual en los dos temas. Así se ve «Publicar» mientras quedan marcadores.
 - Navegación: en el celular van etiquetas cortas («Subir», «Panel») y «Salir» es un ícono, para que todo quepa sin desplazar la navegación. La navegación no lleva `overflow`: recortaría el rebote de la pastilla en el primer y el último enlace.
 - Mientras se escribe la respuesta, el cursor sigue a la última palabra (`.escribiendo` en `app.css`).
+- Se desplaza la página, con la barra nativa. Una caja de texto crece con su contenido (`field-sizing-content`) y un fragmento se muestra entero. Excepciones, todas sin barra visible: el editor de borradores en pantallas anchas (dos ventanas redondas que se desplazan por dentro), las tablas anchas en el celular y los bloques de código.
+- Nada pasa por debajo de otra cosa: no hay elementos fijos sobre el contenido, así nada queda rebanado.
+- Nada recto dentro de una forma redonda: ni una barra de desplazamiento dentro de una caja, ni un resaltado que se corta en recto al cambiar de línea (`box-decoration-clone` en marcadores y código), ni contenido que choca contra una esquina.
+- Sin desenfoques ni desvanecidos: lo expresivo está en la forma, el color y el resorte, como en Material 3 Expressive.
+- El texto de la interfaz no se selecciona. Se selecciona lo que se copia: campos, respuestas (`.prosa`), código, fragmentos y rutas de archivos (`select-text`). La selección se pinta con el rosa al 35 %.
 - Lo propio del asistente (respuesta, fuente, filtros, estrellas) está en `frontend/src/componentes/` y usa los tokens.
 - Tema claro, oscuro o del sistema con `mode-watcher`. Íconos SVG de `@lucide/svelte`; sin emojis.
 - Textos en `frontend/src/lib/textos.ts`, en español e inglés. Ningún texto de interfaz escrito directo en un componente.

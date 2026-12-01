@@ -121,7 +121,7 @@
         {/each}
       </ul>
       {#if metricas.por_idioma.length > 0}
-        <div class="overflow-x-auto rounded-lg bg-card">
+        <div class="entra-resorte overflow-x-auto rounded-lg bg-card [scrollbar-width:none]">
           <table class="w-full text-sm">
             <thead class="text-left text-muted-foreground">
               <tr>
@@ -161,8 +161,8 @@
       {@render vacia(sesion.t.vaciosNinguno)}
     {:else}
       <ul class="grid gap-3 lg:grid-cols-2">
-        {#each vacios as vacio (vacio.id)}
-          <Vacio {vacio} {proyectos} />
+        {#each vacios as vacio, i (vacio.id)}
+          <Vacio {vacio} {proyectos} orden={i} />
         {/each}
       </ul>
     {/if}
@@ -172,7 +172,7 @@
     {@render titulo(sesion.t.indexacionTitulo, sesion.t.indexacionExplicacion)}
     {#if indexacion}
       <h3 class="font-sans text-base font-semibold tracking-normal">{sesion.t.ultimasEjecuciones}</h3>
-      <div class="overflow-x-auto rounded-lg bg-card">
+      <div class="entra-resorte overflow-x-auto rounded-lg bg-card [scrollbar-width:none]">
         <table class="w-full text-sm">
           <thead class="text-left text-muted-foreground">
             <tr>
@@ -208,7 +208,7 @@
       </div>
 
       <h3 class="pt-2 font-sans text-base font-semibold tracking-normal">{sesion.t.porProyecto}</h3>
-      <div class="overflow-x-auto rounded-lg bg-card">
+      <div class="entra-resorte overflow-x-auto rounded-lg bg-card [scrollbar-width:none]">
         <table class="w-full text-sm">
           <thead class="text-left text-muted-foreground">
             <tr>
@@ -244,7 +244,7 @@
     {:else if hallazgos.length === 0}
       {@render vacia(sesion.t.hallazgosNinguno)}
     {:else}
-      <div class="overflow-x-auto rounded-lg bg-card">
+      <div class="entra-resorte overflow-x-auto rounded-lg bg-card [scrollbar-width:none]">
         <table class="w-full text-sm">
           <thead class="text-left text-muted-foreground">
             <tr>
@@ -260,7 +260,7 @@
               <tr class="border-t border-border">
                 <td class={celda}>
                   <span class="block">{hallazgo.proyecto}</span>
-                  <span class="block font-mono text-xs text-muted-foreground">{hallazgo.documento}</span>
+                  <span class="block font-mono text-xs text-muted-foreground select-text">{hallazgo.documento}</span>
                 </td>
                 <td class={cifra}>{hallazgo.linea ?? sesion.t.sinDato}</td>
                 <td class={celda}>{sesion.t.tiposSecreto[hallazgo.tipo] ?? hallazgo.tipo}</td>
@@ -282,13 +282,13 @@
       {@render vacia(sesion.t.reportesNinguno)}
     {:else}
       <ul class="grid gap-3 lg:grid-cols-2">
-        {#each reportes as reporte (reporte.id)}
-          <li class="space-y-1 rounded-lg bg-card p-5">
+        {#each reportes as reporte, i (reporte.id)}
+          <li class="entra-resorte space-y-1 rounded-lg bg-card p-5" style:--i={i}>
             <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <p class="font-semibold">{reporte.titulo}</p>
               <span class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{sesion.t.estados[reporte.estado] ?? reporte.estado}</span>
             </div>
-            <p class="font-mono text-xs break-words text-muted-foreground">{reporte.proyecto} / {reporte.documento}</p>
+            <p class="font-mono text-xs break-words text-muted-foreground select-text">{reporte.proyecto} / {reporte.documento}</p>
             <p class={reporte.motivo ? '' : 'text-muted-foreground'}>{reporte.motivo ?? sesion.t.sinMotivo}</p>
             <p class="text-sm text-muted-foreground">
               {sesion.t.columnas.reportadoPor} <span class="font-mono">{reporte.usuario ?? sesion.t.sinDato}</span> · <time class="font-mono" datetime={reporte.creado_en}>{fecha(reporte.creado_en)}</time>

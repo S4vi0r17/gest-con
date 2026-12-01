@@ -106,7 +106,7 @@
   {#if resultado}
     <section class="entra-resorte mt-6 space-y-1 rounded-lg bg-muted p-5" role="status">
       <p class="font-semibold text-accent-foreground">{resultado.nuevo ? sesion.t.subido : sesion.t.reemplazado}</p>
-      <p class="font-mono text-sm">{resultado.proyecto} / {resultado.ruta}</p>
+      <p class="font-mono text-sm select-text">{resultado.proyecto} / {resultado.ruta}</p>
       <p class="text-sm text-muted-foreground">
         <span class="font-mono">{resultado.fragmentos}</span>
         {sesion.t.fragmentos} · <span class="font-mono">{resultado.hallazgos}</span>

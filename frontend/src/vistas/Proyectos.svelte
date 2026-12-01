@@ -121,7 +121,7 @@
                     <span class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{paso.tipo ? (sesion.t.tipos[paso.tipo] ?? paso.tipo) : sesion.t.sinTipo}</span>
                   </div>
                   {#if paso.justificacion}<p>{paso.justificacion}</p>{/if}
-                  <p class="font-mono text-xs break-words text-muted-foreground">
+                  <p class="font-mono text-xs break-words text-muted-foreground select-text">
                     {paso.ruta} · {paso.fecha_modificacion}{#if paso.citas > 0}&nbsp;· {sesion.t.citado(paso.citas)}{/if}
                   </p>
                   <Button variant="ghost" size="sm" class="-ml-3.5" href={paso.enlace} target="_blank" rel="noreferrer">{sesion.t.abrirEnGitlab} ↗</Button>

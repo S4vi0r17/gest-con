@@ -4,11 +4,13 @@
 
   import { Button } from '$lib/components/ui/button';
   import * as Select from '$lib/components/ui/select';
+  import { Skeleton } from '$lib/components/ui/skeleton';
   import { api, ErrorApi, type Proyecto, type Vacio } from '../lib/api';
   import { ir } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
 
-  let { vacio, proyectos }: { vacio: Vacio; proyectos: Proyecto[] } = $props();
+  // orden escalona la entrada de la lista
+  let { vacio, proyectos, orden = 0 }: { vacio: Vacio; proyectos: Proyecto[]; orden?: number } = $props();
 
   // Big Data por defecto: es el proyecto de la demo y el de más documentos
   let proyecto = $state(untrack(() => proyectos.find((p) => p.ruta === 'big-data')?.ruta ?? proyectos[0]?.ruta ?? ''));
@@ -30,7 +32,7 @@
   }
 </script>
 
-<li class="space-y-3 rounded-lg bg-card p-5">
+<li class="entra-resorte space-y-3 rounded-lg bg-card p-5" style:--i={orden}>
   <div class="flex flex-wrap items-start justify-between gap-3">
     <p class="font-display text-xl leading-snug font-bold">{vacio.pregunta}</p>
     {#if vacio.documento}
@@ -59,6 +61,14 @@
       </Select.Root>
       <Button size="sm" disabled={redactando || !proyecto} onclick={redactar}>{redactando ? sesion.t.redactando : sesion.t.redactarBorrador}</Button>
     </div>
+    <!-- La IA tarda unos segundos: el esqueleto anticipa el borrador, como la respuesta en Preguntar -->
+    {#if redactando}
+      <div class="entra-resorte space-y-2 pt-1" aria-busy="true">
+        <Skeleton class="h-3.5 w-1/3 rounded-full" />
+        <Skeleton class="h-3.5 w-11/12 rounded-full" />
+        <Skeleton class="h-3.5 w-8/12 rounded-full" />
+      </div>
+    {/if}
   {/if}
 
   {#if error}<p class="entra-resorte text-sm text-destructive" role="alert">{error}</p>{/if}
