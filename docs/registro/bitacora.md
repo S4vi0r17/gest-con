@@ -28,5 +28,8 @@ Una línea por avance. Lo más nuevo arriba.
   - Investigación de tendencias de 2026 con fuentes: `identidad/investigacion.md`.
   - Diez direcciones sobre la pantalla Preguntar en `identidad/direcciones.html`, publicadas como artifact. Recomendación: Margen, con la calma de Calma y el fondo oscuro de Nocturno.
   - El equipo eligió Expresiva, con animación. La paleta no convenció: seis alternativas en `identidad/paletas.html`, publicadas como artifact.
-  - Falta: elegir la paleta; después, la página del sistema con tokens shadcn en OKLCH, el PDF, pasar el frontend a shadcn-svelte con tokens semánticos y animación, y capturas en los dos temas.
+  - Paletas rehechas con las señales de color de 2026 (Transformative Teal, Cloud Dancer, monocromo con un acento, neón en microdosis). El equipo eligió Grafito y rosa eléctrico.
+  - Sistema Grafito y rosa en `identidad/sistema.html`, publicado como artifact: celular con tres pantallas, web, letra (Bricolage Grotesque, Figtree, Geist Mono), color en tres capas con contraste medido, forma, movimiento con resortes `linear()`, respaldos y CSS para Tailwind 4 y shadcn-svelte.
+  - Stack modernizado: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7, Node 26 LTS. Todo verificado.
+  - Falta: visto bueno del sistema; pasar el frontend a shadcn-svelte con estos tokens, modo oscuro y animación; capturas en los dos temas; el PDF del sistema.
 - Después del rediseño: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6), mockups y pruebas piloto.

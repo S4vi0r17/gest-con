@@ -1,0 +1,584 @@
+<title>Grafito y rosa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* Sistema Grafito y rosa · dirección Expresiva. La página usa sus propios tokens: el tema cambia todo.
+   Capa 1, primitivos con nombre de material: grafito y tiza, rosa eléctrico, ámbar, rojo. */
+:root {
+  --grafito-950: oklch(0.175 0.005 300);
+  --grafito-900: oklch(0.215 0.006 300);
+  --grafito-800: oklch(0.255 0.007 300);
+  --grafito-700: oklch(0.33 0.007 300);
+  --grafito-500: oklch(0.47 0.008 300);
+  --grafito-400: oklch(0.6 0.008 310);
+  --grafito-300: oklch(0.75 0.008 320);
+  --tiza-200: oklch(0.885 0.004 330);
+  --tiza-100: oklch(0.94 0.004 330);
+  --tiza-50: oklch(0.972 0.003 330);
+  --tiza-0: oklch(0.995 0.001 330);
+  --rosa-900: oklch(0.32 0.08 357);
+  --rosa-700: oklch(0.47 0.19 357);
+  --rosa-500: oklch(0.66 0.235 357);
+  --rosa-400: oklch(0.74 0.2 357);
+  --rosa-200: oklch(0.87 0.1 357);
+  --rosa-100: oklch(0.94 0.045 355);
+  --ambar-900: oklch(0.33 0.06 78);
+  --ambar-700: oklch(0.45 0.1 68);
+  --ambar-300: oklch(0.88 0.1 86);
+  --ambar-100: oklch(0.94 0.05 80);
+  --rojo-600: oklch(0.55 0.2 32);
+  --rojo-300: oklch(0.72 0.16 32);
+
+  /* Capa 2, semánticos con los nombres de shadcn */
+  --background: var(--tiza-50);
+  --foreground: var(--grafito-950);
+  --card: var(--tiza-0);
+  --card-foreground: var(--grafito-950);
+  --popover: var(--tiza-0);
+  --popover-foreground: var(--grafito-950);
+  --primary: var(--grafito-950);
+  --primary-foreground: var(--tiza-50);
+  --secondary: var(--tiza-100);
+  --secondary-foreground: var(--grafito-950);
+  --muted: var(--tiza-100);
+  --muted-foreground: var(--grafito-500);
+  --accent: var(--rosa-100);
+  --accent-foreground: var(--rosa-700);
+  --destructive: var(--rojo-600);
+  --border: var(--tiza-200);
+  --input: var(--grafito-400);
+  --ring: var(--rosa-500);
+  --warning: var(--ambar-100);
+  --warning-foreground: var(--ambar-700);
+
+  /* Capa 3, de componente */
+  --cita: var(--accent);
+  --cita-foreground: var(--accent-foreground);
+  --resalte: var(--rosa-500);
+  --resalte-foreground: var(--grafito-950);
+  --aviso: var(--warning);
+  --aviso-foreground: var(--warning-foreground);
+
+  /* Letra, forma y movimiento */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --resorte: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 24.3%, 1.104 28%, 1.102 31.1%, 1.083 35.8%, 1.02 47.1%, 0.997 52.3%, 0.991 57.4%, 1.001 76.1%, 1);
+  --suave: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: var(--grafito-950); --foreground: var(--tiza-50); --card: var(--grafito-900); --card-foreground: var(--tiza-50);
+    --popover: var(--grafito-900); --popover-foreground: var(--tiza-50); --primary: var(--tiza-50); --primary-foreground: var(--grafito-950);
+    --secondary: var(--grafito-800); --secondary-foreground: var(--tiza-50); --muted: var(--grafito-800); --muted-foreground: var(--grafito-300);
+    --accent: var(--rosa-900); --accent-foreground: var(--rosa-200); --destructive: var(--rojo-300); --border: var(--grafito-700);
+    --input: var(--grafito-400); --ring: var(--rosa-400); --warning: var(--ambar-900); --warning-foreground: var(--ambar-300);
+    --resalte: var(--rosa-400); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --background: var(--grafito-950); --foreground: var(--tiza-50); --card: var(--grafito-900); --card-foreground: var(--tiza-50);
+  --popover: var(--grafito-900); --popover-foreground: var(--tiza-50); --primary: var(--tiza-50); --primary-foreground: var(--grafito-950);
+  --secondary: var(--grafito-800); --secondary-foreground: var(--tiza-50); --muted: var(--grafito-800); --muted-foreground: var(--grafito-300);
+  --accent: var(--rosa-900); --accent-foreground: var(--rosa-200); --destructive: var(--rojo-300); --border: var(--grafito-700);
+  --input: var(--grafito-400); --ring: var(--rosa-400); --warning: var(--ambar-900); --warning-foreground: var(--ambar-300);
+  --resalte: var(--rosa-400); color-scheme: dark;
+}
+/* Al imprimir, las copias en claro redefinen los tokens dentro de .claro */
+.claro {
+  --background: var(--tiza-50); --foreground: var(--grafito-950); --card: var(--tiza-0); --card-foreground: var(--grafito-950);
+  --primary: var(--grafito-950); --primary-foreground: var(--tiza-50); --secondary: var(--tiza-100); --muted: var(--tiza-100);
+  --muted-foreground: var(--grafito-500); --accent: var(--rosa-100); --accent-foreground: var(--rosa-700); --border: var(--tiza-200);
+  --input: var(--grafito-400); --ring: var(--rosa-500); --warning: var(--ambar-100); --warning-foreground: var(--ambar-700);
+  --resalte: var(--rosa-500); color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 106.25%; }
+body { background: var(--background); color: var(--foreground); font: 1rem/1.55 var(--font-sans); }
+a { color: var(--accent-foreground); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.08; }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.suave { color: var(--muted-foreground); }
+.envoltura { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 80px; display: grid; gap: 72px; }
+.seccion { display: grid; gap: 22px; }
+.seccion > header { display: grid; gap: 8px; max-width: 72ch; }
+.seccion h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 700; }
+
+/* Portada */
+.portada { display: grid; gap: 22px; padding-block: 28px 8px; }
+.portada h1 { font-size: clamp(2.6rem, 8vw, 5.4rem); font-weight: 800; letter-spacing: -0.04em; }
+.portada h1 mark { background: var(--resalte); color: var(--resalte-foreground); border-radius: 0.5em 0.5em 0.5em 0.15em; padding: 0 0.18em; }
+.portada .lema { font-size: 1.2rem; max-width: 52ch; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.segmento { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--muted); }
+.segmento button { font: inherit; font-size: 0.94rem; border: 0; background: transparent; color: var(--muted-foreground); padding: 8px 16px; border-radius: 999px; min-height: 44px; cursor: pointer; transition: background 200ms var(--suave), color 200ms var(--suave); }
+.segmento button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 12%, transparent); }
+
+/* Componentes del producto */
+.marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; }
+.marca i { width: 30px; height: 30px; display: grid; place-items: center; font-style: normal; background: var(--primary); color: var(--primary-foreground); border-radius: 11px 11px 11px 4px; font-size: 15px; }
+.boton { font: inherit; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); cursor: pointer; transition: border-radius 350ms var(--resorte), transform 350ms var(--resorte); }
+.boton:active { border-radius: var(--radius-sm); transform: scale(0.96); }
+.boton.contorno { background: transparent; color: var(--foreground); box-shadow: inset 0 0 0 1.5px var(--input); }
+.cita { display: inline-block; font: 600 0.72em/1.5 var(--font-mono); background: var(--cita); color: var(--cita-foreground); border-radius: 7px; padding: 0 0.42em; margin: 0 0.12em; vertical-align: 0.1em; }
+.pastilla { display: flex; gap: 10px; align-items: center; background: var(--muted); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: 0.86rem; min-width: 0; }
+.pastilla .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--resalte); color: var(--resalte-foreground); font: 700 0.82rem var(--font-mono); }
+.pastilla b { display: block; font-weight: 650; }
+.meta { font-size: 0.8rem; color: var(--muted-foreground); }
+.meta .mono { font-size: 0.95em; }
+.aviso { display: flex; gap: 10px; align-items: flex-start; background: var(--aviso); color: var(--aviso-foreground); border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.88rem; }
+.aviso svg { flex: none; margin-top: 2px; }
+.tarjeta { background: var(--card); color: var(--card-foreground); border-radius: var(--radius-lg); padding: 20px; display: grid; gap: 14px; }
+.campo { display: grid; gap: 6px; font-size: 0.9rem; }
+.campo span { font-weight: 600; }
+.entrada { min-height: 48px; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1.5px var(--input); background: var(--card); padding: 12px 14px; color: var(--muted-foreground); display: flex; align-items: center; justify-content: space-between; }
+.zona { border-radius: var(--radius-lg); border: 2px dashed var(--input); padding: 22px; text-align: center; display: grid; gap: 4px; color: var(--muted-foreground); }
+.estrellas { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted-foreground); }
+.estrellas b { color: var(--resalte); letter-spacing: 2px; font-size: 1.1rem; }
+.etiqueta-ia { font-size: 0.78rem; color: var(--muted-foreground); }
+.exito { background: var(--muted); color: var(--foreground); border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.88rem; }
+.exito b { color: var(--accent-foreground); }
+.error { background: color-mix(in oklch, var(--destructive) 14%, var(--card)); color: var(--foreground); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.85rem; }
+.error b { color: var(--destructive); }
+
+/* Celulares */
+.celulares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; justify-items: center; }
+.celular { width: min(100%, 340px); aspect-ratio: 360 / 760; border-radius: 44px; background: var(--background); box-shadow: 0 0 0 10px var(--grafito-950), 0 20px 50px color-mix(in oklch, var(--grafito-950) 25%, transparent); overflow: hidden; display: grid; grid-template-rows: auto 1fr; font-size: 15px; }
+.celular .estado { display: flex; justify-content: space-between; padding: 12px 22px 4px; font: 600 12px var(--font-mono); }
+.pantalla { padding: 10px 16px 18px; display: grid; gap: 14px; align-content: start; overflow: hidden; }
+.pantalla .arriba { display: flex; justify-content: space-between; align-items: center; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--resalte); color: var(--resalte-foreground); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.pregunta { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.025em; line-height: 1.06; font-size: 1.7rem; }
+.pregunta mark { background: var(--resalte); color: var(--resalte-foreground); border-radius: 12px 12px 12px 4px; padding: 0 6px; }
+.flotante { justify-self: end; }
+.lista-usuarios { display: grid; border-radius: var(--radius-lg); overflow: hidden; background: var(--card); }
+.lista-usuarios div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--border); font-size: 0.9rem; }
+.lista-usuarios div:first-child { border-top: 0; }
+.idioma { font: 600 0.72rem var(--font-mono); border-radius: 6px; padding: 1px 6px; box-shadow: inset 0 0 0 1px var(--input); color: var(--muted-foreground); }
+
+/* Web */
+.web { border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 0 0 1px var(--border), 0 24px 60px color-mix(in oklch, var(--grafito-950) 14%, transparent); background: var(--background); }
+.web-barra { display: flex; align-items: center; gap: 24px; padding: 14px 22px; }
+.nav { display: flex; gap: 4px; font-size: 0.9rem; }
+.nav span { padding: 8px 16px; border-radius: 999px; color: var(--muted-foreground); }
+.nav span.on { background: var(--foreground); color: var(--background); font-weight: 600; }
+.web-cuerpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding: 8px 22px 26px; }
+.filtros { display: grid; gap: 18px; align-content: start; font-size: 0.9rem; }
+.filtros b { font-size: 0.82rem; color: var(--muted-foreground); font-weight: 600; }
+.filtros label { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.caja { width: 20px; height: 20px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--input); display: grid; place-items: center; }
+.caja.on { background: var(--primary); box-shadow: none; color: var(--primary-foreground); font-size: 12px; }
+.web-main { display: grid; gap: 16px; min-width: 0; }
+.caja-pregunta { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--input); color: var(--muted-foreground); }
+.caja-pregunta span { flex: 1; }
+.caja-pregunta .boton { border-radius: 999px; }
+.web .pregunta { font-size: 2.3rem; }
+.fuentes { display: flex; flex-wrap: wrap; gap: 8px; }
+.fuente-abierta { background: var(--muted); border-radius: var(--radius-md); padding: 14px 16px; display: grid; gap: 4px; box-shadow: inset 0 0 0 2px var(--resalte); }
+.fuente-abierta .ruta { font: 0.82rem var(--font-mono); color: var(--muted-foreground); overflow-wrap: anywhere; }
+.fuente-abierta .ruta em { font-style: normal; color: var(--accent-foreground); }
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) { .web-cuerpo { grid-template-columns: minmax(0, 1fr); } .filtros { display: none; } .web .pregunta { font-size: 1.8rem; } }
+
+/* Letra */
+.letras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.familia { background: var(--card); border-radius: var(--radius-lg); padding: 22px; display: grid; gap: 8px; }
+.familia .muestra { font-size: 2.6rem; line-height: 1.05; }
+.escala-tipo { display: grid; gap: 4px; background: var(--card); border-radius: var(--radius-lg); padding: 22px; }
+.escala-tipo div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 16px; border-top: 1px solid var(--border); padding-top: 8px; }
+.escala-tipo div:first-child { border-top: 0; padding-top: 0; }
+.escala-tipo code { font: 0.8rem var(--font-mono); color: var(--muted-foreground); }
+
+/* Color */
+.primitivos { display: grid; gap: 16px; }
+.rampa { display: grid; gap: 6px; }
+.rampa-celdas { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.celda { display: grid; gap: 3px; font-size: 0.74rem; }
+.celda i { height: 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent); }
+.celda code { font: 0.66rem var(--font-mono); color: var(--muted-foreground); overflow-wrap: anywhere; }
+.tabla-envoltura { overflow-x: auto; border-radius: var(--radius-lg); background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { text-align: left; padding: 9px 14px; border-top: 1px solid var(--border); vertical-align: middle; }
+thead th { border-top: 0; color: var(--muted-foreground); font-weight: 600; }
+td code { font: 0.8rem var(--font-mono); }
+.punto { display: inline-block; width: 16px; height: 16px; border-radius: 5px; vertical-align: -3px; margin-right: 8px; box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--foreground) 15%, transparent); }
+.ok { color: var(--foreground); font-weight: 600; }
+.mal { color: var(--destructive); font-weight: 700; }
+
+/* Forma y movimiento */
+.formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+.forma { background: var(--card); border-radius: var(--radius-lg); padding: 18px; display: grid; gap: 10px; justify-items: start; }
+.forma i { display: block; width: 72px; height: 48px; background: var(--muted); box-shadow: inset 0 0 0 1.5px var(--input); }
+.reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.regla { background: var(--card); border-radius: var(--radius-lg); padding: 20px; display: grid; gap: 10px; }
+.regla ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.demo { display: grid; gap: 14px; background: var(--card); border-radius: var(--radius-lg); padding: 20px; }
+.demo-escena { display: grid; gap: 10px; min-height: 160px; }
+.demo-escena.juega .tarjeta-demo { animation: crece 600ms var(--resorte) both; }
+.demo-escena.juega .pastilla { animation: salta 500ms var(--resorte) both; }
+.demo-escena.juega .pastilla:nth-child(2) { animation-delay: 90ms; }
+.demo-escena.juega .pastilla:nth-child(3) { animation-delay: 180ms; }
+.tarjeta-demo { background: var(--muted); border-radius: var(--radius-lg); padding: 16px; }
+@keyframes crece { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@keyframes salta { from { opacity: 0; transform: scale(0.5); } }
+
+pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: var(--radius-lg); padding: 20px; font: 0.78rem/1.6 var(--font-mono); max-height: 520px; }
+
+/* Respaldos */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .boton, .pastilla, .cita, .caja-pregunta { border: 1px solid CanvasText; }
+}
+
+/* Impresión: una sección por hoja, sin lo técnico, con copias en claro */
+.solo-impresion { display: none; }
+@media print {
+  @page { size: 1280px 880px; margin: 0; }
+  html { font-size: 100%; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .envoltura { max-width: none; padding: 36px 48px; gap: 0; }
+  .no-print { display: none !important; }
+  .solo-impresion { display: grid; }
+  .seccion, .portada { break-before: page; min-height: 808px; align-content: start; }
+  .portada { break-before: auto; height: 808px; overflow: hidden; }
+  .celular { width: 300px; }
+}
+</style>
+
+<div class="envoltura" id="raiz">
+  <section class="portada">
+    <span class="marca"><i>§</i>Asistente de conocimiento · IT Delivery</span>
+    <h1>Grafito y <mark>rosa</mark></h1>
+    <p class="lema">El sistema visual del asistente: dirección Expresiva, grafito sereno para leer y trabajar, rosa eléctrico solo en lo que importa: las fuentes, las citas y lo que pide atención.</p>
+    <div class="barra no-print">
+      <div class="segmento" role="group" aria-label="Tema">
+        <button type="button" data-tema="light">Claro</button>
+        <button type="button" data-tema="dark">Oscuro</button>
+        <button type="button" data-tema="">Sistema</button>
+      </div>
+      <span class="suave mono">2026-11-30 · Grupo 01</span>
+    </div>
+  </section>
+
+  <section class="seccion" id="celular">
+    <header><h2>Celular</h2><p class="suave">Tres pantallas reales: entrar, preguntar y subir un documento. El celular es secundario, pero todo funciona igual.</p></header>
+    <div class="celulares" data-clonar></div>
+  </section>
+
+  <section class="seccion" id="web">
+    <header><h2>Web</h2><p class="suave">El computador es el lugar principal: filtros a la izquierda, la pregunta como titular, la respuesta y sus fuentes.</p></header>
+    <div data-clonar-web></div>
+  </section>
+
+  <section class="seccion" id="letra">
+    <header><h2>Letra</h2><p class="suave">Tres familias, cada una con un trabajo. Texto base de 17 px, en porcentaje para respetar el tamaño del sistema; nada menor a 14 px.</p></header>
+    <div class="letras">
+      <div class="familia"><span class="suave">Títulos y la pregunta</span><span class="muestra" style="font-family:var(--font-display);font-weight:750;letter-spacing:-0.03em">Bricolage Grotesque</span><p>Grotesca expresiva con eje óptico: aprieta en grande y se abre en chico.</p></div>
+      <div class="familia"><span class="suave">Texto e interfaz</span><span class="muestra" style="font-family:var(--font-sans);font-weight:600">Figtree</span><p>Clara y cercana, con aperturas amplias para leer respuestas largas.</p></div>
+      <div class="familia"><span class="suave">Números, fechas y rutas</span><span class="muestra" style="font-family:var(--font-mono);font-size:2rem">2026-09-18</span><p>Geist Mono, solo para lo que se compara o se copia: puertos, fechas, rutas, F1.</p></div>
+    </div>
+    <div class="escala-tipo">
+      <div><code>14 · meta</code><span style="font-size:0.82rem" class="suave">jrios → rquispe · modificado 2026-09-18</span></div>
+      <div><code>15 · secundario</code><span style="font-size:0.88rem">Respuesta generada por IA; verifique la fuente.</span></div>
+      <div><code>17 · texto</code><span>Los clientes usan el puerto 9093 con el listener SASL_SSL.</span></div>
+      <div><code>20 · título</code><span style="font-size:1.18rem;font-weight:650">Configuración de Kafka</span></div>
+      <div><code>28 · pregunta</code><span style="font:750 1.65rem/1.1 var(--font-display);letter-spacing:-0.025em">¿Qué puerto usan los clientes de Kafka?</span></div>
+      <div><code>40 · portada</code><span style="font:800 2.35rem/1.05 var(--font-display);letter-spacing:-0.035em">Bienvenido</span></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="color">
+    <header><h2>Color</h2><p class="suave">Tres capas. Los primitivos tienen nombre de material; las pantallas usan solo los semánticos, con los nombres de shadcn; los de componente nombran lo propio del asistente.</p></header>
+    <div class="primitivos" id="primitivos"></div>
+    <div class="tabla-envoltura"><table id="semanticos"></table></div>
+    <div class="tabla-envoltura"><table>
+      <thead><tr><th>Componente</th><th>Usa</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td><code>--cita</code></td><td><code>accent</code></td><td>Las marcas F1, F2 dentro de la respuesta</td></tr>
+        <tr><td><code>--resalte</code></td><td><code>rosa-500</code> / <code>rosa-400</code></td><td>Número de cada fuente, palabra clave de la pregunta, estrellas, foco</td></tr>
+        <tr><td><code>--aviso</code></td><td><code>warning</code></td><td>Aviso de acceso restringido</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="seccion" id="forma">
+    <header><h2>Forma y movimiento</h2><p class="suave">El efecto de esta dirección es el movimiento con resorte y las formas que responden. Se usa donde ayuda a encontrar algo; nunca encima del texto que se lee.</p></header>
+    <div class="formas">
+      <div class="forma"><i style="border-radius:var(--radius-sm)"></i><b>sm · 10 px</b><span class="suave">Campos, citas</span></div>
+      <div class="forma"><i style="border-radius:var(--radius-md)"></i><b>md · 16 px</b><span class="suave">Botones, avisos</span></div>
+      <div class="forma"><i style="border-radius:var(--radius-lg)"></i><b>lg · 24 px</b><span class="suave">Tarjetas</span></div>
+      <div class="forma"><i style="border-radius:var(--radius-xl)"></i><b>xl · 32 px</b><span class="suave">Contenedor de la respuesta</span></div>
+      <div class="forma"><i style="border-radius:999px"></i><b>Píldora</b><span class="suave">Fuentes, navegación, caja de pregunta</span></div>
+      <div class="forma"><i style="border-radius:16px 16px 16px 5px"></i><b>Firma</b><span class="suave">La marca § y el resaltado: una esquina corta</span></div>
+    </div>
+    <div class="reglas">
+      <div class="regla"><b>Se mueve</b><ul><li>La tarjeta de respuesta entra con resorte, 600 ms.</li><li>Las fuentes saltan una tras otra, cada 90 ms.</li><li>El botón cambia de forma al presionarlo: de 16 a 10 px y 96 %.</li><li>Al tocar F1, su fuente late una vez con el anillo rosa.</li><li>El cambio de pantalla usa View Transitions.</li></ul></div>
+      <div class="regla"><b>No se mueve</b><ul><li>El texto de la respuesta una vez escrito.</li><li>Nada en bucle, salvo el cursor mientras el modelo escribe.</li><li>Sin parallax ni animación al desplazarse.</li><li>Sin transparencias debajo del texto.</li><li>Con «reducir movimiento» del sistema, todo queda quieto.</li></ul></div>
+    </div>
+    <div class="demo no-print">
+      <div class="demo-escena" id="demo">
+        <div class="tarjeta-demo">Los clientes usan el puerto <span class="mono">9093</span> con SASL_SSL <span class="cita">F1</span></div>
+        <div class="fuentes"><span class="pastilla"><span class="n">1</span><span><b>Configuración de Kafka</b><span class="meta">jrios → rquispe</span></span></span><span class="pastilla"><span class="n">2</span><span><b>Kafka broker setup</b><span class="meta">dlee → dlee</span></span></span></div>
+      </div>
+      <button type="button" class="boton" id="jugar">Reproducir el movimiento</button>
+    </div>
+  </section>
+
+  <section class="seccion no-print" id="respaldo">
+    <header><h2>Respaldos</h2><p class="suave">Lo que pasa cuando el sistema o la persona piden otra cosa.</p></header>
+    <div class="reglas">
+      <div class="regla"><b>Accesibilidad</b><ul><li><code>prefers-reduced-motion</code>: sin animaciones ni transiciones.</li><li><code>forced-colors</code>: bordes visibles en botones, citas y fuentes.</li><li>Contraste medido en los dos temas; texto 4,5:1 y bordes de campo 3:1.</li><li>Cada estado lleva texto: el color nunca habla solo.</li></ul></div>
+      <div class="regla"><b>Técnica</b><ul><li><code>linear()</code> para los resortes: si el navegador no lo entiende, usa la curva suave.</li><li>Sin <code>backdrop-filter</code>: no hay cristal que respaldar.</li><li>Fuentes con respaldo del sistema y descarga sin bloqueo.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="seccion no-print" id="css">
+    <header><h2>CSS para el proyecto</h2><p class="suave">Listo para <span class="mono">frontend/src/app.css</span> con Tailwind 4 y shadcn-svelte: tokens, <span class="mono">@theme inline</span> y utilidades.</p></header>
+    <pre class="css" id="codigo"></pre>
+  </section>
+</div>
+
+<template id="tpl-celulares">
+  <div class="celular">
+    <div class="estado"><span>9:41</span><span>5G</span></div>
+    <div class="pantalla">
+      <span class="marca"><i>§</i>Asistente</span>
+      <p class="pregunta" style="font-size:2.1rem;margin-top:18px">Bienvenido</p>
+      <p class="suave">Inicia sesión con tu cuenta de GitLab. Solo verás información de los proyectos a los que ya tienes acceso.</p>
+      <div class="lista-usuarios">
+        <div><span><b>Mauricio Aldana</b><br><span class="meta">Practicante</span></span><span class="idioma">ES</span></div>
+        <div><span><b>Eder Benites</b><br><span class="meta">Casa matriz</span></span><span class="idioma">EN</span></div>
+        <div><span><b>Henry Campos</b><br><span class="meta">Gestor de proyecto</span></span><span class="idioma">ES</span></div>
+      </div>
+      <p class="meta">Piloto: GitLab está simulado.</p>
+    </div>
+  </div>
+  <div class="celular">
+    <div class="estado"><span>9:41</span><span>5G</span></div>
+    <div class="pantalla">
+      <div class="arriba"><span class="marca"><i>§</i></span><span class="avatar">MA</span></div>
+      <p class="pregunta">¿Qué <mark>puerto</mark> usan los clientes de Kafka?</p>
+      <div class="tarjeta" style="padding:16px">
+        <p>Los clientes usan el puerto <span class="mono">9093</span> con SASL_SSL <span class="cita">F1</span>. El <span class="mono">9092</span> quedó cerrado tras la migración a KRaft <span class="cita">F2</span>.</p>
+        <span class="pastilla"><span class="n">1</span><span><b>Configuración de Kafka</b><span class="meta">jrios → rquispe · <span class="mono">2026-09-18</span></span></span></span>
+        <p class="etiqueta-ia">Respuesta generada por IA; verifique la fuente.</p>
+      </div>
+      <div class="aviso"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>Acceso restringido:</b> hay información en «Nube privada».</span></div>
+      <button type="button" class="boton flotante">Nueva pregunta</button>
+    </div>
+  </div>
+  <div class="celular">
+    <div class="estado"><span>9:41</span><span>5G</span></div>
+    <div class="pantalla">
+      <div class="arriba"><span class="marca"><i>§</i></span><span class="avatar">HA</span></div>
+      <p class="pregunta">Subir un documento</p>
+      <p class="suave" style="font-size:0.9rem">Se guarda en el repositorio del proyecto y se indexa al instante.</p>
+      <label class="campo"><span>Proyecto</span><span class="entrada">Big Data <span aria-hidden="true">⌄</span></span></label>
+      <div class="campo"><span>Archivo markdown</span><div class="zona"><b style="color:var(--foreground)">guia-de-hive.md</b><span class="meta"><span class="mono">2,4</span> KB</span></div></div>
+      <p class="error"><b>No se pudo subir:</b> el archivo pasa de 512 KB. Elige uno más liviano.</p>
+      <button type="button" class="boton">Subir e indexar</button>
+      <div class="exito"><b>Indexado:</b> <span class="mono">3</span> fragmentos · <span class="mono">0</span> secretos ocultos</div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-web">
+  <div class="web">
+    <div class="web-barra">
+      <span class="marca"><i>§</i>Asistente de conocimiento</span>
+      <div class="nav"><span class="on">Preguntar</span><span>Subir documento</span></div>
+      <span style="margin-left:auto" class="meta">Mauricio Aldana · Practicante</span>
+      <span class="avatar">MA</span>
+    </div>
+    <div class="web-cuerpo">
+      <aside class="filtros">
+        <b>Proyectos</b>
+        <label><span class="caja on">✓</span>Todos mis proyectos</label>
+        <label><span class="caja"></span>Big Data <span class="meta mono">10</span></label>
+        <label><span class="caja"></span>Glosario <span class="meta mono">1</span></label>
+        <b>Tipo de documento</b>
+        <label><span class="caja on">✓</span>Guías y procedimientos</label>
+        <label><span class="caja on">✓</span>Estado de proyecto</label>
+        <b>Idioma del documento</b>
+        <label><span class="caja on">✓</span>Español</label>
+        <label><span class="caja on">✓</span>English</label>
+      </aside>
+      <div class="web-main">
+        <div class="caja-pregunta"><span>Escribe tu pregunta en español o inglés…</span><button type="button" class="boton">Preguntar</button></div>
+        <p class="pregunta">¿Qué <mark>puerto</mark> usan los clientes de Kafka?</p>
+        <div class="tarjeta" style="border-radius:var(--radius-xl);padding:24px">
+          <p style="font-size:1.05rem">Los clientes usan el puerto <span class="mono">9093</span> con el listener SASL_SSL <span class="cita">F1</span>. Un documento anterior indicaba el <span class="mono">9092</span> sin cifrado; quedó cerrado tras la migración a KRaft <span class="cita">F2</span>. La fuente principal la modificó rquispe el <span class="mono">2026-09-18</span>; su autor original es jrios.</p>
+          <div class="fuentes">
+            <span class="pastilla"><span class="n">1</span><span><b>Configuración de Kafka</b><span class="meta">jrios → rquispe · <span class="mono">2026-09-18</span></span></span></span>
+            <span class="pastilla"><span class="n">2</span><span><b>Kafka broker setup</b><span class="meta">dlee → dlee · <span class="mono">2026-02-20</span></span></span></span>
+          </div>
+          <div class="fuente-abierta"><b>Configuración de Kafka</b><span class="ruta">big-data/kafka-configuracion.md <em>§ Puertos</em></span><span class="meta">El puerto 9092 sin cifrado quedó cerrado en el firewall desde la migración.</span></div>
+          <div class="pie"><span class="etiqueta-ia">Respuesta generada por IA; verifique la fuente.</span><span class="estrellas">¿Te sirvió? <b>★★★★☆</b></span></div>
+        </div>
+        <div class="aviso"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>Acceso restringido:</b> puede haber información relevante en «Nube privada». Solicita acceso a su responsable.</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+const PRIMITIVOS = {
+  'Grafito': ['grafito-950', 'grafito-900', 'grafito-800', 'grafito-700', 'grafito-500', 'grafito-400', 'grafito-300'],
+  'Tiza': ['tiza-200', 'tiza-100', 'tiza-50', 'tiza-0'],
+  'Rosa eléctrico': ['rosa-900', 'rosa-700', 'rosa-500', 'rosa-400', 'rosa-200', 'rosa-100'],
+  'Ámbar y rojo': ['ambar-900', 'ambar-700', 'ambar-300', 'ambar-100', 'rojo-600', 'rojo-300'],
+};
+// Semánticos: [nombre, claro, oscuro, contra qué se mide, mínimo]
+const SEMANTICOS = [
+  ['background', 'tiza-50', 'grafito-950'],
+  ['foreground', 'grafito-950', 'tiza-50', 'background', 4.5],
+  ['card', 'tiza-0', 'grafito-900'],
+  ['primary', 'grafito-950', 'tiza-50'],
+  ['primary-foreground', 'tiza-50', 'grafito-950', 'primary', 4.5],
+  ['muted', 'tiza-100', 'grafito-800'],
+  ['muted-foreground', 'grafito-500', 'grafito-300', 'background', 4.5],
+  ['accent', 'rosa-100', 'rosa-900'],
+  ['accent-foreground', 'rosa-700', 'rosa-200', 'accent', 4.5],
+  ['destructive', 'rojo-600', 'rojo-300', 'card', 3],
+  ['border', 'tiza-200', 'grafito-700'],
+  ['input', 'grafito-400', 'grafito-400', 'card', 3],
+  ['ring', 'rosa-500', 'rosa-400', 'background', 3],
+  ['warning', 'ambar-100', 'ambar-900'],
+  ['warning-foreground', 'ambar-700', 'ambar-300', 'warning', 4.5],
+  ['resalte-foreground', 'grafito-950', 'grafito-950', 'resalte', 4.5],
+];
+const RESALTE = { claro: 'rosa-500', oscuro: 'rosa-400' };
+
+const raiz = getComputedStyle(document.documentElement);
+const valor = (nombre) => raiz.getPropertyValue(`--${nombre}`).trim();
+const lch = (nombre) => valor(nombre).match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)/).slice(1).map(Number);
+
+function luminancia([L, C, H]) {
+  const h = (H * Math.PI) / 180, a = C * Math.cos(h), b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const lim = (v) => Math.min(1, Math.max(0, v));
+  return 0.2126 * lim(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s)
+    + 0.7152 * lim(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s)
+    + 0.0722 * lim(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s);
+}
+function contraste(x, y) {
+  const [a, b] = [luminancia(lch(x)), luminancia(lch(y))].sort((p, q) => q - p);
+  return (a + 0.05) / (b + 0.05);
+}
+
+document.getElementById('primitivos').innerHTML = Object.entries(PRIMITIVOS).map(([grupo, nombres]) => `
+  <div class="rampa"><b>${grupo}</b><div class="rampa-celdas">${nombres.map((n) => `<span class="celda"><i style="background:var(--${n})"></i>${n}<code>${valor(n)}</code></span>`).join('')}</div></div>`).join('');
+
+const semantico = (fila, tema) => (fila === 'resalte' ? RESALTE[tema] : SEMANTICOS.find((s) => s[0] === fila)[tema === 'claro' ? 1 : 2]);
+function medida(fila, tema) {
+  if (!fila[3]) return '<td class="suave">—</td>';
+  const r = contraste(fila[tema === 'claro' ? 1 : 2], semantico(fila[3], tema));
+  return `<td class="${r >= fila[4] ? 'ok' : 'mal'}"><span class="mono">${r.toFixed(2).replace('.', ',')}:1</span>${r >= fila[4] ? '' : ' bajo'}</td>`;
+}
+document.getElementById('semanticos').innerHTML = `<thead><tr><th>Semántico</th><th>Claro</th><th>Oscuro</th><th>Contraste claro</th><th>Contraste oscuro</th></tr></thead><tbody>${SEMANTICOS.map((f) => `<tr><td><code>--${f[0]}</code></td><td><span class="punto" style="background:var(--${f[1]})"></span><code>${f[1]}</code></td><td><span class="punto" style="background:var(--${f[2]})"></span><code>${f[2]}</code></td>${medida(f, 'claro')}${medida(f, 'oscuro')}</tr>`).join('')}</tbody>`;
+
+// Celular y web, más copias en claro solo para imprimir
+const celulares = document.querySelector('[data-clonar]');
+celulares.append(document.getElementById('tpl-celulares').content.cloneNode(true));
+const web = document.querySelector('[data-clonar-web]');
+web.append(document.getElementById('tpl-web').content.cloneNode(true));
+for (const [id, plantilla] of [['celular', 'tpl-celulares'], ['web', 'tpl-web']]) {
+  const copia = document.getElementById(id).cloneNode(true);
+  copia.id = `${id}-claro`;
+  copia.classList.add('claro', 'solo-impresion');
+  copia.querySelector('h2').textContent += ' · tema claro';
+  document.getElementById(id).after(copia);
+}
+
+// CSS listo para el proyecto, generado de los mismos tokens
+const prim = Object.values(PRIMITIVOS).flat();
+const semanticosCss = (tema) => SEMANTICOS.filter((s) => s[0] !== 'resalte-foreground').map((s) => `  --${s[0]}: var(--${s[tema === 'claro' ? 1 : 2]});`).join('\n');
+document.getElementById('codigo').textContent = `@import 'tailwindcss';
+
+/* Primitivos: nombre de material. Las pantallas no los usan directo */
+:root {
+${prim.map((n) => `  --${n}: ${valor(n)};`).join('\n')}
+}
+
+/* Semánticos con los nombres de shadcn */
+:root {
+${semanticosCss('claro')}
+  --cita: var(--accent);
+  --cita-foreground: var(--accent-foreground);
+  --resalte: var(--rosa-500);
+  --resalte-foreground: var(--grafito-950);
+  --radius: 1rem;
+}
+
+.dark {
+${semanticosCss('oscuro')}
+  --resalte: var(--rosa-400);
+}
+
+@theme inline {
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+${['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'border', 'input', 'ring', 'warning', 'warning-foreground', 'cita', 'cita-foreground', 'resalte', 'resalte-foreground'].map((n) => `  --color-${n}: var(--${n});`).join('\n')}
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 8px);
+  --radius-xl: calc(var(--radius) + 16px);
+  --ease-resorte: ${valor('resorte')};
+  --ease-suave: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* La esquina corta de la firma: marca § y resaltado */
+@utility forma-firma {
+  border-radius: var(--radius) var(--radius) var(--radius) calc(var(--radius) / 3);
+}
+
+/* Botón que cambia de forma al presionarlo */
+@utility presionable {
+  transition: border-radius 350ms var(--ease-resorte), transform 350ms var(--ease-resorte);
+  &:active { border-radius: calc(var(--radius) - 6px); transform: scale(0.96); }
+}
+
+/* Entrada con resorte, sin JavaScript */
+@utility entra-resorte {
+  transition: opacity 600ms var(--ease-resorte), translate 600ms var(--ease-resorte), scale 600ms var(--ease-resorte);
+  @starting-style { opacity: 0; translate: 0 16px; scale: 0.96; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}`;
+
+// Tema y demostración de movimiento
+function marcarTema() {
+  const actual = document.documentElement.dataset.theme ?? '';
+  document.querySelectorAll('[data-tema]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === actual)));
+}
+document.querySelectorAll('[data-tema]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.tema) document.documentElement.dataset.theme = b.dataset.tema;
+  else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('tema', b.dataset.tema); } catch {}
+  marcarTema();
+}));
+try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch {}
+marcarTema();
+document.getElementById('jugar').addEventListener('click', () => {
+  const escena = document.getElementById('demo');
+  escena.classList.remove('juega');
+  void escena.offsetWidth;
+  escena.classList.add('juega');
+});
+</script>

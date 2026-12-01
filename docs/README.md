@@ -55,6 +55,7 @@ Lo que se construye.
 
 - [Brief](identidad/brief.md): para quién, cómo debe sentirse y qué se evita.
 - [Investigación](identidad/investigacion.md): tendencias de 2026, estudios y fuentes.
+- [Sistema Grafito y rosa](identidad/sistema.html): el sistema elegido: celular, web, letra, color en tres capas, forma, movimiento, respaldos y el CSS para el proyecto. Artifact: https://claude.ai/artifact/PTcVLdy1gooWHBHjiBBdWH
 - [Paletas](identidad/paletas.html): seis paletas para Expresiva, en claro y oscuro, con contraste y vista animada. Artifact: https://claude.ai/artifact/UK4EvV4VerstaLFgHkJQwk
 - [Direcciones](identidad/direcciones.html): las diez direcciones sobre la pantalla Preguntar, con contraste, comparación, recomendación y mezclador. Publicada como artifact: https://claude.ai/artifact/BWCLpciwef5H8rSihprLHH
 
