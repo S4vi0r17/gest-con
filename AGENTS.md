@@ -39,7 +39,7 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 | `evaluacion/` | Preguntas de evaluación, `evaluar.py` y una carpeta de resultados por corrida |
 | `mockups/` | `.excalidraw` y sus PNG. Los hace el equipo |
 | `informe/` | Genera el `.docx` del E6 |
-| `scripts/` | `verificar.sh` (formato, lint, pruebas y build) y `captura.mjs` (capturas PNG y PDF con Chrome) |
+| `scripts/` | `verificar.sh` (formato, lint, pruebas y build), `captura.mjs` (capturas PNG y PDF con Chrome) y `marca.py` (imágenes de la marca) |
 | `compose.yaml` | `db`, `api` y `web` en Docker |
 | `.agents/skills/` | Skills, una carpeta por skill. Claude Code las lee por `.claude/skills` |
 

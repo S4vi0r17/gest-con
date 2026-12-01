@@ -57,7 +57,8 @@ Lo que se construye.
 - [Investigación](identidad/investigacion.md): tendencias de 2026, estudios y fuentes.
 - [Sistema Grafito y rosa](identidad/sistema.html): el sistema elegido: celular, web, letra, color en tres capas, forma, movimiento, respaldos y el CSS para el proyecto. Artifact: https://claude.ai/artifact/PTcVLdy1gooWHBHjiBBdWH
 - [Sistema en PDF](identidad/sistema.pdf): 8 hojas para el informe y la defensa, en oscuro con copias en claro.
-- [Prompts del ícono](identidad/prompts-icono.md): qué representa, colores y prompts para generarlo con IA.
+- [Marca](identidad/marca.md): el símbolo, qué significa, sus archivos para web y celular, y cómo regenerarlos.
+- [Prompts del ícono](identidad/prompts-icono.md): conceptos y prompts con los que se generó el símbolo.
 
 ## Plan y registro
 

@@ -18,6 +18,8 @@ Cada bloque termina funcionando y probado antes de pasar al siguiente: siempre h
 6. [ ] Días 6-7: panel del administrador (indexación, secretos, reportes, métricas, vacíos) + CU3/CU4 + ciclo SECI (borrador → editar → publicar).
 7. [ ] Día 8: `pytest` completo (funcionales, seguridad, integración) + conjunto de evaluación + `evaluar.py` + corrida de calibración y corrida final + gráficos.
 8. [ ] Días 9-10: informe .docx del E6 con evidencias reales; pulido visual; README final; ensayo de la demo con el [guion](../guias/demo.md).
+   - [x] Marca: símbolo, íconos para web y celular, logos y vista previa ([marca](../identidad/marca.md)).
+   - [ ] Cambiar el § de la cabecera (`Marca.svelte`) por el símbolo nuevo y actualizar `forma-firma` en [diseño](../convenciones/diseno.md).
 
 ## Si el tiempo aprieta
 
