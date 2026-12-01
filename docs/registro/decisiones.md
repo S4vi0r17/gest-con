@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-12-01
 
+- **El editor de borradores se guarda solo (1,5 s después de la última tecla y al salir); se quita el botón «Guardar».**
+  Motivo: pedido del equipo tras probar. Decía «Guardado» sin que nadie hubiera guardado, y salir con cambios los perdía sin aviso. Guardar solo evita las dos cosas sin diálogos del navegador.
+
+- **Si el documento de un vacío resuelto se borra o se archiva, el vacío vuelve a quedar abierto y acepta un borrador nuevo.**
+  Motivo: el conocimiento ya no está en el índice. Antes, el vacío quedaba «publicado» sin documento y redactar respondía 409 para siempre.
+- **Botón deshabilitado con colores `muted` en vez de 50 % de opacidad; navegación sin `overflow` y con etiquetas cortas en el celular.** Detalle en [diseño](../convenciones/diseno.md).
+  Motivo: pedido del equipo tras probar. El 50 % dejaba «Publicar» cerca de 2:1 de contraste, y el `overflow` recortaba la pastilla al rebotar en los extremos.
+
 - **CU4: el orden de la ruta de lectura lo fija una regla; el LLM solo escribe el porqué de cada paso.** Va en [adaptaciones](../piloto/adaptaciones.md).
   Motivo: el mismo orden en cada demo, y la ruta sirve aunque el LLM no responda.
 - **El ciclo SECI lo usa solo el administrador, desde su panel.** Va en [adaptaciones](../piloto/adaptaciones.md).

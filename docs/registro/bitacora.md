@@ -8,7 +8,7 @@ Estado al cierre del 2026-12-01. Una sesión nueva empieza aquí y en [tareas](.
 
 - **Funciona de punta a punta.** `docker compose up -d` levanta `db` (PostgreSQL 19 + pgvector), `api` (FastAPI, Python 3.14) y `web` (Svelte en `localhost:5173`).
 - **Qué hace hoy:** todo el alcance salvo las pruebas piloto: entrar, preguntar con streaming y citas, aviso de acceso restringido, abstención, secretos, valorar, reportar, subir markdown, estado del proyecto (CU3), ruta de lectura (CU4), panel del administrador y ciclo SECI completo.
-- **Calidad:** 94 pruebas; `scripts/verificar.sh` termina en `Todo en orden.`; `svelte-check` sin errores ni advertencias.
+- **Calidad:** 95 pruebas; `scripts/verificar.sh` termina en `Todo en orden.`; `svelte-check` sin errores ni advertencias.
 - **Hecho:** tareas 1 a 4 y 6, el rediseño y la revisión del repo contra las convenciones.
 - **Siguiente:** tarea 7, pruebas piloto.
   - Crear `evaluacion/` con el conjunto de preguntas (redactadas o revisadas por el equipo), `evaluar.py` y una carpeta de resultados por corrida. Usar la skill `evaluar`.
@@ -30,6 +30,23 @@ Estado al cierre del 2026-12-01. Una sesión nueva empieza aquí y en [tareas](.
 
 ## 2026-12-01
 
+- Recorrido completo en el Chrome del equipo (extensión de Claude), en claro, oscuro, ES y EN: Entrar, Preguntar, Proyectos, Subir, Panel y editor. Sin errores en la consola.
+  - Editor: la barra de «Publicar» era fija y semitransparente y tapaba el final de los paneles; se veía el borde de la caja a través. Ahora va debajo en pantallas anchas, y fija y opaca solo en el celular.
+  - El título de la pestaña y el `lang` del documento siguen el idioma, también al recargar.
+  - No se pudo achicar esa ventana a celular: el celular se revisó con `captura.mjs` a 390 px.
+- Editor de borradores revisado tras la prueba del equipo:
+  - Guardado automático en vez de «Guardar»; el estado dice «Se guarda solo», «Guardando…», «Guardado a las 09:37» o el error con «Reintentar». Probado: el texto llegó a la base sin apretar nada.
+  - El encabezado YAML se ve como etiquetas sobre la vista previa: el marcador de `tema` ya no queda escondido.
+  - «ir al siguiente» selecciona el próximo marcador y lleva la vista hasta él.
+  - Un borrador publicado que se vuelve a abrir muestra su documento y «Hacer la pregunta de nuevo»; si el documento se retiró, lo dice.
+  - Panel: la sección Indexación explica qué es cada ejecución; el proyecto por defecto de un vacío no supone que existe Big Data.
+- Revisión de diseño tras la prueba del equipo, en claro y oscuro, computador y celular:
+  - La pastilla de la navegación se veía cuadrada al rebotar en el primer y el último enlace: un `overflow` la recortaba. Sin él, y con etiquetas cortas en el celular, los cuatro enlaces caben en 390 px en ES y EN sin desplazar la página. «Salir» es un ícono en el celular.
+  - Botones deshabilitados legibles: «Publicar» pasó de cerca de 2:1 a cerca de 5,7:1 (claro) y 7:1 (oscuro).
+  - Editor de borrador: dos paneles del alto de la pantalla, cada uno con su desplazamiento, y la barra de acciones debajo.
+  - El cursor de escritura sigue a la última palabra; antes caía en una línea aparte.
+  - Error corregido, con prueba: si el documento publicado de un vacío se borra o se archiva, el vacío vuelve a quedar abierto.
+  - No se pudo probar con la extensión de Chrome: no estaba conectada. Se revisó con `captura.mjs`, congelando las animaciones a mitad del rebote.
 - Probado a mano por el equipo con Groq real: el ciclo SECI con la pregunta de Grafana, en ES y en EN. Ajustes: las pastillas de fuente muestran la sección (dos fuentes del mismo documento se veían iguales) y el editor ya no muestra la explicación después de publicar.
 - Tarea 6 terminada: panel del administrador, CU3, CU4 y ciclo SECI. 29 pruebas nuevas (94 en total).
   - Panel (`/panel`, solo administrador): métricas en total y por idioma, vacíos, indexación con «Reindexar», secretos y reportes.
