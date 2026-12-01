@@ -1,7 +1,7 @@
 # Prompts del ícono
 
 Para generar el ícono del asistente con IA. Sale del [sistema Grafito y rosa](sistema.html), del [brief](brief.md) y del [contexto](../diseno/contexto.md).
-Con la imagen elegida se arman todos los tamaños para web y celular, como en los repos de LagartoSoft y Barrabás.
+Con la imagen elegida se arman todos los tamaños para web y celular.
 
 ## Qué representa
 

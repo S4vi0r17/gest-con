@@ -5,6 +5,12 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Rutas limpias (`/preguntar`, `/subir`) con la Navigation API, en vez de `#/`.**
+  Motivo: pedido del equipo. Sigue siendo una SPA: la Navigation API toma enlaces y botón atrás sin recargar, con menos código que el History API (los enlaces son `<a href>` comunes). Sin ella, los enlaces recargan y todo funciona igual.
+- **Al cambiar de idioma, solo los textos que cambian aparecen enfocándose, en ola.** Se comparan los textos antes y después del cambio; sin librerías.
+  Motivo: pedido del equipo, para que el idioma se mueva como el resto del sistema expresivo. Animar solo lo que cambia evita desenfocar la pantalla entera.
+- **`identidad/prompts-icono.md` ya no nombra otros repos.**
+  Motivo: decisión del equipo; la convención dice que otros repos no son referencia.
 - **Al presionar, el botón se hunde (95 %) y vuelve con resorte; ya no cambia de radio.**
   Motivo: pedido del equipo. Pasar de redondo a cuadrado y volver se sentía raro y poco nativo, sobre todo en las píldoras. Hundirse rápido y soltar con resorte es lo que hacen iOS y Android.
 - **El cambio de tema usa View Transitions: el tema nuevo se abre en círculo desde el botón. Sin librerías.**

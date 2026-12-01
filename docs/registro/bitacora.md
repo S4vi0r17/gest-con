@@ -62,3 +62,6 @@ Estado al cierre del 2026-11-30. Una sesión nueva empieza aquí y en [tareas](.
   - Cambio de tema con View Transitions: el tema nuevo se abre en círculo desde el botón.
   - Revisado con capturas: el menú abierto en claro y en oscuro, y el cambio de tema a mitad de camino. Página del sistema y PDF al día.
   - Borrados los artifacts de direcciones y paletas y el volumen `asistente_postgres`.
+- Rutas limpias `/preguntar` y `/subir` con la Navigation API. Probado: entrar directo a `/subir`, ir con el menú y volver con atrás, sin recarga.
+- Cambio de idioma expresivo: los textos que cambian se enfocan en ola. Revisado con capturas a mitad y al final, en claro y oscuro.
+- `prompts-icono.md` ya no nombra otros repos.

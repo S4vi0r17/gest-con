@@ -8,7 +8,6 @@ Lo que falta definir. No se resuelve inventando: al responder una, pasa a [decis
 - Umbral del aviso de acceso restringido: se define en el piloto.
 - Retención de consultas: 6 meses (propuesta por confirmar).
 - Licencias de BGE-M3 (MIT) y Qwen3 (Apache 2.0): por confirmar.
-- `identidad/prompts-icono.md` nombra otros repos, y la convención dice que no se mencionan. ¿Se quita esa línea? (2026-11-30)
 
 ## Supuestos
 

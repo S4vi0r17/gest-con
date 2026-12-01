@@ -21,7 +21,7 @@ Herramientas del piloto y variables de entorno.
 ## Frontend
 
 - Node 26 LTS. Svelte 5 + Vite 8 + Tailwind 4 + TypeScript, con pnpm. Sin SvelteKit ni librería de componentes.
-- SPA que consume la API de FastAPI con el proxy de Vite. Navegación por hash: `#/preguntar` y `#/subir`.
+- SPA que consume la API de FastAPI con el proxy de Vite. Rutas limpias, `/preguntar` y `/subir`, con la Navigation API: enlaces y botón atrás sin recargar. Vite sirve `index.html` en cualquier ruta.
 - shadcn-svelte 1.8 sobre bits-ui 2, con tokens semánticos en OKLCH (`app.css`). Tema claro, oscuro o del sistema con `mode-watcher`. Íconos de `@lucide/svelte`.
 - Animaciones solo con CSS moderno: `@starting-style`, `linear()` para los resortes y View Transitions.
 - Markdown de las respuestas con `marked`, saneado con `DOMPurify`: el texto viene de documentos que no controlamos.

@@ -53,6 +53,7 @@ Solo con CSS: `@starting-style`, `linear()` y View Transitions.
 | `presionable` | Al presionar se hunde rápido a 95 % y al soltar vuelve con resorte. La forma no cambia: un botón redondo sigue redondo |
 | `latido` | La fuente elegida late una vez con el anillo rosa |
 | View Transitions | Cambio entre Preguntar y Subir documento |
+| Cambio de idioma | Solo los textos que cambian aparecen enfocándose (desenfoque, opacidad y un leve ascenso con resorte), en ola de arriba abajo (`SelectorIdioma`) |
 | Cambio de tema | El tema nuevo se abre en círculo desde su botón (`BotonTema`), con View Transitions y sin librerías |
 
 No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el modelo escribe, sin parallax. Con «reducir movimiento» del sistema, todo queda quieto.
@@ -75,8 +76,8 @@ No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el mode
 `node scripts/captura.mjs <url> <salida.png> [ancho] [alto] [--usuario u] [--js "código"]` saca una captura con Chrome sin ventana. Sirve para revisar una pantalla y para las evidencias del informe. Requiere Node 22 o más y Google Chrome en la máquina.
 
 ```sh
-node scripts/captura.mjs 'http://localhost:5173/#/preguntar' preguntar.png 1280 820 --usuario maldana
-node scripts/captura.mjs 'http://localhost:5173/#/preguntar' oscuro.png 390 844 --usuario maldana --js "document.documentElement.classList.add('dark')"
+node scripts/captura.mjs 'http://localhost:5173/preguntar' preguntar.png 1280 820 --usuario maldana
+node scripts/captura.mjs 'http://localhost:5173/preguntar' oscuro.png 390 844 --usuario maldana --js "document.documentElement.classList.add('dark')"
 ```
 
 Cada cambio de pantalla se revisa en 1280 × 820 y 390 × 844, en los dos temas.
