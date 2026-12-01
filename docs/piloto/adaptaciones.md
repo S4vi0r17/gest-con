@@ -13,7 +13,7 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 | Diseño objetivo | Piloto E6 | Justificación |
 |---|---|---|
 | Huawei Cloud (CCE/ECS, VPC) | Docker Compose local | Sin cuenta institucional; mismos contenedores |
-| CSS (Elasticsearch vectorial) + RDS PostgreSQL | PostgreSQL 16 + pgvector (una sola base) | pgvector ya era la alternativa de D4; búsqueda léxica con `tsvector` |
+| CSS (Elasticsearch vectorial) + RDS PostgreSQL | PostgreSQL 19 + pgvector (una sola base) | pgvector ya era la alternativa de D4; búsqueda léxica con `tsvector` |
 | Qwen3-30B-A3B en ModelArts MaaS | `qwen/qwen3.8-27b` en Groq (capa gratuita) mediante API compatible con OpenAI | Misma familia Qwen que D2. Qwen3-32B, la alternativa de D2 y S5, ya no está en Groq. Gratis y sin tarjeta |
 | BGE-M3 en contenedor propio | BGE-M3 local (`sentence-transformers`, CPU) | El mismo modelo de D3 (licencia MIT), sin costo |
 | OAuth 2.0 de GitLab | GitLab simulado: usuarios de prueba con proyectos asignados, detrás de una interfaz `ProveedorPermisos` | Sin GitLab de la organización; la consulta de permisos se hace igual en cada consulta (D7). Opcional: implementar también `GitLabProvider` real contra GitLab.com |

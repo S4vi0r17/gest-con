@@ -7,8 +7,8 @@ Herramientas del piloto y variables de entorno.
 | Pieza | Elección |
 |---|---|
 | Docker | `compose.yaml` levanta `db`, `api` y (cuando exista) `web`. Nadie instala Python, PostgreSQL ni Node en su máquina. Comandos en [docker.md](../convenciones/docker.md) |
-| Backend | Python 3.12, FastAPI, Pydantic, psycopg directo (SQL a mano, sin ORM) y un solo `schema.sql` idempotente que se aplica al arrancar (sin migraciones). Calidad con `ruff` |
-| Base de datos | PostgreSQL 16 + pgvector (imagen `pgvector/pgvector:pg16`) |
+| Backend | Python 3.14 con uv (`pyproject.toml` y `uv.lock`), FastAPI, Pydantic, psycopg directo (SQL a mano, sin ORM) y un solo `schema.sql` idempotente que se aplica al arrancar (sin migraciones). Calidad con `ruff` |
+| Base de datos | PostgreSQL 19 + pgvector 0.8.7 (imagen `pgvector/pgvector:0.8.7-pg19`) |
 | Embeddings | `sentence-transformers` con `BAAI/bge-m3`: vectores normalizados, similitud coseno |
 | Búsqueda léxica | `tsvector` de PostgreSQL con configuración `simple` (sirve para ambos idiomas) + índice GIN |
 | Fusión | Reciprocal Rank Fusion (k = 60) |
@@ -20,7 +20,7 @@ Herramientas del piloto y variables de entorno.
 
 ## Frontend
 
-- Svelte 5 + Vite 8 + Tailwind 4 + TypeScript, con pnpm. Sin SvelteKit ni librería de componentes.
+- Node 26 LTS. Svelte 5 + Vite 8 + Tailwind 4 + TypeScript, con pnpm. Sin SvelteKit ni librería de componentes.
 - SPA que consume la API de FastAPI con el proxy de Vite. Navegación por hash: `#/preguntar` y `#/subir`.
 - Markdown de las respuestas con `marked`, saneado con `DOMPurify`: el texto viene de documentos que no controlamos.
 - IBM Plex Sans y Mono, incluidas en el proyecto con `@fontsource`.

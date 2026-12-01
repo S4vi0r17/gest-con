@@ -30,6 +30,7 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 | `docs/convenciones/` | Código, documentación, vocabulario, diseño, commits, Docker y agentes |
 | `docs/plan/` | `tareas.md`: orden de trabajo y estado |
 | `docs/registro/` | `bitacora.md`, `decisiones.md` y `preguntas-abiertas.md` |
+| `docs/identidad/` | Identidad visual: brief, investigación, direcciones y sistema de diseño (página y PDF) |
 | `docs/guias/` | Para personas: guion de la demo |
 | `docs/fuentes/` | `entregable-4.docx` y `entregable-5.pdf`. No se editan |
 | `backend/` | API. FastAPI, PostgreSQL con pgvector, BGE-M3 y Groq |
@@ -49,6 +50,7 @@ Una carpeta se crea cuando tiene algo que guardar. Cada una agrupa una sola cosa
 Vale para todo: código, pruebas, documentación e interfaz.
 
 - Minimalista pero robusto. Pocas piezas, cada una bien hecha, probada y fácil de explicar.
+- Lo más actual en tecnología y diseño, salvo que complique: si lo moderno choca con lo simple, gana lo simple.
 - Autoexplicativo. Comentarios solo para lo no obvio.
 - Consistente. Lo mismo se hace igual en todo el repo.
 - Un archivo, una responsabilidad.

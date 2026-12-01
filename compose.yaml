@@ -2,7 +2,7 @@ name: asistente
 
 services:
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:0.8.7-pg19
     environment:
       POSTGRES_USER: gc
       POSTGRES_PASSWORD: gc
@@ -11,7 +11,7 @@ services:
       # 5432 suele estar ocupado por otra instalación
       - "5433:5432"
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - postgres19:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gc -d asistente"]
       interval: 2s
@@ -46,9 +46,6 @@ services:
     environment:
       API_URL: http://api:8000
       HOME: /tmp
-      # pnpm se descarga una vez y queda en el volumen
-      COREPACK_HOME: /repo/frontend/node_modules/.corepack
-      COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
     user: "1000:1000"
     depends_on:
       - api
@@ -61,5 +58,5 @@ services:
     command: sh -c "pnpm install --frozen-lockfile && exec pnpm dev"
 
 volumes:
-  postgres:
+  postgres19:
   node_modules:

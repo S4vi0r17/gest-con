@@ -7,6 +7,7 @@
 - Robusto. Lo que entra de afuera se valida al entrar. Los errores se manejan donde se pueden resolver y llegan al usuario con un mensaje claro.
 - Breve. Sin código muerto ni abstracciones por si acaso.
 - Primero lo que trae la herramienta (FastAPI, PostgreSQL, Svelte), después lo propio.
+- Versiones al día: la más nueva que soporten todas las dependencias. Si lo moderno complica, gana lo simple.
 
 ## Idioma
 

@@ -18,7 +18,7 @@ Minimalista pero robusto.
 
 ## Stack fijado
 
-Python + FastAPI, PostgreSQL 16 + pgvector, BGE-M3 local, Groq con `qwen/qwen3.8-27b` y Svelte 5. Detalle en [stack](stack.md).
+Python + FastAPI, PostgreSQL 19 + pgvector, BGE-M3 local, Groq con `qwen/qwen3.8-27b` y Svelte 5. Detalle en [stack](stack.md).
 Los mockups los hace el equipo en Excalidraw, fuera del código ([mockups](mockups.md)).
 
 ## Funciones incluidas

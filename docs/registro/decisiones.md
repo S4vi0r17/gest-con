@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Lo más actual, salvo que complique: si lo moderno choca con lo simple, gana lo simple.** En `AGENTS.md` y `codigo.md`.
+  Motivo: pedido del equipo.
+- **Stack al día: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7 y Node 26 LTS.** Reemplaza Python 3.12 con pip, PostgreSQL 16 y Node 24.
+  Motivo: pedido del equipo: lo más moderno. Python 3.14 y no 3.15 porque `tokenizers` aún no publica paquetes para 3.15. uv fija versiones exactas en `uv.lock`. Node 26 ya no trae corepack: pnpm se instala con npm.
+- **El volumen de la base cambió a `postgres19`; el de la versión 16 no se borró.**
+  Motivo: un cambio de versión mayor de PostgreSQL pide una base nueva, y borrar un volumen pide confirmación.
+- **Paleta elegida: Grafito y rosa eléctrico, pulida con las tendencias de 2026.**
+  Motivo: elección del equipo, entre seis paletas basadas en las señales de color de 2026.
 - **Dirección visual: Expresiva (Material 3 Expressive), con animación.** Forma, letra (Bricolage Grotesque y Figtree) y esquinas de la propuesta; la paleta se elige aparte entre seis (`identidad/paletas.html`).
   Motivo: elección del equipo. La paleta de la propuesta (coral sobre menta) no convenció.
 - **Movimiento: resorte corto en lo que entra, respuesta en streaming, fuentes que saltan una tras otra y botón que cambia de forma al presionarlo. Todo se apaga con «reducir movimiento».**
