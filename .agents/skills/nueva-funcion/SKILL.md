@@ -11,6 +11,6 @@ description: Construye una función del alcance de punta a punta (especificació
 4. Proponer un plan corto: archivos que cambian, tablas, rutas y pruebas. Esperar la aprobación de la persona.
 5. Escribir primero las pruebas del comportamiento en `backend/tests/test_<tema>.py`, nombradas según [codigo.md](../../../docs/convenciones/codigo.md).
 6. Escribir el código en el módulo que dice `codigo.md`. Si hace falta un archivo nuevo, agregarlo a su tabla.
-7. Si cambió una tabla existente: `docker compose down -v`, `docker compose up -d` y reindexar.
+7. Si cambió una tabla existente: pedir confirmación a la persona (borra la base), y luego `docker compose down -v`, `docker compose up -d` y reindexar.
 8. Actualizar el documento de `docs/piloto/` que describe la función, en el mismo cambio.
 9. Cerrar con la skill `cerrar-tarea`.

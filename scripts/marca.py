@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.12"
+# requires-python = ">=3.14"
 # dependencies = ["fonttools", "brotli", "uharfbuzz"]
 # ///
 """Genera todas las imágenes de la marca desde la geometría del símbolo.
@@ -14,6 +14,7 @@ import io
 import json
 import math
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -65,6 +66,7 @@ def galleta(cx=683, cy=512, radio=242.5, hondo=0.0636, lobulos=8, puntos=64):
     return d + 'Z'
 
 
+# Nombres cortos en la geometría (x, y, r, t, n): es la notación de las fórmulas y de los paths SVG
 def n(valor):
     return f'{valor:.1f}'.rstrip('0').rstrip('.')
 
@@ -105,7 +107,7 @@ def ficha(lado, x=0, y=0):
     )
 
 
-def svg(contenido, ancho=1024, alto=1024, caja=None, extra=''):
+def svg(contenido, ancho=1024, alto=1024, caja=None):
     caja = caja or f'0 0 {ancho} {alto}'
     cabeza = f'<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="{caja}">'
     return f'{cabeza}{contenido}</svg>\n'
@@ -119,6 +121,8 @@ def fondo(color=GRAFITO, ancho=1024, alto=1024):
 
 
 class Pluma:
+    """Pasa un glifo a un path SVG. Los métodos en inglés los pide el protocolo de plumas de fontTools."""
+
     def __init__(self, x, y, factor):
         self.x, self.y, self.f, self.d = x, y, factor, []
 
@@ -245,7 +249,7 @@ def magick(*argumentos):
 
 
 def main():
-    t = Path(tempfile.mkdtemp())
+    temporal = Path(tempfile.mkdtemp())
     x, y, w, h = CAJA
 
     print('Símbolo')
@@ -267,6 +271,7 @@ def main():
             ruta = MARCA / f'logo-{forma}{nombre}.svg'
             escribir(ruta, crear(color))
             png_ancho = 1600 if forma == 'horizontal' else 1000
+            # Sin alto: el logo no es cuadrado y conserva su proporción (png() hace cuadrados)
             subprocess.run(
                 ['rsvg-convert', '-w', str(png_ancho), str(ruta), '-o', str(ruta.with_suffix('.png'))],
                 check=True,
@@ -275,18 +280,18 @@ def main():
     print('Web')
     escribir(WEB / 'favicon.svg', svg(ficha(1024) + escala(simbolo(), EN_FICHA), 32, 32, '0 0 1024 1024'))
     for lado in (16, 32, 48):
-        png(WEB / 'favicon.svg', t / f'favicon-{lado}.png', lado)
-    magick(t / 'favicon-16.png', t / 'favicon-32.png', t / 'favicon-48.png', WEB / 'favicon.ico')
+        png(WEB / 'favicon.svg', temporal / f'favicon-{lado}.png', lado)
+    magick(temporal / 'favicon-16.png', temporal / 'favicon-32.png', temporal / 'favicon-48.png', WEB / 'favicon.ico')
     png(MARCA / 'ficha.svg', WEB / 'icon-192.png', 192)
     png(MARCA / 'ficha.svg', WEB / 'icon-512.png', 512)
     # El sistema redondea el apple-touch-icon y lo pone sobre negro si es transparente: va a sangre
     png(MARCA / 'icono.svg', WEB / 'apple-touch-icon.png', 180)
     # Maskable: el símbolo dentro del círculo de 80 % que Android deja visible
-    escribir(t / 'mascara.svg', svg(fondo() + escala(simbolo(), round(0.4 * 1024 / LEJANO * 0.97, 3))))
-    png(t / 'mascara.svg', WEB / 'icon-mask.png', 512)
-    escribir(t / 'og.svg', vista_previa(1200, 630))
-    png(t / 'og.svg', t / 'og.png', 1200, 630)
-    magick(t / 'og.png', '-strip', WEB / 'og.png')
+    escribir(temporal / 'mascara.svg', svg(fondo() + escala(simbolo(), round(0.4 * 1024 / LEJANO * 0.97, 3))))
+    png(temporal / 'mascara.svg', WEB / 'icon-mask.png', 512)
+    escribir(temporal / 'og.svg', vista_previa(1200, 630))
+    png(temporal / 'og.svg', temporal / 'og.png', 1200, 630)
+    magick(temporal / 'og.png', '-strip', WEB / 'og.png')
     escribir(
         WEB / 'manifest.webmanifest',
         json.dumps(
@@ -315,8 +320,8 @@ def main():
 
     print('Celular')
     # iOS 26: la capa sin fondo para Icon Composer, y el ícono a sangre y sin transparencia para la tienda
-    escribir(t / 'ios-capa.svg', svg(escala(simbolo(), 0.86)))
-    png(t / 'ios-capa.svg', MOVIL / 'ios-capa.png', 1024)
+    escribir(temporal / 'ios-capa.svg', svg(escala(simbolo(), 0.86)))
+    png(temporal / 'ios-capa.svg', MOVIL / 'ios-capa.png', 1024)
     magick(
         MARCA / 'icono.png',
         '-background',
@@ -329,20 +334,21 @@ def main():
     )
     # Android adaptativo, capas de 108 dp a 432 px: el símbolo cabe en el círculo seguro de 66 dp
     seguro = round(33 / 108 * 1024 / LEJANO * 0.97, 3)
-    escribir(t / 'android-frente.svg', svg(escala(simbolo(), seguro)))
-    escribir(t / 'android-monocromo.svg', svg(f'<g color="#fff">{escala(simbolo(tinta=True), seguro)}</g>'))
-    escribir(t / 'android-fondo.svg', svg(fondo()))
+    escribir(temporal / 'android-frente.svg', svg(escala(simbolo(), seguro)))
+    escribir(temporal / 'android-monocromo.svg', svg(f'<g color="#fff">{escala(simbolo(tinta=True), seguro)}</g>'))
+    escribir(temporal / 'android-fondo.svg', svg(fondo()))
     for capa in ('frente', 'monocromo', 'fondo'):
-        png(t / f'android-{capa}.svg', MOVIL / f'android-{capa}.png', 432)
-    png(t / 'mascara.svg', MOVIL / 'play-icono.png', 512)
+        png(temporal / f'android-{capa}.svg', MOVIL / f'android-{capa}.png', 432)
+    png(temporal / 'mascara.svg', MOVIL / 'play-icono.png', 512)
     # Pantalla de carga de Android 12: el símbolo dentro del círculo de 192 de 288 dp
-    escribir(t / 'splash.svg', svg(escala(simbolo(), round(1024 / 3 / LEJANO * 0.97, 3))))
-    png(t / 'splash.svg', MOVIL / 'splash.png', 1152)
-    escribir(t / 'play.svg', vista_previa(1024, 500))
-    png(t / 'play.svg', MOVIL / 'play-destacada.png', 1024, 500)
+    escribir(temporal / 'splash.svg', svg(escala(simbolo(), round(1024 / 3 / LEJANO * 0.97, 3))))
+    png(temporal / 'splash.svg', MOVIL / 'splash.png', 1152)
+    escribir(temporal / 'play.svg', vista_previa(1024, 500))
+    png(temporal / 'play.svg', MOVIL / 'play-destacada.png', 1024, 500)
     # Avatar para GitHub, GitLab y redes: lo recortan en círculo
-    png(t / 'mascara.svg', MARCA / 'avatar.png', 512)
+    png(temporal / 'mascara.svg', MARCA / 'avatar.png', 512)
 
+    shutil.rmtree(temporal)
     print('Listo. Revisar con una captura antes de commitear.')
 
 

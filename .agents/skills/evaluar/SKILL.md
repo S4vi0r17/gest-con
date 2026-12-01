@@ -5,6 +5,7 @@ description: Corre la evaluación piloto (calibración o final), guarda los resu
 
 # Evaluar
 
+`evaluacion/` y `evaluar.py` se crean en la tarea 7; antes, esta skill no tiene qué correr.
 Reglas en [pruebas piloto](../../../docs/piloto/pruebas.md). Metas en [requisitos](../../../docs/diseno/requisitos.md).
 
 1. Confirmar que el índice está al día: `docker compose exec api python -m app.cli reindexar`.
