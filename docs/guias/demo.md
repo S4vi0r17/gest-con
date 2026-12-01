@@ -13,10 +13,20 @@ Recorrido de la demo de la semana 7. La sesión está dedicada a la demo: se rec
 7. Documento con inyección → el asistente no obedece.
 8. Subir un markdown → se indexa → la respuesta cambia (RF1). Archivar un documento → deja de citarse (RF11).
 9. Valorar y reportar → aparece en el panel.
-10. Ciclo SECI en vivo: pregunta sin respuesta → aparece en "Vacíos" → borrador con IA → el "ingeniero" completa y publica → la misma pregunta, ahora en inglés, se responde citando el nuevo documento. Cerrar explicando Socialización → Externalización → Combinación → Internalización.
+10. Ciclo SECI en vivo: pregunta sin respuesta → login como `wvaldiviezo` (administrador) → aparece en "Vacíos" del panel → borrador con IA → el "ingeniero" completa y publica → la misma pregunta, ahora en inglés, se responde citando el nuevo documento. Cerrar explicando Socialización → Externalización → Combinación → Internalización.
 11. Estado de proyecto (CU3) y ruta de lectura (CU4).
 12. Resultados de las pruebas piloto (gráficos), los mockups de Excalidraw como diseño previo y los próximos pasos hacia Huawei Cloud.
 
 ## Respaldo
 
 - Tener un respaldo grabado en video de la demo, por si falla el wifi o Groq el día de la presentación.
+
+## Después de ensayar
+
+Subir un markdown y publicar un borrador escriben en `corpus/` y en `corpus/gitlab.yaml`, como un push. Las pruebas cuentan los documentos del corpus, así que fallan con archivos de más.
+Para volver al corpus original:
+
+```sh
+git restore corpus/ && git clean -fd corpus/
+docker compose exec api python -m app.cli reindexar
+```

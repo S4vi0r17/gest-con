@@ -3,6 +3,23 @@
 Formato: fecha, decisión, motivo. Las más nuevas arriba.
 Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto/adaptaciones.md).
 
+## 2026-12-01
+
+- **CU4: el orden de la ruta de lectura lo fija una regla; el LLM solo escribe el porqué de cada paso.** Va en [adaptaciones](../piloto/adaptaciones.md).
+  Motivo: el mismo orden en cada demo, y la ruta sirve aunque el LLM no responda.
+- **El ciclo SECI lo usa solo el administrador, desde su panel.** Va en [adaptaciones](../piloto/adaptaciones.md).
+  Motivo: los vacíos están en el panel, que es del administrador; el piloto no tiene un rol de responsable por repositorio.
+- **El vacío no tiene tabla: su `id` es el de su consulta más reciente; el proyecto del borrador lo elige el administrador; el `tema` del encabezado empieza como `[COMPLETAR: tema]`.**
+  Motivo: no cambia el esquema (no hay que borrar la base) y el humano decide lo que el LLM no sabe.
+- **CU3 no busca por similitud: usa los informes de estado del proyecto, del más reciente al más antiguo, sin umbral.**
+  Motivo: lo pide el diseño (filtro por tipo, orden por fecha); una pregunta genérica como «¿cómo va el proyecto?» no tiene por qué parecerse al texto del informe.
+- **La subida y la publicación escriben en el corpus con una sola función, `corpus.guardar`. Publicar no pisa un documento existente (409); subir sí lo reemplaza.**
+  Motivo: un solo camino para «hacer un push»; un borrador nunca debe borrar documentación que ya existe.
+- **`gitlab.yaml` se escribe sin anclas `&id`.**
+  Motivo: subir un documento el mismo día dejaba `&id001` y `*id001`, porque las dos fechas son el mismo objeto. El archivo se edita a mano y tiene que seguir siendo legible.
+- **`corpus/big-data/prompts-logo.md` salió del corpus y quedó en `docs/identidad/`, sin commitear, a la espera de que el equipo decida.**
+  Motivo: era una subida de prueba (prompts del logo de un loro): rompía dos pruebas y entraba como documento de Big Data.
+
 ## 2026-11-30
 
 - **El repo no nombra universidad, curso, docente ni grupo. Esos datos solo van en la portada del informe, al exportar.** `curso/curso.md` pasa a `curso/cronograma.md`.

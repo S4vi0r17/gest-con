@@ -22,8 +22,8 @@ Cada bloque termina funcionando y probado antes de pasar al siguiente: siempre h
 
 ## Semana 2: extras, pruebas y documentación
 
-6. [ ] Días 6-7: panel del administrador (indexación, secretos, reportes, métricas, vacíos) + CU3/CU4 + ciclo SECI (borrador → editar → publicar). **Siguiente tarea.** Especificación: [api](../piloto/api.md), [interfaz](../piloto/interfaz.md), [ciclo SECI](../piloto/ciclo-seci.md) y [consulta](../piloto/consulta.md) (modos especiales). Pantallas con el sistema Grafito y rosa ([diseño](../convenciones/diseno.md)).
-7. [ ] Día 8: `pytest` completo (funcionales, seguridad, integración) + conjunto de evaluación + `evaluar.py` + corrida de calibración y corrida final + gráficos.
+6. [x] Días 6-7: panel del administrador (indexación, secretos, reportes, métricas, vacíos) + CU3/CU4 + ciclo SECI (borrador → editar → publicar). Especificación: [api](../piloto/api.md), [interfaz](../piloto/interfaz.md), [ciclo SECI](../piloto/ciclo-seci.md) y [consulta](../piloto/consulta.md) (modos especiales).
+7. [ ] **Siguiente tarea.** Día 8: `pytest` completo (funcionales, seguridad, integración) + conjunto de evaluación + `evaluar.py` + corrida de calibración y corrida final + gráficos.
 8. [ ] Días 9-10: informe .docx del E6 con evidencias reales; pulido visual; README final; ensayo de la demo con el [guion](../guias/demo.md).
    - [x] Marca: símbolo, íconos para web y celular, logos y vista previa ([marca](../identidad/marca.md)).
    - [x] Cambiar el § de la cabecera (`Marca.svelte`) por el símbolo nuevo y actualizar [diseño](../convenciones/diseno.md). `forma-firma` se quitó: quedó sin uso.
@@ -35,7 +35,7 @@ Mejoras encontradas en la revisión del 2026-11-30. Ninguna rompe nada; se hacen
 - [ ] Los permisos se leen de `gitlab.yaml` varias veces por consulta (`usuario_actual`, `validar_filtros`, `flujo`): leer una vez y pasar `autorizados`.
 - [ ] Un solo nombre para el streaming: hoy conviven `flujo` (código) y `stream` (ruta).
 - [ ] `config.py` mezcla prefijos (`embed_*`, `top_k_*`, `db_url`) con nombres en español (`umbral_*`, `sesion_secreto`).
-- [ ] Columnas que nada escribe todavía (`documento.rama`, `commit_sha`, `consulta.modo`, `hallazgo_secreto.notificado`): decir en [base de datos](../piloto/base-de-datos.md) que se guardan por el diseño del E4.
+- [ ] Columnas que nada escribe todavía (`documento.rama`, `commit_sha`, `hallazgo_secreto.notificado`): decir en [base de datos](../piloto/base-de-datos.md) que se guardan por el diseño del E4.
 - [ ] La lista de tipos de documento está en `rutas/consultas.py`, `schema.sql` y `test_corpus.py`.
 - [ ] «Minimalista pero robusto» se repite en `AGENTS.md`, `alcance.md` y `codigo.md`; puertos y tamaño del modelo, en el README y en `docker.md`.
 

@@ -4,26 +4,40 @@ Una línea por avance. Lo más nuevo arriba, también dentro de cada día.
 
 ## Para retomar
 
-Estado al cierre del 2026-11-30. Una sesión nueva empieza aquí y en [tareas](../plan/tareas.md).
+Estado al cierre del 2026-12-01. Una sesión nueva empieza aquí y en [tareas](../plan/tareas.md).
 
 - **Funciona de punta a punta.** `docker compose up -d` levanta `db` (PostgreSQL 19 + pgvector), `api` (FastAPI, Python 3.14) y `web` (Svelte en `localhost:5173`).
-- **Qué hace hoy:** entrar con un usuario de prueba, preguntar con streaming y citas, aviso de acceso restringido, abstención, secretos enmascarados, valorar, reportar y subir markdown.
-- **Calidad:** 65 pruebas; `scripts/verificar.sh` termina en `Todo en orden.`; `svelte-check` sin errores ni advertencias.
-- **Hecho:** tareas 1 a 4, el rediseño (Grafito y rosa, marca Convergencia, movimiento expresivo) y una revisión completa del repo contra las convenciones.
-- **Siguiente:** tarea 6, panel del administrador, CU3, CU4 y ciclo SECI.
-  - Las tablas ya existen: `borrador`, `reporte_obsoleto`, `hallazgo_secreto`, `ejecucion_indexacion`.
-  - Faltan las rutas `admin`, `vacios`, `borradores` y `proyectos/{id}/ruta-lectura`, y sus pantallas.
-  - Usar la skill `nueva-funcion`. Las pantallas nuevas siguen [diseño](../convenciones/diseno.md), con su tabla de movimiento.
-- **Después:** tarea 7 (pruebas piloto con `evaluar.py`; preguntas redactadas o revisadas por el equipo) y tarea 8 (informe .docx y demo). Los mockups los hace el equipo en Excalidraw.
-- **Groq:** clave en `LLM_API_KEY` del `.env`. Modelo `qwen/qwen3.8-27b`; 8000 tokens por minuto, unas 3 consultas por minuto.
+- **Qué hace hoy:** todo el alcance salvo las pruebas piloto: entrar, preguntar con streaming y citas, aviso de acceso restringido, abstención, secretos, valorar, reportar, subir markdown, estado del proyecto (CU3), ruta de lectura (CU4), panel del administrador y ciclo SECI completo.
+- **Calidad:** 94 pruebas; `scripts/verificar.sh` termina en `Todo en orden.`; `svelte-check` sin errores ni advertencias.
+- **Hecho:** tareas 1 a 4 y 6, el rediseño y la revisión del repo contra las convenciones.
+- **Siguiente:** tarea 7, pruebas piloto.
+  - Crear `evaluacion/` con el conjunto de preguntas (redactadas o revisadas por el equipo), `evaluar.py` y una carpeta de resultados por corrida. Usar la skill `evaluar`.
+  - Corrida de calibración: confirma los umbrales (`UMBRAL_EVIDENCIA` 0,55 y `UMBRAL_AVISO_RESTRINGIDO` 0,60). Después, la corrida final y los gráficos.
+  - Especificación en [pruebas](../piloto/pruebas.md) y [plan de evaluación](../diseno/evaluacion.md).
+- **Después:** tarea 8 (informe .docx y demo). Los mockups los hace el equipo en Excalidraw.
+- **Groq:** clave en `LLM_API_KEY` del `.env`. Modelo `qwen/qwen3.8-27b`; 8000 tokens por minuto, unas 3 consultas por minuto. Abrir `/proyectos` gasta dos llamadas (estado y ruta).
 - **Tropiezos conocidos:**
+  - Subir o publicar escribe en `corpus/`: las pruebas fallan con documentos de más. Volver al corpus original con los pasos del [guion de la demo](../guias/demo.md).
+  - En las pruebas, los embeddings falsos reparten las palabras en 1024 casillas: ninguna pregunta queda sin parecido. Para provocar una abstención, el LLM falso responde `SIN_EVIDENCIA`.
   - `docker compose restart` no relee el `.env`: usar `up -d`.
   - Node 26 no trae corepack: pnpm se instala con npm.
   - El `init` de shadcn-svelte se cuelga en Docker: usar `add --yes`.
   - Una tabla cambiada pide `docker compose down -v` (con confirmación) y reindexar.
   - Si el editor marca errores en Svelte o CSS, primero `pnpm check` en `web`: si da 0, es el editor ([docker](../convenciones/docker.md)).
+  - Los breakpoints de Tailwind van en rem del navegador (16 px), no del `html` (17 px): `xl` es 1280 px.
 - **Mejoras anotadas, sin urgencia:** en [tareas](../plan/tareas.md), bloque «Deuda conocida».
-- **Pendiente del equipo:** [preguntas abiertas](preguntas-abiertas.md).
+- **Pendiente del equipo:** [preguntas abiertas](preguntas-abiertas.md) y qué hacer con `docs/identidad/prompts-logo.md` (sin commitear).
+
+## 2026-12-01
+
+- Probado a mano por el equipo con Groq real: el ciclo SECI con la pregunta de Grafana, en ES y en EN. Ajustes: las pastillas de fuente muestran la sección (dos fuentes del mismo documento se veían iguales) y el editor ya no muestra la explicación después de publicar.
+- Tarea 6 terminada: panel del administrador, CU3, CU4 y ciclo SECI. 29 pruebas nuevas (94 en total).
+  - Panel (`/panel`, solo administrador): métricas en total y por idioma, vacíos, indexación con «Reindexar», secretos y reportes.
+  - Ciclo SECI: «Redactar borrador» → editor con vista previa y marcadores resaltados → «Publicar», bloqueado mientras quede un `[COMPLETAR` → se indexa → «Hacer la pregunta de nuevo». Con Groq real, el borrador de «¿Cómo renuevo el certificado TLS…?» salió con 18 marcadores y sin datos inventados.
+  - Proyectos (`/proyectos`): estado del proyecto en streaming con fuentes (CU3) y ruta de lectura con el porqué de cada paso (CU4). Revisado con Groq real.
+  - `corpus.py` une subida y publicación; `gitlab.yaml` ya no se escribe con anclas `&id`.
+  - Revisado con capturas: computador y celular, claro y oscuro. La navegación del celular se desplaza hasta el enlace activo.
+- `corpus/big-data/prompts-logo.md` (subida de prueba) salió del corpus: rompía dos pruebas.
 
 ## 2026-11-30
 
