@@ -58,8 +58,6 @@
   --cita-foreground: var(--accent-foreground);
   --resalte: var(--rosa-500);
   --resalte-foreground: var(--grafito-950);
-  --aviso: var(--warning);
-  --aviso-foreground: var(--warning-foreground);
 
   /* Letra, forma y movimiento */
   --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
@@ -139,7 +137,7 @@ p { margin: 0; }
 .pastilla b { display: block; font-weight: 650; }
 .meta { font-size: 0.8rem; color: var(--muted-foreground); }
 .meta .mono { font-size: 0.95em; }
-.aviso { display: flex; gap: 10px; align-items: flex-start; background: var(--aviso); color: var(--aviso-foreground); border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.88rem; }
+.aviso { display: flex; gap: 10px; align-items: flex-start; background: var(--warning); color: var(--warning-foreground); border-radius: var(--radius-md); padding: 12px 14px; font-size: 0.88rem; }
 .aviso svg { flex: none; margin-top: 2px; }
 .tarjeta { background: var(--card); color: var(--card-foreground); border-radius: var(--radius-lg); padding: 20px; display: grid; gap: 14px; }
 .campo { display: grid; gap: 6px; font-size: 0.9rem; }
@@ -271,7 +269,7 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
         <button type="button" data-tema="dark">Oscuro</button>
         <button type="button" data-tema="">Sistema</button>
       </div>
-      <span class="suave mono">2026-11-30 · Grupo 01</span>
+      <span class="suave mono">2026-11-30</span>
     </div>
   </section>
 
@@ -311,7 +309,6 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
       <tbody>
         <tr><td><code>--cita</code></td><td><code>accent</code></td><td>Las marcas F1, F2 dentro de la respuesta</td></tr>
         <tr><td><code>--resalte</code></td><td><code>rosa-500</code> / <code>rosa-400</code></td><td>Número de cada fuente, palabra clave de la pregunta, estrellas, foco</td></tr>
-        <tr><td><code>--aviso</code></td><td><code>warning</code></td><td>Aviso de acceso restringido</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -324,10 +321,10 @@ pre.css { margin: 0; overflow-x: auto; background: var(--card); border-radius: v
       <div class="forma"><i style="border-radius:var(--radius-lg)"></i><b>lg · 24 px</b><span class="suave">Tarjetas</span></div>
       <div class="forma"><i style="border-radius:var(--radius-xl)"></i><b>xl · 32 px</b><span class="suave">Contenedor de la respuesta</span></div>
       <div class="forma"><i style="border-radius:999px"></i><b>Píldora</b><span class="suave">Fuentes, navegación, caja de pregunta</span></div>
-      <div class="forma"><i style="border-radius:16px 16px 16px 5px"></i><b>Firma</b><span class="suave">El resaltado y la ficha del ícono: una esquina corta</span></div>
+      <div class="forma"><i style="border-radius:16px 16px 16px 5px"></i><b>Ficha</b><span class="suave">Solo la ficha del ícono: una esquina corta</span></div>
     </div>
     <div class="reglas">
-      <div class="regla"><b>Se mueve</b><ul><li>La tarjeta de respuesta entra con resorte, 600 ms.</li><li>Las fuentes saltan una tras otra, cada 90 ms.</li><li>El botón se hunde al presionarlo (95 %) y vuelve con resorte; su forma no cambia.</li><li>Al tocar F1, su fuente late una vez con el anillo rosa.</li><li>El cambio de pantalla usa View Transitions.</li><li>El cambio de tema se abre en círculo desde su botón.</li><li>Al cambiar de idioma, los textos nuevos se enfocan en ola.</li></ul></div>
+      <div class="regla"><b>Se mueve</b><ul><li>Lo que aparece sube con resorte; lo pequeño (casilla, estrellas) salta.</li><li>El botón se hunde al presionarlo y vuelve con resorte; su forma no cambia.</li><li>Las pastillas de idioma y navegación se deslizan al elegido.</li><li>Al tocar F1, su fuente late una vez con el anillo rosa.</li><li>Pantalla, tema e idioma cambian con View Transitions: el contenido sube, el tema se abre en círculo, los textos se enfocan en ola.</li></ul></div>
       <div class="regla"><b>No se mueve</b><ul><li>El texto de la respuesta una vez escrito.</li><li>Nada en bucle, salvo el cursor mientras el modelo escribe.</li><li>Sin parallax ni animación al desplazarse.</li><li>Sin transparencias debajo del texto.</li><li>Con «reducir movimiento» del sistema, todo queda quieto.</li></ul></div>
     </div>
     <div class="demo no-print">
@@ -560,6 +557,12 @@ ${['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-fo
 @utility entra-resorte {
   transition: opacity 600ms var(--ease-resorte), translate 600ms var(--ease-resorte), scale 600ms var(--ease-resorte);
   @starting-style { opacity: 0; translate: 0 16px; scale: 0.96; }
+}
+
+/* Lo pequeño que aparece salta desde chico */
+@utility salta {
+  transition: scale 450ms var(--ease-resorte), opacity 150ms var(--ease-suave);
+  @starting-style { opacity: 0; scale: 0.3; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,7 @@ Muestra en vivo el ciclo del modelo del E4 (apartado 2.1.4): *una pregunta que e
 2. Captura (externalización asistida): botón "Redactar borrador" → el LLM genera un markdown con:
    - el encabezado YAML: `estado: borrador`, `tipo`, `tema` e `idioma` según la política de idioma;
    - la plantilla del E4: Propósito, Prerrequisitos, Pasos, Errores frecuentes, Contacto.
-3. Validación (humano en el circuito): el borrador se abre en un editor simple (textarea con vista previa del markdown) donde el "ingeniero" completa los marcadores. No se puede publicar mientras queden `[COMPLETAR`.
+3. Validación (humano en el circuito): el borrador se abre en un editor simple (campo de texto con vista previa del markdown) donde el "ingeniero" completa los marcadores. No se puede publicar mientras queden `[COMPLETAR`.
 4. Difusión: "Publicar" → `estado: vigente` → se guarda en `corpus/<proyecto>/` → se indexa (misma ruta que subir un markdown) → el vacío se marca como "resuelto" con enlace al documento.
 5. Internalización: se vuelve a hacer la misma pregunta y ahora responde con cita al nuevo documento, incluso si se pregunta en el otro idioma.
 

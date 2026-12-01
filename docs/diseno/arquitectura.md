@@ -20,7 +20,7 @@ Diseño objetivo.
 | D10 | Secretos | Escaneo al indexar + filtro de salida + aviso al líder | Solo filtro de salida |
 | D11 | Alcance | Todos los markdown de la rama principal | Solo carpetas de docs |
 
-Qwen3-32B (D2) y pgvector (D4) son las alternativas que usa el piloto.
+pgvector (D4) es la alternativa que usa el piloto. El LLM, en [adaptaciones](../piloto/adaptaciones.md).
 
 ## Riesgos
 

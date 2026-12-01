@@ -15,10 +15,13 @@ Un término nuevo se agrega aquí antes de usarlo.
 | Evidencia | Fragmentos autorizados que alcanzan para responder | `con_evidencia` |
 | Abstención | Respuesta que dice que no hay evidencia, sin inventar | `con_evidencia = false` |
 | Aviso de acceso restringido | Mensaje con el nombre de un proyecto sin permiso que tiene información relevante, sin su contenido (RF6) | `aviso_restringido` |
-| Vacío de conocimiento | Una pregunta que se respondió con abstención, agrupada por texto | `vacios.py` |
+| Vacío de conocimiento | Una pregunta que se respondió con abstención, agrupada por texto | `vacios.py` (tarea 6) |
 | Borrador | Markdown generado para cubrir un vacío, que una persona completa y publica | `borrador` |
 | Hallazgo | Un secreto encontrado al indexar, ya enmascarado | `hallazgo_secreto` |
 | Reporte | Aviso de un usuario de que un documento está desactualizado | `reporte_obsoleto` |
 | Valoración | Puntaje de 1 a 5 a una respuesta | `valoracion` |
 | Usuario de prueba | Integrante del grupo como usuario simulado de GitLab, con un rol: `maldana`, `ebenites`... | `usuario` |
 | Piloto | Esta versión académica del diseño, sobre el corpus ficticio | — |
+| Preguntar | La pantalla principal: preguntar, leer la respuesta y sus fuentes. No se dice «chat» | `/preguntar`, `Preguntar.svelte` |
+| Subir documento | La pantalla para subir un markdown a un proyecto | `/subir`, `Subir.svelte` |
+| Entrar | El login simulado con un usuario de prueba | `Login.svelte` |

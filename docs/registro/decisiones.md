@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **El repo no nombra universidad, curso, docente ni grupo. Esos datos solo van en la portada del informe, al exportar.** `curso/curso.md` pasa a `curso/cronograma.md`.
+  Motivo: pedido del equipo. El proyecto se explica solo; los datos de la entrega no son parte de él.
+- **Movimiento expresivo con un inventario cerrado en `diseno.md`: piezas (`entra-resorte`, `salta`, `presionable`, `latido`, `conTransicion`) y dónde va cada una.**
+  Motivo: pedido del equipo, expresivo al 100 %. Un solo resorte y una sola lista evitan que cada pantalla invente su animación.
+- **El cambio de pantalla anima solo el contenido (`main`); la cabecera queda quieta.**
+  Motivo: la pastilla de navegación se desliza sola; si la cabecera también se fundiera, se verían dos pastillas.
+- **`SinPermiso` vive en `permisos.py` y la API lo responde con un solo 403 en `main.py`.**
+  Motivo: el mensaje estaba copiado en tres rutas.
 - **Rutas limpias (`/preguntar`, `/subir`) con la Navigation API, en vez de `#/`.**
   Motivo: pedido del equipo. Sigue siendo una SPA: la Navigation API toma enlaces y botón atrás sin recargar, con menos código que el History API (los enlaces son `<a href>` comunes). Sin ella, los enlaces recargan y todo funciona igual.
 - **Al cambiar de idioma, solo los textos que cambian aparecen enfocándose, en ola.** Se comparan los textos antes y después del cambio; sin librerías.
@@ -27,7 +35,7 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
   Motivo: pedido del equipo. Es un signo genérico, de leyes y normas, y no representa al proyecto. El ícono sale de lo propio: varios repositorios, una respuesta, solo lo que se puede leer.
 - **Frontend con el sistema Grafito y rosa sobre shadcn-svelte 1.8 (bits-ui 2), `mode-watcher` y animaciones solo con CSS.**
   Motivo: tokens semánticos con los nombres de shadcn y componentes accesibles ya resueltos; el movimiento con `@starting-style`, `linear()` y View Transitions no suma librerías.
-- **Solo cuatro componentes de shadcn (Button, Checkbox, Label, Skeleton); lo propio del asistente se arma con los tokens.**
+- **Solo cuatro componentes de shadcn (Button, Checkbox, Label, Skeleton); lo propio del asistente se arma con los tokens.** Reemplazada: se sumó Select.
   Motivo: lo mínimo que resuelve bien. Se agregan otros cuando una pantalla los necesite.
 - **`components.json` y `utils.ts` se escribieron a mano y los componentes se agregan con `add --yes`.**
   Motivo: el `init` del CLI espera respuestas interactivas y se cuelga dentro de Docker.
@@ -39,13 +47,13 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
   Motivo: pedido del equipo.
 - **Stack al día: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7 y Node 26 LTS.** Reemplaza Python 3.12 con pip, PostgreSQL 16 y Node 24.
   Motivo: pedido del equipo: lo más moderno. Python 3.14 y no 3.15 porque `tokenizers` aún no publica paquetes para 3.15. uv fija versiones exactas en `uv.lock`. Node 26 ya no trae corepack: pnpm se instala con npm.
-- **El volumen de la base cambió a `postgres19`; el de la versión 16 no se borró.**
+- **El volumen de la base cambió a `postgres19`; el de la versión 16 no se borró.** Reemplazada: ya se borró.
   Motivo: un cambio de versión mayor de PostgreSQL pide una base nueva, y borrar un volumen pide confirmación.
 - **Paleta elegida: Grafito y rosa eléctrico, pulida con las tendencias de 2026.**
   Motivo: elección del equipo, entre seis paletas basadas en las señales de color de 2026.
 - **Dirección visual: Expresiva (Material 3 Expressive), con animación.** Forma, letra (Bricolage Grotesque y Figtree) y esquinas de la propuesta; la paleta se eligió aparte entre seis.
   Motivo: elección del equipo. La paleta de la propuesta (coral sobre menta) no convenció.
-- **Movimiento: resorte corto en lo que entra, respuesta en streaming, fuentes que saltan una tras otra y botón que cambia de forma al presionarlo. Todo se apaga con «reducir movimiento».**
+- **Movimiento: resorte corto en lo que entra, respuesta en streaming, fuentes que saltan una tras otra y botón que cambia de forma al presionarlo. Todo se apaga con «reducir movimiento».** Reemplazada en parte: el botón ya no cambia de forma, se hunde.
   Motivo: M3 Expressive se define también por su movimiento; Google reporta que ayuda a encontrar los elementos clave.
 - **Rediseño de la interfaz con el método de direcciones de diseño. Brief en `identidad/brief.md`.**
   Motivo: pedido del equipo: más moderna, en tendencia y sin aspecto genérico de IA, con tokens semánticos. Se permite shadcn-svelte.
@@ -55,7 +63,7 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
   Motivo: el piloto se usa en oficina y la demo se proyecta desde una laptop.
 - **El sistema de diseño se entrega como página HTML y PDF en `docs/identidad/`.**
   Motivo: el PDF sirve como evidencia de diseño en el informe del E6 y en la defensa.
-- **Interfaz: IBM Plex Sans y Mono, un solo acento verde petróleo y fuentes con aspecto de referencia de repositorio.** Ver `convenciones/diseno.md`.
+- **Interfaz: IBM Plex Sans y Mono, un solo acento verde petróleo y fuentes con aspecto de referencia de repositorio.** Reemplazada por el sistema Grafito y rosa.
   Motivo: lo que distingue al asistente es que cita de dónde sale cada dato; la monoespaciada marca lo que viene de los repositorios.
 - **Filtros por tipo de documento, no por tema.**
   Motivo: así lo muestra el wireframe del E4 (figura 5), que manda sobre la especificación.
@@ -99,7 +107,7 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
   Motivo: pedido del equipo. Un documento, una responsabilidad; cada tarea lee solo lo que necesita.
 - **El alcance es [alcance.md](../piloto/alcance.md): minimalista pero robusto, 12 funciones, 2 semanas.**
   Motivo: pedido del equipo. Lo que no está ahí no se construye.
-- **Todo corre en Docker: `db` (PostgreSQL 16 + pgvector) y `api` (FastAPI); luego `web` (Svelte).**
+- **Todo corre en Docker: `db` (PostgreSQL 16 + pgvector) y `api` (FastAPI); luego `web` (Svelte).** Las versiones cambiaron: ver «Stack al día».
   Motivo: nadie instala Python ni PostgreSQL. Mismo resultado en Windows, macOS y Linux, y en la laptop de la demo.
 - **La imagen de la API lleva solo dependencias; el código llega montado desde el repo.**
   Motivo: la API recarga al guardar sin reconstruir la imagen. El corpus y los resultados se escriben en el repo.

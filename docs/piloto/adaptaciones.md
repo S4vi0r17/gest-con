@@ -16,9 +16,9 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 | CSS (Elasticsearch vectorial) + RDS PostgreSQL | PostgreSQL 19 + pgvector (una sola base) | pgvector ya era la alternativa de D4; búsqueda léxica con `tsvector` |
 | Qwen3-30B-A3B en ModelArts MaaS | `qwen/qwen3.8-27b` en Groq (capa gratuita) mediante API compatible con OpenAI | Misma familia Qwen que D2. Qwen3-32B, la alternativa de D2 y S5, ya no está en Groq. Gratis y sin tarjeta |
 | BGE-M3 en contenedor propio | BGE-M3 local (`sentence-transformers`, CPU) | El mismo modelo de D3 (licencia MIT), sin costo |
-| OAuth 2.0 de GitLab | GitLab simulado: usuarios de prueba con proyectos asignados, detrás de una interfaz `ProveedorPermisos` | Sin GitLab de la organización; la consulta de permisos se hace igual en cada consulta (D7). Opcional: implementar también `GitLabProvider` real contra GitLab.com |
+| OAuth 2.0 de GitLab | GitLab simulado: usuarios de prueba con proyectos asignados, detrás de una interfaz `ProveedorPermisos` | Sin GitLab de la organización; la consulta de permisos se hace igual en cada consulta (D7). Opcional: un `ProveedorPermisos` real contra GitLab.com |
 | Webhook de push + reindexado nocturno | Comando `reindexar` + subida de markdown desde la interfaz | Demuestra RF1 (crear, modificar, borrar) |
-| Historial de Git (autor, editor, fechas) | Encabezado del corpus o `git log` si el corpus es un repositorio git local | Mismos metadatos |
+| Historial de Git (autor, editor, fechas) | `historial` de `corpus/gitlab.yaml`; subir un markdown lo actualiza | Mismos metadatos |
 | Gestor de secretos | Archivo `.env` (nunca se sube al repositorio) | — |
 | Log Tank Service | Tabla de auditoría + registros JSON | Latencia y tokens medibles |
 | RNF10 (sin servicios externos) | Se incumple de forma controlada: se envían fragmentos a Groq | Mitigación: corpus 100 % ficticio, sin datos de Huawei ni de operadoras. En producción, el LLM vuelve a MaaS |

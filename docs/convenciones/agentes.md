@@ -1,4 +1,4 @@
-# Herramientas de IA
+# Agentes
 
 El repo no depende de la herramienta. Claude Code y Codex leen lo mismo.
 

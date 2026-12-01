@@ -1,6 +1,6 @@
 # Entregable 6
 
-Pedido literal del docente. Cómo se cumple: [alcance](../piloto/alcance.md).
+Pedido literal del Entregable 6. Cómo se cumple: [alcance](../piloto/alcance.md).
 
 ## Lo que pide
 

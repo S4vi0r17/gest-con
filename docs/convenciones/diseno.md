@@ -14,7 +14,7 @@ Tres capas. Las pantallas usan solo los semánticos (`bg-card`, `text-muted-fore
 |---|---|---|
 | Primitivos, con nombre de material | `grafito-950`, `tiza-50`, `rosa-500`, `ambar-100` | Solo dentro de `app.css` |
 | Semánticos, con nombres de shadcn | `background`, `card`, `primary`, `muted`, `accent`, `destructive`, `input`, `ring`, `warning` | Todas las pantallas |
-| De componente | `cita`, `resalte`, `warning` | Marcas F#, número de cada fuente, estrellas, aviso de acceso restringido |
+| De componente | `cita`, `resalte` | Marcas F#, número de cada fuente y estrellas |
 
 - La acción principal va en `primary` (grafito). El rosa (`resalte`) nunca es un botón.
 - Ámbar (`warning`) para el aviso de acceso restringido y la antigüedad. Rojo (`destructive`) solo para errores.
@@ -45,18 +45,47 @@ Controles de 44 a 48 px de alto. Etiquetas siempre visibles. Todo lo que se pres
 
 ## Movimiento
 
-Solo con CSS: `@starting-style`, `linear()` y View Transitions.
+Expresivo: casi todo lo que cambia se mueve, y siempre con el mismo resorte (`--ease-resorte`, un `linear()` con rebote corto).
+Lo que sale es rápido (150 ms, `--ease-suave`); lo que entra rebota (450 a 700 ms).
+Con CSS (`@starting-style`, `linear()`, View Transitions) y, cuando hace falta medir, unas líneas de JavaScript. Sin librerías.
 
-| Utilidad o recurso | Qué hace |
+Las piezas:
+
+| Pieza | Qué hace |
 |---|---|
-| `entra-resorte` | Lo que aparece entra con resorte; `style:--i={i}` escalona una lista cada 90 ms |
-| `presionable` | Al presionar se hunde rápido a 95 % y al soltar vuelve con resorte. La forma no cambia: un botón redondo sigue redondo |
+| `entra-resorte` | Lo que aparece sube con resorte; `style:--i={i}` escalona una lista cada 90 ms |
+| `salta` | Lo pequeño que aparece (la marca de la casilla, una estrella) salta desde chico; `--i` escalona cada 50 ms |
+| `presionable` | Al presionar se hunde rápido a 95 % y al soltar vuelve con resorte. La forma no cambia |
 | `latido` | La fuente elegida late una vez con el anillo rosa |
-| View Transitions | Cambio entre Preguntar y Subir documento |
-| Cambio de idioma | Solo los textos que cambian aparecen enfocándose (desenfoque, opacidad y un leve ascenso con resorte), en ola de arriba abajo (`SelectorIdioma`) |
-| Cambio de tema | El tema nuevo se abre en círculo desde su botón (`BotonTema`), con View Transitions y sin librerías |
+| `conTransicion` (`lib/transicion.ts`) | Cambio de pantalla, entrar y salir: la cabecera queda y el contenido viejo se va mientras el nuevo sube |
 
-No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el modelo escribe, sin parallax. Con «reducir movimiento» del sistema, todo queda quieto.
+Dónde se usa:
+
+| Momento | Movimiento |
+|---|---|
+| Entrar, cambiar de pantalla, salir | `conTransicion` |
+| Navegación de la cabecera | La pastilla oscura se desliza al enlace activo y cambia de ancho con el idioma |
+| Idioma | La pastilla clara se desliza; los textos que cambian se enfocan en ola de arriba abajo |
+| Tema | El tema nuevo se abre en círculo desde su botón |
+| Botones, enlaces, fuentes, ejemplos, estrellas, casillas | `presionable` |
+| Casilla | La marca salta |
+| Estrellas | Al valorar, saltan en ola |
+| Select | El menú entra con resorte desde el campo; la flecha gira |
+| Filtros del celular | El desplegable mide su alto con resorte (`::details-content`); la flecha gira |
+| Zona de arrastre | Crece a 102 % con resorte mientras se arrastra un archivo |
+| Respuesta, fuentes, aviso, pie | `entra-resorte`, escalonados |
+| Mensajes de estado y error | `entra-resorte` |
+| Fuente elegida | `latido` |
+
+No se mueve:
+
+- El texto de la respuesta mientras se escribe: solo crece.
+- Nada en bucle, salvo el cursor y el esqueleto mientras se espera.
+- Las filas de una lista (usuarios del login): cambian de fondo, no se hunden.
+- Sin parallax ni animación al desplazarse.
+- Con «reducir movimiento» del sistema, todo queda quieto: CSS y JavaScript lo respetan.
+
+Una pantalla nueva usa estas piezas. Si necesita otra, se agrega aquí y en la página del sistema.
 
 ## Marca
 

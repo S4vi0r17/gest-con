@@ -5,8 +5,8 @@ Cómo levantar el proyecto: [README](../README.md). Cómo se trabaja en el repo:
 
 ## Curso
 
-- [Curso](curso/curso.md): datos para portadas y cronograma.
-- [Entregable 6](curso/entregable-6.md): lo que pide el docente.
+- [Cronograma](curso/cronograma.md): las siete semanas y su estado.
+- [Entregable 6](curso/entregable-6.md): lo que se pide.
 - [Informe](curso/informe.md): estilo, estructura y evidencias del `.docx`.
 
 ## Diseño

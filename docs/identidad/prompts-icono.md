@@ -42,7 +42,7 @@ Forma de la dirección Expresiva: trazos gruesos, puntas redondas, curvas amplia
 - Prompts en inglés: los generadores responden mejor.
 - Fondo para recortar: verde `#00FF00`, no magenta. El magenta se confunde con el rosa de la marca.
 
-## 1. Convergencia
+## Convergencia
 
 ```
 Design a premium app icon for an internal knowledge assistant. It reads the technical documentation spread across many separate code repositories and turns it into one answer, using only the repositories the person is allowed to read.
@@ -59,7 +59,7 @@ Completely flat vector style: no gradients, no glow, no shadows, no texture, no 
 Square image filled edge to edge with the background: no rounded corners, no frame, no margin. The symbol centered, filling about 60% of the height. 1024x1024. No text, no letters, no robot, no chat bubble, no sparkles, no book, no brain, no magnifying glass.
 ```
 
-## 2. Línea citada
+## Línea citada
 
 ```
 Design a premium app icon for an internal knowledge assistant that answers from technical documentation and always points to the exact line its answer comes from.
@@ -75,7 +75,7 @@ Completely flat vector style: no gradients, no glow, no shadows, no texture, no 
 Square image filled edge to edge with the background: no rounded corners, no frame, no margin. The symbol centered, filling about 60% of the width. 1024x1024. No text, no letters, no robot, no chat bubble, no sparkles, no book, no brain, no magnifying glass.
 ```
 
-## 3. Capa para iOS 26 y Android
+## Capa para iOS 26 y Android
 
 Apple pide capas planas y cuadradas; el sistema pone el vidrio, los reflejos y los modos oscuro, transparente y teñido. Android usa la misma capa en su ícono adaptativo.
 Adjuntar la imagen elegida del 1 o del 2.
@@ -90,7 +90,7 @@ Plain solid green #00FF00 background, edge to edge, with no green reflected on t
 Centered, same size as in the attached image. Square 1024x1024, no frame, no rounded corners, no text.
 ```
 
-## 4. Convergencia expresiva
+## Convergencia expresiva
 
 El elegido. Corrige la primera prueba de Convergencia: líneas delgadas, se leía como una Y y el ámbar se perdía a 32 px.
 

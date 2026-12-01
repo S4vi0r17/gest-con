@@ -11,7 +11,8 @@ Otros repos no son referencia.
 
 ## Proyecto
 
-Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gestión del Conocimiento (UNMSM, FISI, Grupo 01): prototipo funcional, integración y pruebas piloto, con su informe en Word.
+Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6: prototipo funcional, integración y pruebas piloto, con su informe en Word.
+El repo no nombra universidad, curso, docente ni grupo: esos datos solo van en la portada del informe.
 
 - [Alcance](docs/piloto/alcance.md): qué se construye y qué no. Manda sobre el resto.
 - [Contexto](docs/diseno/contexto.md): el proyecto en una página.
@@ -24,21 +25,21 @@ Asistente RAG de conocimiento para el área de IT Delivery. Entregable 6 de Gest
 |---|---|
 | `README.md` | Qué es y cómo levantarlo. Nada más |
 | `docs/` | Toda la documentación. Ningún `.md` de documentación fuera de aquí, salvo `README.md` y `AGENTS.md`. Índice en [`docs/README.md`](docs/README.md) |
-| `docs/curso/` | Datos del curso, pedido del docente y formato del informe |
+| `docs/curso/` | Cronograma, pedido del Entregable 6 y formato del informe |
 | `docs/diseno/` | Diseño de los entregables 1 a 5. No se contradice |
 | `docs/piloto/` | Especificación de lo que se construye |
 | `docs/convenciones/` | Código, documentación, vocabulario, diseño, commits, Docker y agentes |
 | `docs/plan/` | `tareas.md`: orden de trabajo y estado |
 | `docs/registro/` | `bitacora.md`, `decisiones.md` y `preguntas-abiertas.md` |
-| `docs/identidad/` | Identidad visual: brief, investigación, direcciones y sistema de diseño (página y PDF) |
+| `docs/identidad/` | Identidad visual: brief, investigación, sistema de diseño (página y PDF), marca y prompts del ícono |
 | `docs/guias/` | Para personas: guion de la demo |
 | `docs/fuentes/` | `entregable-4.docx` y `entregable-5.pdf`. No se editan |
 | `backend/` | API. FastAPI, PostgreSQL con pgvector, BGE-M3 y Groq |
 | `frontend/` | Interfaz. Svelte 5, Vite y Tailwind |
 | `corpus/` | GitLab simulado: una carpeta por repositorio con sus markdown y `gitlab.yaml` con proyectos y usuarios. 100 % ficticio |
-| `evaluacion/` | Preguntas de evaluación, `evaluar.py` y una carpeta de resultados por corrida |
-| `mockups/` | `.excalidraw` y sus PNG. Los hace el equipo |
-| `informe/` | Genera el `.docx` del E6 |
+| `evaluacion/` | Preguntas de evaluación, `evaluar.py` y una carpeta de resultados por corrida. Se crea en la tarea 7 |
+| `mockups/` | `.excalidraw` y sus PNG. Los hace el equipo; se crea con el primero |
+| `informe/` | Genera el `.docx` del E6. Se crea en la tarea 8 |
 | `scripts/` | `verificar.sh` (formato, lint, pruebas y build), `captura.mjs` (capturas PNG y PDF con Chrome) y `marca.py` (imágenes de la marca) |
 | `compose.yaml` | `db`, `api` y `web` en Docker |
 | `.agents/skills/` | Skills, una carpeta por skill. Claude Code las lee por `.claude/skills` |

@@ -1,6 +1,6 @@
 # Asistente de conocimiento para IT Delivery
 
-Prototipo RAG del Entregable 6 de Gestión del Conocimiento (UNMSM, FISI, Grupo 01).
+Prototipo RAG de gestión del conocimiento.
 Responde preguntas en español o inglés sobre documentación markdown, con citas a las fuentes y respetando los permisos de cada usuario.
 Datos 100 % ficticios.
 

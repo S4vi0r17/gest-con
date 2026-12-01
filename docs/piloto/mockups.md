@@ -4,7 +4,7 @@ Qué deben cubrir los mockups y cómo se hacen. Los dibuja el equipo; no son có
 
 ## Cómo se hacen
 
-- En Excalidraw, como un *wireflow*: cada pantalla en un marco (frame).
+- En Excalidraw, como un recorrido de pantallas: cada pantalla en un marco.
 - Flechas rotuladas con la acción del usuario: "clic en Enviar", "cambia a usuario ebenites"…
 - Navegables: los botones se enlazan con la pantalla siguiente usando los enlaces a elementos de Excalidraw. Verificar que la versión usada lo permite.
 - Si el docente lo pide, un integrante los pasa a Figma después.
@@ -12,7 +12,7 @@ Qué deben cubrir los mockups y cómo se hacen. Los dibuja el equipo; no son có
 
 ## Recorridos
 
-1. Login → chat → respuesta con fuentes → valorar.
+1. Entrar → Preguntar → respuesta con fuentes → valorar.
 2. Pregunta en EN sobre un documento en ES.
 3. Aviso de acceso restringido.
 4. Abstención → vacío en el panel → borrador → publicar → respuesta (ciclo SECI).
@@ -21,5 +21,5 @@ Qué deben cubrir los mockups y cómo se hacen. Los dibuja el equipo; no son có
 
 ## Entregables
 
-- Rol del agente de IA: una vez definida la interfaz, agregar a este documento la lista de pantallas, sus elementos y las flechas o acciones, para que el equipo los dibuje rápido.
+- Pantallas, elementos y acciones: [interfaz](interfaz.md). Colores, letra y forma: [diseño](../convenciones/diseno.md).
 - En `mockups/`: el `.excalidraw` y las exportaciones PNG para el informe.

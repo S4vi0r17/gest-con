@@ -54,10 +54,11 @@ Orden de eventos:
 
 | Evento | Qué lleva |
 |---|---|
-| `meta` | Id de consulta e idioma detectado |
+| `meta` | Idioma detectado. El id de la consulta llega en `final` |
 | `aviso` | Proyectos restringidos, si los hay |
 | `token` | Texto incremental |
-| `final` | Respuesta completa validada, fuentes, citas válidas, `con_evidencia`, latencias e id de respuesta para valorar |
+| `final` | Respuesta completa validada, fuentes, citas válidas, `con_evidencia`, latencias e ids de consulta y respuesta |
+| `error` | El LLM no respondió: el mensaje para mostrar. Corta el flujo |
 
 Compatibilidad con el guardarraíl:
 

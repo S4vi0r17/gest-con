@@ -59,5 +59,5 @@ No se construye:
 - Validaciones de entrada: tamaño y tipo de archivo, pregunta vacía.
 - Tests `pytest` de los requisitos clave.
 - README que levanta todo en menos de 10 minutos.
-- Un script `seed`/`reindexar` idempotente.
+- El comando `reindexar`, idempotente.
 - Datos de demo reproducibles.

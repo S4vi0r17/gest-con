@@ -75,6 +75,6 @@ Los usuarios de prueba son los integrantes del grupo, con un rol asignado en ord
 | `wvaldiviezo` | Wisner Valdiviezo | Administrador del conocimiento | todos + panel | ES |
 
 - El proyecto `glosario` lo ven todos.
-- Los permisos viven en `corpus/gitlab.yaml`, que lee `MockGitLab` en cada consulta.
+- Los permisos viven en `corpus/gitlab.yaml`, que lee `gitlab_simulado.py`, detrás de `ProveedorPermisos`, en cada consulta.
 - Cambiarlo en caliente demuestra D7.
 - Agregar o quitar un proyecto es solo configuración (RNF8).

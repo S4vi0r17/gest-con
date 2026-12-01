@@ -5,9 +5,10 @@ Lo que falta definir. No se resuelve inventando: al responder una, pasa a [decis
 ## Pendientes
 
 - S8: ¿se acepta revelar el nombre del proyecto restringido? El piloto lo muestra; declararlo.
-- Umbral del aviso de acceso restringido: se define en el piloto.
+- Umbral del aviso de acceso restringido: hoy 0,60. Se confirma con la corrida de calibración (tarea 7).
 - Retención de consultas: 6 meses (propuesta por confirmar).
-- Licencias de BGE-M3 (MIT) y Qwen3 (Apache 2.0): por confirmar.
+- Licencia de Qwen3 (Apache 2.0): por confirmar. La de BGE-M3 (MIT) ya está en [adaptaciones](../piloto/adaptaciones.md).
+- ¿El informe del E6 va como apartado 4 del consolidado del E4 o como documento aparte? ([informe](../curso/informe.md))
 
 ## Supuestos
 

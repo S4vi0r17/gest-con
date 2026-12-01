@@ -4,7 +4,7 @@ Estilo, estructura y evidencias del `.docx`. Va igual que el E4.
 
 ## Estilo
 
-- Portada UNMSM con los datos de [curso.md](curso.md), "Entregable 6" y subtítulo *Prototipo funcional (piloto) e integración*.
+- Portada con "Entregable 6" y subtítulo *Prototipo funcional (piloto) e integración*. Universidad, curso, docente, grupo e integrantes los completa el equipo al exportar: el repo no los guarda.
 - Español formal.
 - APA 7: "**Tabla N**" en negrita y el título en cursiva en la línea siguiente. Lo mismo con "**Figura N**".
 - Las tablas y figuras se citan en el texto antes de aparecer.
@@ -12,7 +12,7 @@ Estilo, estructura y evidencias del `.docx`. Va igual que el E4.
 - Referencias en APA.
 - La numeración de apartados continúa la del documento consolidado.
 
-Dónde va: lo ideal es agregar un nuevo apartado 4 al documento consolidado del E4, o entregarlo como documento independiente con la misma portada. Confirmar con el grupo.
+Dónde va: un apartado 4 nuevo en el documento consolidado del E4, o un documento aparte con la misma portada. Por decidir ([preguntas abiertas](../registro/preguntas-abiertas.md)).
 
 ## Estructura sugerida
 

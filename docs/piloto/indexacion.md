@@ -52,4 +52,4 @@ Los documentos de tipo `glosario` vigentes llenan `termino_glosario` con las fil
 
 ## Registro
 
-Cada corrida queda en `ejecucion_indexacion`: origen, documentos leídos, cambiados, excluidos y borrados, fragmentos, hallazgos, duración y estado (`ok` o `error` con el mensaje). Lo muestra el panel (RF10).
+Cada corrida queda en `ejecucion_indexacion`: origen, documentos leídos, cambiados, excluidos (entre los cambiados) y borrados, fragmentos, hallazgos, duración y estado (`ok` o `error` con el mensaje). Lo muestra el panel (RF10).
