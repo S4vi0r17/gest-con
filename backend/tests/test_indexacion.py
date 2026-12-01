@@ -1,12 +1,8 @@
+"""Indexación: corte, idioma, secretos, embeddings y reindexado idempotente."""
+
 import pytest
 
-from app.db import conexion
 from app.indexacion import MAX_CARACTERES, cortar, leer_encabezado, reindexar
-
-
-def consultar(sql: str, parametros=None) -> list[dict]:
-    with conexion() as con:
-        return con.execute(sql, parametros).fetchall()
 
 
 def test_lee_el_encabezado_y_la_linea_donde_empieza_el_cuerpo():
@@ -40,12 +36,12 @@ def test_divide_una_seccion_larga_con_solape():
     assert segundo['texto'].startswith(' '.join(primero['texto'].split()[-40:]))
 
 
-def test_indexa_el_corpus_y_excluye_el_documento_reemplazado(corpus):
+def test_indexa_el_corpus_y_excluye_el_documento_reemplazado(corpus, filas):
     resumen = reindexar(corpus=corpus.carpeta)
 
     assert resumen['documentos_leidos'] == 21
     assert resumen['documentos_excluidos'] == 1
-    reemplazado = consultar(
+    reemplazado = filas(
         """SELECT d.estado, count(f.id) AS fragmentos FROM documento d
            LEFT JOIN fragmento f ON f.documento_id = d.id
            WHERE d.ruta = 'kafka-instalacion-zookeeper.md' GROUP BY d.estado"""
@@ -53,10 +49,10 @@ def test_indexa_el_corpus_y_excluye_el_documento_reemplazado(corpus):
     assert reemplazado == [{'estado': 'reemplazado', 'fragmentos': 0}]
 
 
-def test_ningun_fragmento_guarda_un_secreto(corpus):
+def test_ningun_fragmento_guarda_un_secreto(corpus, filas):
     reindexar(corpus=corpus.carpeta)
 
-    textos = ' '.join(f['texto'] for f in consultar('SELECT texto FROM fragmento'))
+    textos = ' '.join(f['texto'] for f in filas('SELECT texto FROM fragmento'))
     for secreto in (
         'AKIAQ3EGFAKE5KEY9XYZ',
         'glpat-Fk3x9TqLm2Vb7Rw8Zp1N',
@@ -64,7 +60,7 @@ def test_ningun_fragmento_guarda_un_secreto(corpus):
         'fK8sV2qLm9X',
     ):
         assert secreto not in textos
-    hallazgos = consultar(
+    hallazgos = filas(
         """SELECT p.ruta AS proyecto, h.tipo, h.notificado_a, h.fragmento_id FROM hallazgo_secreto h
            JOIN documento d ON d.id = h.documento_id JOIN proyecto p ON p.id = d.proyecto_id ORDER BY h.id"""
     )
@@ -86,28 +82,28 @@ def test_una_segunda_corrida_no_reprocesa_nada(corpus):
     assert resumen['fragmentos_creados'] == 0
 
 
-def test_crear_modificar_y_borrar_un_archivo_actualiza_el_indice(corpus):
+def test_crear_modificar_y_borrar_un_archivo_actualiza_el_indice(corpus, filas):
     reindexar(corpus=corpus.carpeta)
 
     corpus.escribir('big-data/nuevo.md', '# Nuevo\n\n## Uso\n\nEl puerto de prueba es 7777.')
     assert reindexar(corpus=corpus.carpeta)['documentos_cambiados'] == 1
-    assert consultar("SELECT texto FROM fragmento WHERE texto LIKE '%%7777%%'")
+    assert filas("SELECT texto FROM fragmento WHERE texto LIKE '%%7777%%'")
 
     corpus.escribir('big-data/nuevo.md', '# Nuevo\n\n## Uso\n\nEl puerto de prueba es 8888.')
     assert reindexar(corpus=corpus.carpeta)['documentos_cambiados'] == 1
-    assert not consultar("SELECT texto FROM fragmento WHERE texto LIKE '%%7777%%'")
-    assert consultar("SELECT texto FROM fragmento WHERE texto LIKE '%%8888%%'")
+    assert not filas("SELECT texto FROM fragmento WHERE texto LIKE '%%7777%%'")
+    assert filas("SELECT texto FROM fragmento WHERE texto LIKE '%%8888%%'")
 
     corpus.borrar('big-data/nuevo.md')
     assert reindexar(corpus=corpus.carpeta)['documentos_borrados'] == 1
-    assert not consultar("SELECT id FROM documento WHERE ruta = 'nuevo.md'")
-    assert not consultar("SELECT texto FROM fragmento WHERE texto LIKE '%%8888%%'")
+    assert not filas("SELECT id FROM documento WHERE ruta = 'nuevo.md'")
+    assert not filas("SELECT texto FROM fragmento WHERE texto LIKE '%%8888%%'")
 
 
-def test_un_documento_sin_encabezado_es_vigente_y_tiene_historial(corpus):
+def test_un_documento_sin_encabezado_es_vigente_y_tiene_historial(corpus, filas):
     reindexar(corpus=corpus.carpeta)
 
-    documento = consultar("SELECT * FROM documento WHERE ruta = 'spark-tuning.md'")[0]
+    documento = filas("SELECT * FROM documento WHERE ruta = 'spark-tuning.md'")[0]
 
     assert documento['estado'] == 'vigente'
     assert documento['tiene_encabezado'] is False
@@ -116,10 +112,10 @@ def test_un_documento_sin_encabezado_es_vigente_y_tiene_historial(corpus):
     assert str(documento['fecha_modificacion']) == '2025-06-03'
 
 
-def test_detecta_el_idioma_de_cada_fragmento_en_un_documento_mixto(corpus):
+def test_detecta_el_idioma_de_cada_fragmento_en_un_documento_mixto(corpus, filas):
     reindexar(corpus=corpus.carpeta)
 
-    idiomas = consultar(
+    idiomas = filas(
         """SELECT f.seccion, f.idioma FROM fragmento f JOIN documento d ON d.id = f.documento_id
            WHERE d.ruta = 'troubleshooting-yarn.md'"""
     )
@@ -129,19 +125,19 @@ def test_detecta_el_idioma_de_cada_fragmento_en_un_documento_mixto(corpus):
     assert por_seccion['Application stuck in ACCEPTED'] == 'en'
 
 
-def test_carga_el_glosario(corpus):
+def test_carga_el_glosario(corpus, filas):
     reindexar(corpus=corpus.carpeta)
 
-    terminos = consultar('SELECT termino_es, termino_en FROM termino_glosario')
+    terminos = filas('SELECT termino_es, termino_en FROM termino_glosario')
 
     assert len(terminos) == 32
     assert {'termino_es': 'respaldo', 'termino_en': 'backup'} in terminos
 
 
-def test_registra_cada_ejecucion(corpus):
+def test_registra_cada_ejecucion(corpus, filas):
     reindexar(origen='subida', corpus=corpus.carpeta)
 
-    ejecucion = consultar('SELECT * FROM ejecucion_indexacion')[0]
+    ejecucion = filas('SELECT * FROM ejecucion_indexacion')[0]
 
     assert ejecucion['origen'] == 'subida'
     assert ejecucion['estado'] == 'ok'
@@ -149,7 +145,7 @@ def test_registra_cada_ejecucion(corpus):
     assert ejecucion['fin'] is not None
 
 
-def test_un_archivo_sin_historial_detiene_la_indexacion_y_queda_registrado(corpus):
+def test_un_archivo_sin_historial_detiene_la_indexacion_y_queda_registrado(corpus, filas):
     (corpus.carpeta / 'big-data' / 'sin-historial.md').write_text(
         '# Sin historial\n\nTexto.', encoding='utf-8'
     )
@@ -157,7 +153,7 @@ def test_un_archivo_sin_historial_detiene_la_indexacion_y_queda_registrado(corpu
     with pytest.raises(ValueError, match='sin-historial.md no tiene historial'):
         reindexar(corpus=corpus.carpeta)
 
-    ejecucion = consultar('SELECT estado, error FROM ejecucion_indexacion')[0]
+    ejecucion = filas('SELECT estado, error FROM ejecucion_indexacion')[0]
     assert ejecucion['estado'] == 'error'
     assert 'sin-historial.md' in ejecucion['error']
-    assert not consultar('SELECT id FROM documento')
+    assert not filas('SELECT id FROM documento')

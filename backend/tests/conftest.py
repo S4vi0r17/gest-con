@@ -130,3 +130,14 @@ def entrar(cliente):
         return {'authorization': f'Bearer {token}'}
 
     return entrar
+
+
+@pytest.fixture
+def filas():
+    """Corre una consulta SQL en la base de prueba y devuelve sus filas."""
+
+    def filas(sql: str, parametros=None) -> list[dict]:
+        with conexion() as con:
+            return con.execute(sql, parametros).fetchall()
+
+    return filas

@@ -18,8 +18,10 @@ class SinPermiso(Exception):
     """El usuario pidió filtrar por un proyecto que no puede leer."""
 
 
-# Lo último del flujo se retiene: un secreto a medio escribir no se emite antes de reconocerlo
+# Lo último del flujo se retiene: un secreto a medio escribir no se emite antes de reconocerlo.
+# Una clave privada es más larga que la cola: desde un BEGIN sin cerrar se retiene todo
 COLA_RETENIDA = 80
+INICIO_CLAVE = '-----BEGIN'
 
 
 def validar_filtros(usuario: str, proyectos: list[str] | None) -> None:
@@ -56,7 +58,8 @@ def flujo(
     inicio_recuperacion = time.monotonic()
     with conexion() as con:
         ids = _ids_de_proyectos(con, autorizados)
-        busqueda = [ids[p] for p in proyectos] if proyectos else list(ids.values())
+        # Un proyecto autorizado puede no estar indexado todavía: se omite
+        busqueda = [ids[p] for p in proyectos if p in ids] if proyectos else list(ids.values())
         resultado = recuperacion.buscar(con, pregunta, busqueda, tipos, idiomas)
         restringidos = recuperacion.proyectos_restringidos(con, resultado.vector, list(ids.values()))
     latencias['recuperacion_ms'] = _ms(inicio_recuperacion)
@@ -144,6 +147,9 @@ def _emitible(acumulado: str) -> str:
     if generacion.SIN_EVIDENCIA.startswith(limpio) or limpio.startswith(generacion.SIN_EVIDENCIA):
         return ''
     enmascarado, _ = guardarrail.ocultar_secretos(acumulado)
+    abierta = enmascarado.find(INICIO_CLAVE)
+    if abierta != -1:
+        enmascarado = enmascarado[:abierta]
     return enmascarado[: max(0, len(enmascarado) - COLA_RETENIDA)]
 
 

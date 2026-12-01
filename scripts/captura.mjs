@@ -1,7 +1,7 @@
 // Captura una pantalla con Chrome sin ventana: PNG para revisar el diseño y las evidencias, PDF para presentar.
 // Uso: node scripts/captura.mjs <url> <salida.png|salida.pdf> [ancho] [alto] [--usuario maldana] [--js "código"] [--esperar ms]
 // --usuario entra con ese usuario de prueba. --js corre en la página antes de capturar (puede ser async).
-// Requiere Node 22 o más y google-chrome-stable (o el Chrome que diga la variable CHROME).
+// Requiere Node 22 o más (el proyecto usa 26) y google-chrome-stable (o el Chrome que diga la variable CHROME).
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,7 +18,7 @@ const espera = Number(opcion('--esperar') ?? 800);
 const [url, salida, ancho = '1280', alto = '820'] = argumentos;
 
 if (!url || !salida) {
-  console.error('Uso: node scripts/captura.mjs <url> <salida.png> [ancho] [alto] [--usuario u] [--js "código"] [--esperar ms]');
+  console.error('Uso: node scripts/captura.mjs <url> <salida.png|salida.pdf> [ancho] [alto] [--usuario u] [--js "código"] [--esperar ms]');
   process.exit(1);
 }
 
@@ -45,7 +45,10 @@ try {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ usuario }),
-    }).then((respuesta) => respuesta.json());
+    }).then((respuesta) => {
+      if (!respuesta.ok) throw new Error(`No se pudo entrar como ${usuario}: la API respondió ${respuesta.status}`);
+      return respuesta.json();
+    });
     await navegar(enviar, origen);
     await evaluar(
       enviar,
@@ -88,7 +91,7 @@ try {
 async function abrirPestana() {
   for (let intento = 0; intento < 50; intento++) {
     try {
-      return await fetch(`http://127.0.0.1:${puerto}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json());
+      return await fetch(`http://127.0.0.1:${puerto}/json/new?about:blank`, { method: 'PUT' }).then((respuesta) => respuesta.json());
     } catch {
       await pausa(100);
     }
@@ -122,7 +125,7 @@ function conectar(direccion) {
 async function navegar(enviar, direccion) {
   const carga = enviar.alCargar();
   const { loaderId } = await enviar('Page.navigate', { url: direccion });
-  // Sin loaderId solo cambió el hash: la página no se recarga
+  // Sin loaderId la navegación quedó dentro de la misma página: no hay carga que esperar
   if (loaderId) await carga;
 }
 

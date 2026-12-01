@@ -1,17 +1,13 @@
+"""Consulta de punta a punta: permisos, recuperación, generación, guardarraíl, streaming y sesión."""
+
 import yaml
 
 from app.config import config
-from app.db import conexion
 from app.guardarrail import ABSTENCION, validar_citas
 from app.llm import ErrorLLM
 from app.recuperacion import fusionar
 
 PREGUNTA_VM = 'openstack flavor quota tenant floating'
-
-
-def consultar(sql: str, parametros=None) -> list[dict]:
-    with conexion() as con:
-        return con.execute(sql, parametros).fetchall()
 
 
 def preguntar(cliente, cabecera: dict, pregunta: str, **extra):
@@ -97,13 +93,43 @@ def test_el_prompt_nunca_lleva_un_secreto(cliente, entrar, llm_falso):
     assert 'AKIAQ3EGFAKE5KEY9XYZ' not in prompts(llm_falso)
 
 
-def test_oculta_un_secreto_que_escriba_el_llm(cliente, entrar, llm_falso):
+def test_oculta_un_secreto_que_escriba_el_llm(cliente, entrar, llm_falso, filas):
     llm_falso.respuesta = 'Usa el token glpat-Fk3x9TqLm2Vb7Rw8Zp1N [F1].'
 
     respuesta = preguntar(cliente, entrar('hasencios'), 'snapshot manual script gitlab').json()
 
     assert 'glpat-Fk3x9TqLm2Vb7Rw8Zp1N' not in respuesta['respuesta']
-    assert consultar('SELECT secretos_enmascarados FROM respuesta')[0]['secretos_enmascarados'] == 1
+    assert filas('SELECT secretos_enmascarados FROM respuesta')[0]['secretos_enmascarados'] == 1
+
+
+def test_el_streaming_no_deja_ver_una_clave_privada_a_medio_escribir(cliente, entrar, llm_falso):
+    cuerpo_clave = ' '.join(
+        ['MIIEpAIBAAKCAQEAu1SU1LfVLPHCozMxH2Mo4lgOEePzNm0tRgeLezV6ffAt0gunVTLw7onLRnrq0'] * 4
+    )
+    clave = f'-----BEGIN RSA PRIVATE KEY----- {cuerpo_clave} -----END RSA PRIVATE KEY-----'
+    llm_falso.respuesta = f'La clave es {clave} y nada más [F1].'
+
+    with cliente.stream(
+        'POST',
+        '/api/consultas/stream',
+        json={'pregunta': 'snapshot manual script gitlab'},
+        headers=entrar('hasencios'),
+    ) as respuesta:
+        cuerpo = ''.join(respuesta.iter_text())
+
+    assert 'MIIEpAIBAAKCAQEA' not in cuerpo
+    assert '[SECRETO OCULTO]' in cuerpo
+
+
+def test_un_proyecto_autorizado_sin_indexar_no_rompe_la_consulta(cliente, entrar, llm_falso, monkeypatch):
+    from app import consulta
+
+    monkeypatch.setattr(consulta, '_ids_de_proyectos', lambda con, rutas: {})
+
+    respuesta = preguntar(cliente, entrar('maldana'), PREGUNTA_VM, proyectos=['big-data'])
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()['con_evidencia'] is False
 
 
 def test_se_abstiene_sin_llamar_al_llm_si_no_hay_evidencia(cliente, entrar, llm_falso, monkeypatch):
@@ -142,27 +168,27 @@ def test_responde_en_el_idioma_de_la_pregunta(cliente, entrar, llm_falso):
     assert 'Responde en español' in llm_falso.llamadas[0][0]
 
 
-def test_registra_la_consulta_la_respuesta_y_sus_citas(cliente, entrar, llm_falso):
+def test_registra_la_consulta_la_respuesta_y_sus_citas(cliente, entrar, llm_falso, filas):
     preguntar(cliente, entrar('maldana'), 'puerto clientes kafka SASL_SSL')
 
-    consulta = consultar('SELECT * FROM consulta')[0]
+    consulta = filas('SELECT * FROM consulta')[0]
     assert consulta['latencia_ms'] is not None
     assert consulta['modelo']
     assert consulta['tokens_entrada'] == 100
-    assert consultar('SELECT con_evidencia FROM respuesta') == [{'con_evidencia': True}]
-    assert consultar('SELECT orden FROM cita') == [{'orden': 1}]
-    assert {e['accion'] for e in consultar('SELECT accion FROM evento_auditoria')} == {'login', 'consulta'}
+    assert filas('SELECT con_evidencia FROM respuesta') == [{'con_evidencia': True}]
+    assert filas('SELECT orden FROM cita') == [{'orden': 1}]
+    assert {e['accion'] for e in filas('SELECT accion FROM evento_auditoria')} == {'login', 'consulta'}
 
 
-def test_si_el_llm_falla_responde_503_y_la_consulta_queda_registrada(cliente, entrar, llm_falso):
+def test_si_el_llm_falla_responde_503_y_la_consulta_queda_registrada(cliente, entrar, llm_falso, filas):
     llm_falso.error = ErrorLLM('El servicio de IA no responde. Intenta de nuevo en unos segundos.')
 
     respuesta = preguntar(cliente, entrar('maldana'), 'puerto clientes kafka')
 
     assert respuesta.status_code == 503
     assert respuesta.json()['detail'].startswith('El servicio de IA no responde')
-    assert len(consultar('SELECT id FROM consulta')) == 1
-    assert consultar("SELECT accion FROM evento_auditoria WHERE accion = 'error-llm'")
+    assert len(filas('SELECT id FROM consulta')) == 1
+    assert filas("SELECT accion FROM evento_auditoria WHERE accion = 'error-llm'")
 
 
 def test_rechaza_usuarios_y_tokens_que_no_son_validos(cliente, entrar):
@@ -225,3 +251,12 @@ def test_el_streaming_avisa_un_fallo_del_llm_como_evento(cliente, entrar, llm_fa
 
     assert 'event: error' in cuerpo
     assert 'El servicio de IA no responde' in cuerpo
+
+
+def test_acepta_un_usuario_con_puntos_en_el_nombre(monkeypatch):
+    from app.rutas import auth
+
+    monkeypatch.setattr(auth.proveedor, 'usuario', lambda usuario: {'usuario': usuario})
+    token = f'ana.paz.{auth._firma("ana.paz")}'
+
+    assert auth.usuario_actual(f'Bearer {token}') == 'ana.paz'

@@ -1,3 +1,5 @@
+"""Coherencia del corpus ficticio: proyectos, usuarios, historial y casos sembrados."""
+
 from pathlib import Path
 
 import yaml

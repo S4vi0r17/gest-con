@@ -1,3 +1,5 @@
+"""Detección y enmascarado de secretos."""
+
 import pytest
 
 from app.secretos import OCULTO, enmascarar

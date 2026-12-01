@@ -25,7 +25,8 @@ def _firma(usuario: str) -> str:
 
 def usuario_actual(authorization: Annotated[str | None, Header()] = None) -> str:
     """Valida el token y que el usuario siga existiendo en GitLab, en cada petición."""
-    usuario, _, firma = (authorization or '').removeprefix('Bearer ').partition('.')
+    # Desde el último punto: un usuario de GitLab puede tener puntos; la firma hexadecimal no
+    usuario, _, firma = (authorization or '').removeprefix('Bearer ').rpartition('.')
     if not usuario or not hmac.compare_digest(firma, _firma(usuario)) or not proveedor.usuario(usuario):
         raise HTTPException(401, 'Sesión no válida. Vuelve a iniciar sesión.')
     return usuario

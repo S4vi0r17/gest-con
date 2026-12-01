@@ -33,14 +33,15 @@ def nombre_de_archivo(original: str) -> str:
     return f'{base or "documento"}.md'
 
 
+# Sin async: indexar es trabajo pesado y FastAPI lo corre aparte, sin frenar al resto de la API
 @router.post('/documentos', status_code=201)
-async def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuario) -> dict:
+def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuario) -> dict:
     """Guarda el markdown en el proyecto, como un push a GitLab, y lo indexa. Si ya existe, lo reemplaza."""
     if proyecto not in proveedor.proyectos_autorizados(usuario):
         raise HTTPException(403, f'No tienes acceso al proyecto {proyecto}.')
     if not (archivo.filename or '').lower().endswith('.md'):
         raise HTTPException(400, 'Solo se aceptan archivos markdown (.md).')
-    contenido = await archivo.read(TAMANO_MAXIMO + 1)
+    contenido = archivo.file.read(TAMANO_MAXIMO + 1)
     if len(contenido) > TAMANO_MAXIMO:
         raise HTTPException(413, 'El archivo pasa de 512 KB.')
     try:

@@ -1,3 +1,5 @@
+"""La API arranca y el esquema tiene sus tablas."""
+
 from fastapi.testclient import TestClient
 
 from app.main import app
