@@ -15,6 +15,7 @@ La imagen de la API lleva solo dependencias. El código se monta desde el repo: 
 |---|---|
 | `cp .env.example .env` | Una vez por clon. Poner `LLM_API_KEY` |
 | `docker compose up -d` | Levanta todo |
+| `docker compose up -d` tras cambiar el `.env` | Recrea la API con las variables nuevas. `restart` no relee el `.env` |
 | `docker compose logs -f api` | Registros de la API |
 | `docker compose exec api python -m app.cli <comando>` | `init-db`, `reindexar` |
 | `docker compose exec api pytest` | Pruebas |

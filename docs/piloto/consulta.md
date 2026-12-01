@@ -16,6 +16,30 @@ Cómo se responde una pregunta. Implementa el flujo de consulta de [arquitectura
    - etiqueta "Respuesta generada por IA; verifique la fuente".
 8. Registrar consulta, respuesta, citas, latencia (total y por etapa: permisos, recuperación, LLM), modelo y tokens.
 
+## Cómo quedó implementado
+
+Código en `backend/app/consulta.py`, que orquesta `permisos.py`, `recuperacion.py`, `generacion.py` y `guardarrail.py`.
+
+| Punto | Implementación |
+|---|---|
+| Glosario | Los términos de la pregunta, en cualquier idioma, suman su equivalente a la búsqueda léxica y van al prompt (regla 7). La búsqueda densa usa la pregunta tal cual: BGE-M3 ya es multilingüe |
+| Búsqueda léxica | `websearch_to_tsquery('simple')` con las palabras de 3 letras o más unidas por `OR`, sin palabras vacías |
+| Evidencia | Mejor similitud densa entre los fragmentos autorizados. Si no llega a `UMBRAL_EVIDENCIA`, se abstiene sin llamar al LLM |
+| Abstención del LLM | Responde exactamente `SIN_EVIDENCIA`. El backend lo cambia por el mensaje en el idioma de la pregunta |
+| Respuesta sin citas válidas | Se trata como abstención: sin cita no hay respaldo (RNF1) |
+| Aviso de acceso restringido | Mejor similitud por proyecto no autorizado. Si llega a `UMBRAL_AVISO_RESTRINGIDO`, se devuelve solo el nombre del proyecto |
+| Idioma | `langdetect` sobre la pregunta; si es muy corta, el idioma preferido del usuario |
+| Errores del LLM | 503 con un mensaje claro. La consulta queda registrada con el evento `error-llm` |
+
+### Umbrales iniciales
+
+Medidos con BGE-M3 sobre 12 preguntas de prueba el 2026-11-30. Son preliminares: los fija la corrida de calibración ([pruebas](pruebas.md)).
+
+| Umbral | Valor | Por qué |
+|---|---|---|
+| `UMBRAL_EVIDENCIA` | 0,55 | Preguntas con respuesta: 0,640 a 0,710. Sin respuesta: 0,296 a 0,512 |
+| `UMBRAL_AVISO_RESTRINGIDO` | 0,60 | Proyecto restringido con la respuesta: 0,621 a 0,718. Sin ella: 0,52 como máximo |
+
 ## Modos especiales
 
 - CU3: modo "estado del proyecto". Filtro `tipo = estado-proyecto`, orden por fecha.

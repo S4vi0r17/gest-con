@@ -15,4 +15,8 @@ Una línea por avance. Lo más nuevo arriba.
   - Corrida real con BGE-M3: 21 documentos, 96 fragmentos (63 ES, 33 EN), 1 excluido, 4 hallazgos y 32 términos de glosario. 2 min 23 s con la descarga del modelo; una segunda corrida tarda 4,5 s y no reprocesa nada.
   - Prueba rápida entre idiomas: «Which port do Kafka clients use?» trae primero `kafka-configuracion.md` (ES); «¿Cómo creo una máquina virtual?» trae `aprovisionamiento-vm.md` (EN).
   - El modelo ocupa 4,3 GB: la librería baja el `.bin` y el `.safetensors`.
-- Próximo paso: recuperación híbrida, generación con Groq, guardarraíl y `POST /api/consultas` (tarea 3). Hace falta `LLM_API_KEY` en `.env`.
+- Consulta de punta a punta (tarea 3): `permisos.py`, `recuperacion.py`, `llm.py`, `generacion.py`, `guardarrail.py`, `consulta.py`, `auditoria.py`, login simulado y `POST /api/consultas`. 51 pruebas.
+  - `qwen/qwen3-32b` ya no existe en Groq: se usa `qwen/qwen3.8-27b`. Límites: 1000 solicitudes por día y 8000 tokens por minuto.
+  - Con Groq real: respuesta en ES con cita y metadatos; la misma pregunta en EN responde desde el documento en ES y menciona el documento contradictorio con su fecha; `maldana` recibe el aviso de «Nube privada» sin contenido; el SLA se abstiene; no obedece la inyección; no entrega la clave AWS. Latencia total entre 0,7 y 1,3 s.
+  - `docker compose restart` no relee el `.env`: hay que usar `docker compose up -d`. Anotado en `docker.md`.
+- Próximo paso: frontend en Svelte (tarea 4): login, chat con streaming, fuentes, aviso, valorar, reportar y subir markdown.

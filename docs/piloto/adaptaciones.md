@@ -14,7 +14,7 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 |---|---|---|
 | Huawei Cloud (CCE/ECS, VPC) | Docker Compose local | Sin cuenta institucional; mismos contenedores |
 | CSS (Elasticsearch vectorial) + RDS PostgreSQL | PostgreSQL 16 + pgvector (una sola base) | pgvector ya era la alternativa de D4; búsqueda léxica con `tsvector` |
-| Qwen3-30B-A3B en ModelArts MaaS | Qwen3-32B en Groq (capa gratuita) mediante API compatible con OpenAI | Qwen3-32B ya era la alternativa de D2 y S5; misma familia; gratis y sin tarjeta |
+| Qwen3-30B-A3B en ModelArts MaaS | `qwen/qwen3.8-27b` en Groq (capa gratuita) mediante API compatible con OpenAI | Misma familia Qwen que D2. Qwen3-32B, la alternativa de D2 y S5, ya no está en Groq. Gratis y sin tarjeta |
 | BGE-M3 en contenedor propio | BGE-M3 local (`sentence-transformers`, CPU) | El mismo modelo de D3 (licencia MIT), sin costo |
 | OAuth 2.0 de GitLab | GitLab simulado: usuarios de prueba con proyectos asignados, detrás de una interfaz `ProveedorPermisos` | Sin GitLab de la organización; la consulta de permisos se hace igual en cada consulta (D7). Opcional: implementar también `GitLabProvider` real contra GitLab.com |
 | Webhook de push + reindexado nocturno | Comando `reindexar` + subida de markdown desde la interfaz | Demuestra RF1 (crear, modificar, borrar) |
@@ -23,33 +23,37 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 | Log Tank Service | Tabla de auditoría + registros JSON | Latencia y tokens medibles |
 | RNF10 (sin servicios externos) | Se incumple de forma controlada: se envían fragmentos a Groq | Mitigación: corpus 100 % ficticio, sin datos de Huawei ni de operadoras. En producción, el LLM vuelve a MaaS |
 
-## Groq: API gratuita recomendada
+## Groq: API gratuita
 
-- Registro en `console.groq.com`, sin tarjeta.
-- La clave (empieza con `gsk_`) va en `LLM_API_KEY` del `.env`.
-- `base_url = https://api.groq.com/openai/v1`, modelo `qwen/qwen3-32b`.
-- Se usa el SDK `openai` de Python con `base_url`: así el cliente sirve igual para ModelArts MaaS, Ollama o Gemini.
-- No se usa OpenAI ni se paga nada: `openai` es solo la librería cliente, gratuita; las llamadas van a Groq.
+- Registro en `console.groq.com`, sin tarjeta. La clave (empieza con `gsk_`) va en `LLM_API_KEY` del `.env`.
+- `base_url = https://api.groq.com/openai/v1`, modelo `qwen/qwen3.8-27b`.
+- `qwen/qwen3-32b` ya no está en Groq (verificado el 2026-11-30). `qwen/qwen3.8-27b` es de la misma familia Qwen, así que se mantiene la justificación de D2.
+- Se usa el SDK `openai` de Python con `base_url`: el mismo cliente sirve para ModelArts MaaS, Ollama o Gemini.
+- No se usa OpenAI ni se paga nada: `openai` es solo la librería cliente; las llamadas van a Groq.
 
 ### Límites
 
-- Capa gratuita para este modelo, aproximada: ~30 solicitudes por minuto y un tope diario.
-- Verificar los límites actuales en la página de límites de la cuenta.
-- Reintento con espera exponencial ante HTTP 429.
-- Pausa entre preguntas en la evaluación.
+Leídos de las cabeceras de Groq el 2026-11-30, para `qwen/qwen3.8-27b`:
 
-### Razonamiento de Qwen3
+| Límite | Valor |
+|---|---|
+| Solicitudes por día | 1000 |
+| Tokens por minuto | 8000 |
 
-- Qwen3 es un modelo de razonamiento: hay que desactivar u ocultar el "thinking".
-- En Groq: parámetro `reasoning_effort="none"` o `reasoning_format="hidden"`. Verificar en la documentación de Groq.
-- Respaldo: eliminar los bloques `<think>...</think>` de la salida.
+- Una consulta usa unos 2000 a 3000 tokens: caben unas 3 por minuto. La evaluación hace pausas entre preguntas.
+- El SDK reintenta con espera exponencial ante HTTP 429 y respeta `Retry-After` (`max_retries=4`).
+
+### Razonamiento
+
+- `qwen/qwen3.8-27b` en Groq no devuelve razonamiento: no se envían parámetros propios de Groq, para no atar el cliente a un proveedor.
+- Respaldo: se eliminan los bloques `<think>...</think>` de la salida.
 
 ### Alternativas
 
-- Configurables por `.env`: `llama-3.3-70b-versatile` (Groq) o Gemini (capa gratuita, endpoint compatible con OpenAI).
+- Configurables por `.env`: `openai/gpt-oss-120b` en Groq, o Gemini (capa gratuita, endpoint compatible con OpenAI).
 - La evaluación registra qué modelo se usó.
 
 ### Embeddings
 
-- No se usa una API externa: BGE-M3 local (`BAAI/bge-m3`, ≈ 2,3 GB, 1024 dim.).
+- No se usa una API externa: BGE-M3 local (`BAAI/bge-m3`, 1024 dim.). Ocupa ≈ 4,3 GB en `.cache/`.
 - Si la laptop no da: respaldo `intfloat/multilingual-e5-small` (384 dim.), con la dimensión configurable, documentado como limitación.

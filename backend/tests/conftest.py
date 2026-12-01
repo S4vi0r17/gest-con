@@ -14,9 +14,13 @@ import yaml
 URL_PRUEBA = re.sub(r'/[^/]+$', '/asistente_test', os.environ['DB_URL'])
 os.environ['DB_URL'] = URL_PRUEBA
 
-from app import embeddings  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import embeddings, llm  # noqa: E402
 from app.config import config  # noqa: E402
 from app.db import conexion, inicializar_esquema  # noqa: E402
+from app.indexacion import reindexar  # noqa: E402
+from app.main import app  # noqa: E402
 
 CORPUS = Path(__file__).resolve().parents[2] / 'corpus'
 
@@ -39,9 +43,12 @@ def base_limpia():
 
 
 def _vector_falso(texto: str) -> np.ndarray:
-    semilla = int.from_bytes(hashlib.sha256(texto.encode()).digest()[:4], 'big')
-    vector = np.random.default_rng(semilla).standard_normal(config().embed_dim)
-    return vector / np.linalg.norm(vector)
+    """Bolsa de palabras: textos que comparten palabras quedan cerca. Predecible para probar la lógica."""
+    vector = np.zeros(config().embed_dim)
+    for palabra in re.findall(r'\w+', texto.lower()):
+        vector[int(hashlib.sha256(palabra.encode()).hexdigest(), 16) % config().embed_dim] += 1
+    norma = np.linalg.norm(vector)
+    return vector / norma if norma else vector + 1 / np.sqrt(config().embed_dim)
 
 
 @pytest.fixture(autouse=True)
@@ -72,3 +79,51 @@ class Corpus:
 @pytest.fixture
 def corpus(tmp_path) -> Corpus:
     return Corpus(tmp_path / 'corpus')
+
+
+class LLMFalso:
+    """Devuelve el texto que se le indique y guarda cada prompt para revisar qué recibió."""
+
+    def __init__(self):
+        self.respuesta = 'Respuesta de prueba [F1].'
+        self.llamadas: list[tuple[str, str]] = []
+        self.error: Exception | None = None
+
+    def __call__(self, sistema: str, usuario: str) -> llm.Completado:
+        self.llamadas.append((sistema, usuario))
+        if self.error:
+            raise self.error
+        return llm.Completado(self.respuesta, 100, 20)
+
+
+@pytest.fixture
+def llm_falso(monkeypatch) -> LLMFalso:
+    falso = LLMFalso()
+    monkeypatch.setattr(llm, 'completar', falso)
+    return falso
+
+
+@pytest.fixture
+def indexado(corpus, monkeypatch) -> Corpus:
+    """Corpus temporal indexado y usado como GitLab, con umbrales para los vectores falsos."""
+    monkeypatch.setattr(config(), 'corpus_dir', corpus.carpeta)
+    monkeypatch.setattr(config(), 'umbral_evidencia', 0.05)
+    monkeypatch.setattr(config(), 'umbral_aviso_restringido', 0.2)
+    reindexar(corpus=corpus.carpeta)
+    return corpus
+
+
+@pytest.fixture
+def cliente(indexado, llm_falso) -> TestClient:
+    return TestClient(app)
+
+
+@pytest.fixture
+def entrar(cliente):
+    """Inicia sesión como un usuario de prueba y devuelve la cabecera con su token."""
+
+    def entrar(usuario: str) -> dict:
+        token = cliente.post('/api/auth/login', json={'usuario': usuario}).json()['token']
+        return {'authorization': f'Bearer {token}'}
+
+    return entrar

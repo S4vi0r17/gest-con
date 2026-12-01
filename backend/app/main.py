@@ -1,15 +1,43 @@
 """API del asistente de conocimiento para IT Delivery."""
 
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
 
+import psycopg
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from . import embeddings
 from .config import config
 from .db import conexion
+from .llm import ErrorLLM
+from .rutas import auth, consultas
+
+
+@asynccontextmanager
+async def arranque(_: FastAPI):
+    # Carga BGE-M3 al arrancar: si no, la primera pregunta tarda unos segundos más
+    embeddings.vectorizar(['precarga'])
+    yield
+
 
 app = FastAPI(
+    lifespan=arranque,
     title='Asistente de conocimiento para IT Delivery',
     description='Prototipo RAG del Entregable 6. Gestión del Conocimiento, UNMSM FISI, Grupo 01.',
     version='0.1.0',
 )
+app.include_router(auth.router)
+app.include_router(consultas.router)
+
+
+@app.exception_handler(ErrorLLM)
+def llm_caido(_: Request, error: ErrorLLM) -> JSONResponse:
+    return JSONResponse({'detail': str(error)}, status_code=503)
+
+
+@app.exception_handler(psycopg.OperationalError)
+def base_caida(_: Request, __: psycopg.OperationalError) -> JSONResponse:
+    return JSONResponse({'detail': 'La base de datos no responde. Intenta de nuevo en unos segundos.'}, 503)
 
 
 @app.get('/api/salud', tags=['sistema'])

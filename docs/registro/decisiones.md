@@ -5,6 +5,16 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **LLM: `qwen/qwen3.8-27b` en Groq, en lugar de `qwen/qwen3-32b`.**
+  Motivo: `qwen/qwen3-32b` ya no está en Groq. Es la misma familia Qwen, así que se mantiene la justificación de D2.
+- **Una respuesta sin ninguna cita válida se trata como abstención.**
+  Motivo: sin cita no hay respaldo (RNF1). Es más estricto que solo quitar las citas inválidas.
+- **Umbrales iniciales: evidencia 0,55 y aviso de acceso restringido 0,60.** Ver `piloto/consulta.md`.
+  Motivo: separan las 12 preguntas medidas. La corrida de calibración los confirma o los cambia.
+- **Login simulado con token firmado (HMAC del usuario), sin sesiones en la base.**
+  Motivo: no se guarda ningún token (E4, 3.9), sobrevive a la recarga de la API y se valida en cada petición junto con el usuario en GitLab.
+- **BGE-M3 se carga al arrancar la API.**
+  Motivo: la primera pregunta tardaba 3,6 s más.
 - **Secretos con reglas explícitas, sin medir entropía.**
   Motivo: la entropía marca como secreto los IDs de YARN y los hashes. Las 5 reglas cubren los casos del diseño y los sembrados.
 - **El encabezado YAML lo lee una función propia, sin `python-frontmatter`.**

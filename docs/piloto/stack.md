@@ -15,7 +15,7 @@ Herramientas del piloto y variables de entorno.
 | Idioma | `langdetect`, por fragmento |
 | Markdown | Lectura propia del encabezado YAML y corte por encabezados, que conserva bloques de código y tablas |
 | Secretos | Reglas regex al estilo gitleaks: claves AWS, tokens `glpat-`, `password=`, claves privadas PEM y cadenas de conexión. Sin entropía. El hallazgo se enmascara antes del embedding |
-| LLM | SDK `openai` → Groq |
+| LLM | SDK `openai` → Groq, `qwen/qwen3.8-27b` |
 | Pruebas | `pytest` para las pruebas funcionales y de seguridad; script de evaluación aparte |
 
 ## Frontend

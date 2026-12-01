@@ -1,0 +1,62 @@
+"""Login simulado de GitLab: se elige un usuario de prueba y se recibe un token firmado."""
+
+import hashlib
+import hmac
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, Header, HTTPException
+from pydantic import BaseModel
+
+from .. import auditoria
+from ..config import config
+from ..db import conexion
+from ..permisos import proveedor, registrar_usuario
+
+router = APIRouter(prefix='/api', tags=['sesión'])
+
+
+class Login(BaseModel):
+    usuario: str
+
+
+def _firma(usuario: str) -> str:
+    return hmac.new(config().sesion_secreto.encode(), usuario.encode(), hashlib.sha256).hexdigest()
+
+
+def usuario_actual(authorization: Annotated[str | None, Header()] = None) -> str:
+    """Valida el token y que el usuario siga existiendo en GitLab, en cada petición."""
+    usuario, _, firma = (authorization or '').removeprefix('Bearer ').partition('.')
+    if not usuario or not hmac.compare_digest(firma, _firma(usuario)) or not proveedor.usuario(usuario):
+        raise HTTPException(401, 'Sesión no válida. Vuelve a iniciar sesión.')
+    return usuario
+
+
+Usuario = Annotated[str, Depends(usuario_actual)]
+
+
+def perfil(usuario: str) -> dict:
+    datos = proveedor.usuario(usuario)
+    return {
+        'usuario': usuario,
+        'nombre': datos['nombre'],
+        'rol': datos['rol'],
+        'idioma': datos['idioma'],
+        'proyectos': proveedor.proyectos_autorizados(usuario),
+    }
+
+
+@router.post('/auth/login')
+def login(datos: Login) -> dict:
+    """Simula «Iniciar sesión con GitLab». El token no se guarda en ninguna base."""
+    if not proveedor.usuario(datos.usuario):
+        raise HTTPException(401, 'Ese usuario no existe en GitLab.')
+    with conexion() as con:
+        usuario_id = registrar_usuario(con, datos.usuario)
+        auditoria.registrar(con, 'login', usuario_id)
+    return {'token': f'{datos.usuario}.{_firma(datos.usuario)}', 'usuario': perfil(datos.usuario)}
+
+
+@router.get('/me')
+def me(usuario: Usuario) -> dict:
+    """El usuario de la sesión y los proyectos que puede leer hoy."""
+    return perfil(usuario)
