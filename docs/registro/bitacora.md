@@ -23,4 +23,9 @@ Una línea por avance. Lo más nuevo arriba.
   - Backend para la interfaz: `POST /api/consultas/stream` (SSE), filtros por proyectos, tipos e idiomas, valoración, reporte, subida de markdown, usuarios de prueba y proyectos. 62 pruebas.
   - Revisado con capturas: login, preguntar con una respuesta real de Groq (1,5 s), celular con aviso y abstención, y subir.
   - `verificar.sh` suma `svelte-check` y el build del frontend.
-- Próximo paso: completar el backend del panel y CU3, CU4 y ciclo SECI (tarea 6), después mockups y pruebas piloto.
+- Rediseño visual, con el método de direcciones de diseño (en curso):
+  - Brief aprobado por el equipo: `identidad/brief.md`. Modo oscuro dentro del alcance; computador primero; página y PDF.
+  - Investigación de tendencias de 2026 con fuentes: `identidad/investigacion.md`.
+  - Diez direcciones sobre la pantalla Preguntar en `identidad/direcciones.html`, publicadas como artifact. Recomendación: Margen, con la calma de Calma y el fondo oscuro de Nocturno.
+  - Falta: que el equipo elija o combine; después, la página del sistema elegido con tokens shadcn en OKLCH, el PDF, pasar el frontend a shadcn-svelte con tokens semánticos y capturas en los dos temas.
+- Después del rediseño: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6), mockups y pruebas piloto.

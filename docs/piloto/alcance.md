@@ -49,7 +49,6 @@ No se construye:
 - Evaluación lanzada desde la interfaz.
 - Etiquetado automático por LLM.
 - Agrupación de vacíos con embeddings.
-- Modo oscuro.
 - Chat con historial multiturno: cada pregunta es independiente.
 - Despliegue en la nube.
 

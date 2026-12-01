@@ -51,6 +51,12 @@ Lo que se construye.
 - [Docker](convenciones/docker.md)
 - [Agentes](convenciones/agentes.md)
 
+## Identidad visual
+
+- [Brief](identidad/brief.md): para quién, cómo debe sentirse y qué se evita.
+- [Investigación](identidad/investigacion.md): tendencias de 2026, estudios y fuentes.
+- [Direcciones](identidad/direcciones.html): las diez direcciones sobre la pantalla Preguntar, con contraste, comparación, recomendación y mezclador. Publicada como artifact: https://claude.ai/artifact/BWCLpciwef5H8rSihprLHH
+
 ## Plan y registro
 
 - [Tareas](plan/tareas.md): orden de trabajo y estado.

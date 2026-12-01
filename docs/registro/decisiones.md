@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Rediseño de la interfaz con el método de direcciones de diseño. Brief en `identidad/brief.md`.**
+  Motivo: pedido del equipo: más moderna, en tendencia y sin aspecto genérico de IA, con tokens semánticos. Se permite shadcn-svelte.
+- **El modo oscuro entra al alcance.** Reemplaza «modo oscuro» en la lista de lo que no se construye.
+  Motivo: decisión del equipo. Con tokens semánticos cuesta poco.
+- **Computador primero; el celular es secundario.**
+  Motivo: el piloto se usa en oficina y la demo se proyecta desde una laptop.
+- **El sistema de diseño se entrega como página HTML y PDF en `docs/identidad/`.**
+  Motivo: el PDF sirve como evidencia de diseño en el informe del E6 y en la defensa.
 - **Interfaz: IBM Plex Sans y Mono, un solo acento verde petróleo y fuentes con aspecto de referencia de repositorio.** Ver `convenciones/diseno.md`.
   Motivo: lo que distingue al asistente es que cita de dónde sale cada dato; la monoespaciada marca lo que viene de los repositorios.
 - **Filtros por tipo de documento, no por tema.**
