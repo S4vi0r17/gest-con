@@ -1,10 +1,12 @@
 <script lang="ts">
   import Flecha from '@lucide/svelte/icons/chevron-down';
+  import { untrack } from 'svelte';
 
   import { Button } from '$lib/components/ui/button';
   import Filtros from '../componentes/Filtros.svelte';
-  import Respuesta, { type Consulta } from '../componentes/Respuesta.svelte';
-  import { api, ErrorApi, type Filtros as TipoFiltros, type Proyecto } from '../lib/api';
+  import Respuesta, { responder, type Consulta } from '../componentes/Respuesta.svelte';
+  import { api, type Filtros as TipoFiltros, type Proyecto } from '../lib/api';
+  import { ruta } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
 
   let proyectos = $state<Proyecto[]>([]);
@@ -26,31 +28,18 @@
     const consulta = consultas[0];
     pregunta = '';
     enCurso = true;
-    try {
-      await api.preguntar(limpia, $state.snapshot(filtros), ({ evento, datos }) => {
-        if (evento === 'aviso') consulta.aviso = datos;
-        if (evento === 'token') {
-          consulta.estado = 'escribiendo';
-          consulta.texto += datos.texto;
-        }
-        if (evento === 'final') {
-          consulta.final = datos;
-          consulta.texto = datos.respuesta;
-          consulta.aviso = datos.aviso_restringido;
-          consulta.estado = 'lista';
-        }
-        if (evento === 'error') {
-          consulta.estado = 'error';
-          consulta.error = datos.detail;
-        }
-      });
-    } catch (excepcion) {
-      consulta.estado = 'error';
-      consulta.error = excepcion instanceof ErrorApi ? excepcion.message : sesion.t.errorRed;
-    } finally {
-      enCurso = false;
-    }
+    await responder(consulta, $state.snapshot(filtros));
+    enCurso = false;
   }
+
+  // /preguntar?pregunta=… la hace al entrar: así se repite la pregunta de un vacío recién resuelto
+  $effect(() => {
+    const desdeEnlace = ruta.parametros.pregunta;
+    if (!desdeEnlace) return;
+    ruta.parametros = {};
+    history.replaceState(null, '', '/preguntar');
+    untrack(() => preguntar(desdeEnlace));
+  });
 
   function alEscribir(evento: KeyboardEvent) {
     if (evento.key === 'Enter' && !evento.shiftKey) {

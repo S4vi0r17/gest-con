@@ -60,6 +60,101 @@ export type Subida = {
   hallazgos: number;
 };
 
+export type Modo = 'normal' | 'estado-proyecto';
+
+export type PasoDeLectura = {
+  paso: number;
+  documento_id: number;
+  ruta: string;
+  titulo: string;
+  tipo: string | null;
+  fecha_modificacion: string;
+  citas: number;
+  enlace: string;
+  justificacion: string | null;
+};
+
+export type RutaDeLectura = { proyecto: string; nombre: string; justificada: boolean; documentos: PasoDeLectura[] };
+
+export type Ejecucion = {
+  id: number;
+  origen: 'manual' | 'subida' | 'publicacion';
+  inicio: string;
+  estado: 'en-curso' | 'ok' | 'error';
+  error: string | null;
+  duracion_ms: number | null;
+  documentos_leidos: number;
+  documentos_cambiados: number;
+  documentos_excluidos: number;
+  documentos_borrados: number;
+  fragmentos_creados: number;
+  hallazgos: number;
+};
+
+export type EstadoIndexacion = {
+  ejecuciones: Ejecucion[];
+  proyectos: { ruta: string; nombre: string; lider: string; vigentes: number; excluidos: number; fragmentos: number }[];
+};
+
+export type Hallazgo = {
+  id: number;
+  tipo: string;
+  linea: number | null;
+  estado: string;
+  notificado_a: string;
+  proyecto: string;
+  documento: string;
+  seccion: string | null;
+};
+
+export type Reporte = {
+  id: number;
+  motivo: string | null;
+  estado: string;
+  creado_en: string;
+  usuario: string | null;
+  proyecto: string;
+  documento: string;
+  titulo: string;
+};
+
+export type Indicadores = {
+  consultas: number;
+  latencia_p95_ms: number | null;
+  con_evidencia: number | null;
+  valoracion: number | null;
+  valoraciones: number;
+  citas_validas: number | null;
+  errores: number;
+};
+
+export type Metricas = { total: Indicadores; por_idioma: (Indicadores & { idioma: string | null })[] };
+
+export type Vacio = {
+  id: number;
+  pregunta: string;
+  idioma: string | null;
+  veces: number;
+  ultima: string;
+  borrador: { id: number; estado: 'borrador' | 'publicado' } | null;
+  documento: { proyecto: string; ruta: string; enlace: string } | null;
+};
+
+export type Borrador = {
+  id: number;
+  pregunta: string;
+  idioma: string;
+  contenido: string;
+  estado: 'borrador' | 'publicado';
+  proyecto: string;
+  proyecto_nombre: string;
+  documento: string | null;
+  advertencia: string | null;
+  marcadores: number;
+};
+
+export type Publicacion = { documento_id: number; proyecto: string; ruta: string; enlace: string; pregunta: string };
+
 async function pedir<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const respuesta = await enviar(ruta, opciones);
   return (await respuesta.json()) as T;
@@ -117,6 +212,28 @@ export const api = {
       body: JSON.stringify({ motivo: motivo || null }),
     }),
 
+  rutaDeLectura: (proyecto: string) =>
+    pedir<RutaDeLectura>(`/api/proyectos/${encodeURIComponent(proyecto)}/ruta-lectura?idioma=${sesion.idioma}`),
+
+  panel: {
+    estado: () => pedir<EstadoIndexacion>('/api/admin/estado'),
+    hallazgos: () => pedir<Hallazgo[]>('/api/admin/hallazgos'),
+    reportes: () => pedir<Reporte[]>('/api/admin/reportes'),
+    metricas: () => pedir<Metricas>('/api/admin/metricas'),
+    vacios: () => pedir<Vacio[]>('/api/admin/sin-evidencia'),
+    reindexar: () => pedir<Record<string, number>>('/api/admin/reindexar', { method: 'POST' }),
+  },
+
+  redactarBorrador: (vacioId: number, proyecto: string) =>
+    pedir<Borrador>(`/api/vacios/${vacioId}/borrador`, { method: 'POST', body: JSON.stringify({ proyecto }) }),
+
+  borrador: (id: number) => pedir<Borrador>(`/api/borradores/${id}`),
+
+  guardarBorrador: (id: number, contenido: string) =>
+    pedir<Borrador>(`/api/borradores/${id}`, { method: 'PUT', body: JSON.stringify({ contenido }) }),
+
+  publicarBorrador: (id: number) => pedir<Publicacion>(`/api/borradores/${id}/publicar`, { method: 'POST' }),
+
   subir: (proyecto: string, archivo: File) => {
     const formulario = new FormData();
     formulario.set('proyecto', proyecto);
@@ -125,10 +242,10 @@ export const api = {
   },
 
   /** Consulta en streaming (Server-Sent Events): llama a alEvento con cada evento a medida que llega. */
-  async preguntar(pregunta: string, filtros: Filtros, alEvento: (evento: EventoConsulta) => void) {
+  async preguntar(pregunta: string, filtros: Filtros, alEvento: (evento: EventoConsulta) => void, modo: Modo = 'normal') {
     const respuesta = await enviar('/api/consultas/stream', {
       method: 'POST',
-      body: JSON.stringify({ pregunta, ...filtrosActivos(filtros) }),
+      body: JSON.stringify({ pregunta, modo, ...filtrosActivos(filtros) }),
     });
     if (!respuesta.body) throw new ErrorApi(sesion.t.errorRed, 0);
 

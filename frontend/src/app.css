@@ -222,6 +222,18 @@ details[open]::details-content {
     @apply space-y-3 text-[1.05rem] leading-relaxed;
   }
 
+  .prosa h1 {
+    @apply text-2xl leading-tight font-bold;
+  }
+
+  .prosa h2 {
+    @apply pt-2 text-xl leading-snug font-bold;
+  }
+
+  .prosa h3 {
+    @apply font-sans text-base font-semibold tracking-normal;
+  }
+
   .prosa ul {
     @apply list-disc space-y-1 pl-5;
   }

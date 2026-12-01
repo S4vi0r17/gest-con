@@ -112,7 +112,7 @@
         {sesion.t.fragmentos} · <span class="font-mono">{resultado.hallazgos}</span>
         {sesion.t.secretosOcultos}
       </p>
-      <Button variant="ghost" size="sm" class="-ml-3.5" onclick={() => ir('preguntar')}>{sesion.t.preguntarSobreEl} →</Button>
+      <Button variant="ghost" size="sm" class="-ml-3.5" onclick={() => ir('/preguntar')}>{sesion.t.preguntarSobreEl} →</Button>
     </section>
   {/if}
 </div>

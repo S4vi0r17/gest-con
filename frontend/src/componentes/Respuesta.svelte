@@ -1,6 +1,7 @@
 <!-- Una pregunta con su respuesta: texto con citas, fuentes, aviso de acceso restringido y valoración. -->
 <script lang="ts" module>
-  import type { Aviso, RespuestaFinal } from '../lib/api';
+  import { api, ErrorApi, type Aviso, type Filtros, type Modo, type RespuestaFinal } from '../lib/api';
+  import { sesion } from '../lib/sesion.svelte';
 
   export type Consulta = {
     id: number;
@@ -11,14 +12,44 @@
     final: RespuestaFinal | null;
     error: string;
   };
+
+  /** Hace la consulta en streaming y va llenando `consulta` con cada evento. Nunca lanza: el error queda en ella. */
+  export async function responder(consulta: Consulta, filtros: Filtros, modo: Modo = 'normal'): Promise<void> {
+    try {
+      await api.preguntar(
+        consulta.pregunta,
+        filtros,
+        ({ evento, datos }) => {
+          if (evento === 'aviso') consulta.aviso = datos;
+          if (evento === 'token') {
+            consulta.estado = 'escribiendo';
+            consulta.texto += datos.texto;
+          }
+          if (evento === 'final') {
+            consulta.final = datos;
+            consulta.texto = datos.respuesta;
+            consulta.aviso = datos.aviso_restringido;
+            consulta.estado = 'lista';
+          }
+          if (evento === 'error') {
+            consulta.estado = 'error';
+            consulta.error = datos.detail;
+          }
+        },
+        modo,
+      );
+    } catch (excepcion) {
+      consulta.estado = 'error';
+      consulta.error = excepcion instanceof ErrorApi ? excepcion.message : sesion.t.errorRed;
+    }
+  }
 </script>
 
 <script lang="ts">
   import { Skeleton } from '$lib/components/ui/skeleton';
   import { aHtml } from '../lib/markdown';
-  import { sesion } from '../lib/sesion.svelte';
   import Estrellas from './Estrellas.svelte';
-  import Fuente from './Fuente.svelte';
+  import Fuente, { seccionSinTitulo } from './Fuente.svelte';
 
   let { consulta }: { consulta: Consulta } = $props();
 
@@ -82,7 +113,9 @@
             <span class="min-w-0">
               <span class="block truncate font-semibold">{fuente.titulo}</span>
               <span class="block text-xs text-muted-foreground">
-                {fuente.autor_original} → {fuente.ultimo_editor} · <span class="font-mono">{fuente.fecha_modificacion}</span>
+                <!-- Dos fuentes del mismo documento se distinguen por la sección; los autores están en la fuente abierta -->
+                {#if seccionSinTitulo(fuente.seccion)}§ {seccionSinTitulo(fuente.seccion)}{:else}{fuente.autor_original} → {fuente.ultimo_editor}{/if}
+                · <span class="font-mono">{fuente.fecha_modificacion}</span>
               </span>
             </span>
           </button>

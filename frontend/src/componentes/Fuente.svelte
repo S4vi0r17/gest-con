@@ -1,4 +1,11 @@
 <!-- La fuente elegida: de qué repositorio, archivo y sección sale, quién la escribió y cuándo cambió. -->
+<script lang="ts" module>
+  /** La sección viene con el título del documento delante («Guía > Pasos»); ese ya se muestra aparte. */
+  export function seccionSinTitulo(seccion: string): string {
+    return seccion.split(' > ').slice(1).join(' › ');
+  }
+</script>
+
 <script lang="ts">
   import { Button } from '$lib/components/ui/button';
   import { api, ErrorApi, type Fuente } from '../lib/api';
@@ -11,8 +18,7 @@
   let motivo = $state('');
   let error = $state('');
 
-  // La sección viene con el título del documento delante; ese ya se muestra arriba
-  const seccion = $derived(fuente.seccion.split(' > ').slice(1).join(' › '));
+  const seccion = $derived(seccionSinTitulo(fuente.seccion));
 
   async function reportar(evento: SubmitEvent) {
     evento.preventDefault();
