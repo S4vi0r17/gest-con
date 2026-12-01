@@ -17,7 +17,7 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 | Qwen3-30B-A3B en ModelArts MaaS | Qwen3-32B en Groq (capa gratuita) mediante API compatible con OpenAI | Qwen3-32B ya era la alternativa de D2 y S5; misma familia; gratis y sin tarjeta |
 | BGE-M3 en contenedor propio | BGE-M3 local (`sentence-transformers`, CPU) | El mismo modelo de D3 (licencia MIT), sin costo |
 | OAuth 2.0 de GitLab | GitLab simulado: usuarios de prueba con proyectos asignados, detrás de una interfaz `ProveedorPermisos` | Sin GitLab de la organización; la consulta de permisos se hace igual en cada consulta (D7). Opcional: implementar también `GitLabProvider` real contra GitLab.com |
-| Webhook de push + reindexado nocturno | Endpoint `/webhooks/gitlab` simulado + comando `reindexar` + subida de markdown desde la interfaz | Demuestra RF1 (crear, modificar, borrar) |
+| Webhook de push + reindexado nocturno | Comando `reindexar` + subida de markdown desde la interfaz | Demuestra RF1 (crear, modificar, borrar) |
 | Historial de Git (autor, editor, fechas) | Encabezado del corpus o `git log` si el corpus es un repositorio git local | Mismos metadatos |
 | Gestor de secretos | Archivo `.env` (nunca se sube al repositorio) | — |
 | Log Tank Service | Tabla de auditoría + registros JSON | Latencia y tokens medibles |

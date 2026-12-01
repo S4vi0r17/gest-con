@@ -25,7 +25,6 @@ Rutas que implementa el piloto. Parte de la [API diseñada](../diseno/arquitectu
 | `GET /api/admin/metricas` | Métricas del panel |
 | `GET /api/admin/sin-evidencia` | Vacíos de conocimiento |
 | `POST /api/admin/reindexar` | Reindexa el corpus |
-| `POST /webhooks/gitlab` | Eventos push, validados con token secreto. En el piloto es simulado (ver [adaptaciones](adaptaciones.md)) |
 
 ## Reglas
 

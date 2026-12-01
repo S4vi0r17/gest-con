@@ -5,6 +5,12 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **GitLab simulado con archivos; GitLab CE real en Docker queda como opción si sobra tiempo en la semana 7.**
+  Motivo: decisión del equipo. GitLab CE pide unos 4 GB de RAM, tarda en arrancar y suma 2 o 3 días. `ProveedorPermisos` permite agregarlo después sin reescribir.
+- **El historial de cada documento (autor original, último editor y fechas) se simula en `corpus/gitlab.yaml`, no en el encabezado del markdown.**
+  Motivo: en producción esos datos salen de Git, no del documento. Así los documentos "antiguos" sin encabezado también tienen historial (RF3), y el `git log` de este repo no se confunde con el de GitLab.
+- **Sin webhook de GitLab, ni real ni simulado.**
+  Motivo: decisión del equipo. Subir un markdown y `reindexar` ya demuestran RF1; es una pieza menos que explicar.
 - **Los usuarios de prueba son los integrantes del grupo, con un rol asignado en orden alfabético.** Los autores de los documentos del corpus siguen siendo ficticios.
   Motivo: pedido del equipo. En la demo cada integrante se reconoce en su rol.
 - **Cada archivo tiene una función: si otro lo cubre, se borra.** El stack vive solo en `stack.md`, los comandos solo en `docker.md`, y la guía de pantallas de los mockups va dentro de `piloto/mockups.md`.

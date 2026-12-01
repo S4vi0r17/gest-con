@@ -43,7 +43,7 @@ Todas obligatorias y robustas.
 No se construye:
 
 - OAuth real de GitLab.
-- Webhooks reales.
+- Webhooks, reales o simulados.
 - Reindexado nocturno.
 - Panel de "cómo respondí" o traza detallada en la interfaz.
 - Evaluación lanzada desde la interfaz.
