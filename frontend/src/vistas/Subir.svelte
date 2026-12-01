@@ -2,6 +2,7 @@
 <script lang="ts">
   import { Button } from '$lib/components/ui/button';
   import { Label } from '$lib/components/ui/label';
+  import * as Select from '$lib/components/ui/select';
   import { api, ErrorApi, type Proyecto, type Subida } from '../lib/api';
   import { ir } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
@@ -59,11 +60,14 @@
   <form class="entra-resorte mt-8 space-y-6 rounded-xl bg-card p-6 md:p-8" style:--i="2" onsubmit={subir}>
     <div class="space-y-2">
       <Label for="proyecto" class="text-base font-semibold">{sesion.t.proyecto}</Label>
-      <select id="proyecto" bind:value={proyecto} class="block min-h-12 w-full rounded-sm bg-card px-4 ring-[1.5px] ring-input outline-none focus:ring-2 focus:ring-ring">
-        {#each proyectos as opcion (opcion.ruta)}
-          <option value={opcion.ruta}>{opcion.nombre}</option>
-        {/each}
-      </select>
+      <Select.Root type="single" bind:value={proyecto}>
+        <Select.Trigger id="proyecto" class="w-full">{proyectos.find((p) => p.ruta === proyecto)?.nombre ?? ''}</Select.Trigger>
+        <Select.Content>
+          {#each proyectos as opcion (opcion.ruta)}
+            <Select.Item value={opcion.ruta} label={opcion.nombre} />
+          {/each}
+        </Select.Content>
+      </Select.Root>
     </div>
 
     <div class="space-y-2">

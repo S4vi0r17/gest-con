@@ -61,7 +61,7 @@
 <div class="mx-auto grid max-w-7xl gap-8 px-4 pt-2 pb-16 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-12 md:px-8">
   <aside>
     <details class="rounded-lg bg-card p-4 md:hidden">
-      <summary class="min-h-8 cursor-pointer font-semibold">{sesion.t.filtros}</summary>
+      <summary class="min-h-8 font-semibold">{sesion.t.filtros}</summary>
       <div class="mt-4"><Filtros {proyectos} bind:filtros prefijo="movil" /></div>
     </details>
     <div class="sticky top-6 hidden md:block"><Filtros {proyectos} bind:filtros prefijo="web" /></div>

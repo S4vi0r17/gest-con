@@ -9,7 +9,8 @@
   import Subir from './vistas/Subir.svelte';
 </script>
 
-<ModeWatcher />
+<!-- Cambio de clase en el acto: lo necesita la transición de tema -->
+<ModeWatcher synchronousModeChanges />
 
 {#if sesion.perfil}
   <Cabecera />

@@ -139,6 +139,13 @@
     @apply border-border;
   }
 
+  /* Todo lo que se puede presionar muestra la mano */
+  button:not(:disabled),
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
@@ -150,17 +157,17 @@
   }
 }
 
-/* Botón que cambia de forma al presionarlo */
+/* Al presionar se hunde rápido; al soltar vuelve con resorte. La forma no cambia */
 @utility presionable {
   transition:
-    border-radius 350ms var(--ease-resorte),
-    scale 350ms var(--ease-resorte),
+    scale 500ms var(--ease-resorte),
     background-color 200ms var(--ease-suave),
     color 200ms var(--ease-suave);
 
   &:active:not(:disabled) {
-    border-radius: calc(var(--radius) - 6px);
-    scale: 0.96;
+    scale: 0.95;
+    transition-duration: 120ms, 200ms, 200ms;
+    transition-timing-function: var(--ease-suave);
   }
 }
 
@@ -239,6 +246,13 @@
 ::view-transition-new(root) {
   animation-duration: 260ms;
   animation-timing-function: var(--ease-suave);
+}
+
+/* Cambio de tema: el tema nuevo se abre en círculo desde el botón (BotonTema) */
+:root[data-cambio-tema]::view-transition-old(root),
+:root[data-cambio-tema]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
