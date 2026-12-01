@@ -90,12 +90,22 @@ Plain solid green #00FF00 background, edge to edge, with no green reflected on t
 Centered, same size as in the attached image. Square 1024x1024, no frame, no rounded corners, no text.
 ```
 
+## 4. Convergencia expresiva
+
+El elegido. Corrige la primera prueba de Convergencia: líneas delgadas, se leía como una Y y el ámbar se perdía a 32 px.
+
+```
+Design a bold app icon in Google's Material 3 Expressive style.
+
+Composition, horizontal: on the left, two very thick chalk white #F7F5F7 strokes with fully rounded ends, one starting at the top left and one at the bottom left. They curve smoothly to the right and merge into a large electric pink #F83894 "cookie" shape on the right: a circle with 8 soft rounded scallops, like the Material 3 Expressive shape library. Between them, on the left, a short thick amber #F5D389 pill points toward the cookie but stops well before it, with a clear gap.
+
+Strokes about 10% of the icon width. The cookie about 30% of the icon width. Everything thick, full and friendly; it must read at 32x32 pixels.
+
+Background: perfectly flat graphite #111012, edge to edge, no texture, no noise.
+Completely flat vector: no gradients, no glow, no shadows, no outlines, no 3D.
+Square 1024x1024, no rounded corners, no frame. The symbol centered, filling about 65% of the width. No text.
+```
+
 ## Después
 
-Con la imagen elegida, el agente la vectoriza a SVG y arma todos los tamaños con un script de marca, como `marca.sh` de Barrabás:
-
-- Web: `favicon.svg`, `favicon.ico` (16, 32 y 48), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-mask.png` (maskable) y `manifest.webmanifest`.
-- Celular: capa de iOS 26, Android adaptativo (fondo, frente y monocromo de 432) y pantalla de carga.
-- Variantes: claro y oscuro, una tinta con `currentColor`, avatar social e imagen de vista previa de 1200 × 630.
-
-Los dos conceptos son formas geométricas simples: también se pueden dibujar directo en SVG, sin IA, y quedan exactos.
+La imagen elegida se rehízo exacta en `scripts/marca.py`, que genera todos los archivos. Significado, archivos y reglas en [marca](marca.md).
