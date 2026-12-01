@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Button } from '$lib/components/ui/button';
-  import { ir, ruta, type Vista } from '../lib/ruta.svelte';
+  import { ruta, type Vista } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
   import BotonTema from './BotonTema.svelte';
   import Marca from './Marca.svelte';
@@ -26,13 +26,9 @@
   <nav class="order-last flex w-full gap-1 md:order-none md:w-auto" aria-label="Principal">
     {#each enlaces as enlace (enlace.vista)}
       <a
-        href={`#/${enlace.vista}`}
+        href={`/${enlace.vista}`}
         class="presionable min-h-11 content-center rounded-full px-4 text-sm font-medium {ruta.vista === enlace.vista ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
         aria-current={ruta.vista === enlace.vista ? 'page' : undefined}
-        onclick={(evento) => {
-          evento.preventDefault();
-          ir(enlace.vista);
-        }}
       >
         {enlace.texto()}
       </a>
