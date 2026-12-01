@@ -26,8 +26,8 @@ Una línea por avance. Lo más nuevo arriba.
 - Rediseño visual, con el método de direcciones de diseño (en curso):
   - Brief aprobado por el equipo: `identidad/brief.md`. Modo oscuro dentro del alcance; computador primero; página y PDF.
   - Investigación de tendencias de 2026 con fuentes: `identidad/investigacion.md`.
-  - Diez direcciones sobre la pantalla Preguntar en `identidad/direcciones.html`, publicadas como artifact. Recomendación: Margen, con la calma de Calma y el fondo oscuro de Nocturno.
-  - El equipo eligió Expresiva, con animación. La paleta no convenció: seis alternativas en `identidad/paletas.html`, publicadas como artifact.
+  - Diez direcciones sobre la pantalla Preguntar (página retirada al elegir; queda en el historial de git). Recomendación: Margen, con la calma de Calma y el fondo oscuro de Nocturno.
+  - El equipo eligió Expresiva, con animación. La paleta no convenció: seis alternativas (página retirada al elegir; queda en el historial de git).
   - Paletas rehechas con las señales de color de 2026 (Transformative Teal, Cloud Dancer, monocromo con un acento, neón en microdosis). El equipo eligió Grafito y rosa eléctrico.
   - Sistema Grafito y rosa en `identidad/sistema.html`, publicado como artifact: celular con tres pantallas, web, letra (Bricolage Grotesque, Figtree, Geist Mono), color en tres capas con contraste medido, forma, movimiento con resortes `linear()`, respaldos y CSS para Tailwind 4 y shadcn-svelte.
   - Stack modernizado: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7, Node 26 LTS. Todo verificado.
