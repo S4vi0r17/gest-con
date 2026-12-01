@@ -32,7 +32,8 @@ Código en `backend/app/vacios.py`, con el prompt en `generacion.py` y la escrit
 | Encabezado | Lo arma el backend: `estado: borrador`, `tipo: guia`, `tema: [COMPLETAR: tema]` y el idioma de la pregunta |
 | Cuerpo | El LLM escribe en el idioma de la pregunta, con las cinco secciones de la plantilla. Se quita un bloque ``` o un encabezado YAML que agregue por su cuenta |
 | Advertencia | Si el cuerpo no trae ningún `[COMPLETAR`, la pantalla avisa que revise los datos técnicos |
-| Editor | `/borradores/{id}`: markdown a la izquierda, vista previa con los marcadores resaltados a la derecha, cuántos quedan y «Publicar» bloqueado hasta que no quede ninguno |
+| Editor | `/borradores/{id}`: markdown a la izquierda; a la derecha, el encabezado como etiquetas y la vista previa, con los marcadores resaltados. Cuántos quedan, con «ir al siguiente», y «Publicar» bloqueado hasta que no quede ninguno |
+| Guardado | Automático, 1,5 s después de la última tecla y al salir de la pantalla o cerrar la pestaña. Sin botón «Guardar» |
 | Publicar | Nombre del archivo desde el título; no pisa un documento existente. Escribe el archivo, anota el historial en `gitlab.yaml` y reindexa (`origen = publicacion`), igual que una subida |
 | Después | «Hacer la pregunta de nuevo» abre Preguntar con la misma pregunta |
 

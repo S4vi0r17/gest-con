@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Salir from '@lucide/svelte/icons/log-out';
+
   import { Button } from '$lib/components/ui/button';
   import { ruta, type Vista } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
@@ -7,13 +9,14 @@
   import Marca from './Marca.svelte';
   import SelectorIdioma from './SelectorIdioma.svelte';
 
-  type Enlace = { vista: Vista; texto: () => string };
+  // En el celular van las etiquetas cortas: así caben los cuatro enlaces sin desplazar la navegación
+  type Enlace = { vista: Vista; texto: () => string; corto?: () => string };
   const todos: Enlace[] = [
     { vista: 'preguntar', texto: () => sesion.t.navPreguntar },
     { vista: 'proyectos', texto: () => sesion.t.navProyectos },
-    { vista: 'subir', texto: () => sesion.t.navSubir },
+    { vista: 'subir', texto: () => sesion.t.navSubir, corto: () => sesion.t.navSubirCorto },
   ];
-  const panel: Enlace = { vista: 'panel', texto: () => sesion.t.navPanel };
+  const panel: Enlace = { vista: 'panel', texto: () => sesion.t.navPanel, corto: () => sesion.t.navPanelCorto };
   const enlaces = $derived(sesion.perfil?.rol === 'administrador' ? [...todos, panel] : todos);
   // El editor de un borrador se abre desde el panel: la pastilla queda en «Panel»
   const activa = $derived<Vista>(ruta.vista === 'borrador' ? 'panel' : ruta.vista);
@@ -28,8 +31,6 @@
     if (!activo) return;
     const medir = () => (pastilla = { x: activo.offsetLeft, ancho: activo.offsetWidth });
     medir();
-    // En el celular la navegación se desplaza de lado: el enlace activo siempre queda a la vista
-    activo.parentElement?.scrollTo({ left: activo.offsetLeft - 16, behavior: animar ? 'smooth' : 'instant' });
     const observador = new ResizeObserver(medir);
     for (const enlace of Object.values(enlacesDom)) observador.observe(enlace);
     requestAnimationFrame(() => (animar = true));
@@ -48,7 +49,8 @@
 <header class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 md:px-8">
   <Marca />
 
-  <nav class="relative order-last -mx-4 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:order-none md:mx-0 md:w-auto md:px-0" aria-label="Principal">
+  <!-- Sin overflow: el resorte pasa unos píxeles del destino y un overflow recortaría la pastilla en los extremos -->
+  <nav class="relative order-last flex w-full gap-1 md:order-none md:w-auto" aria-label="Principal">
     {#if pastilla}
       <span
         class="absolute inset-y-0 left-0 rounded-full bg-foreground {animar ? 'transition-[translate,width] duration-500 ease-(--ease-resorte)' : ''}"
@@ -61,10 +63,14 @@
       <a
         bind:this={enlacesDom[enlace.vista]}
         href={`/${enlace.vista}`}
-        class="presionable relative min-h-11 shrink-0 content-center rounded-full px-4 text-sm font-medium {activa === enlace.vista ? 'text-background' : 'text-muted-foreground hover:text-foreground'}"
+        class="presionable relative min-h-11 shrink-0 content-center rounded-full px-3 text-sm font-medium sm:px-4 {activa === enlace.vista ? 'text-background' : 'text-muted-foreground hover:text-foreground'}"
         aria-current={activa === enlace.vista ? 'page' : undefined}
       >
-        {enlace.texto()}
+        {#if enlace.corto}
+          <span class="sm:hidden">{enlace.corto()}</span><span class="hidden sm:inline">{enlace.texto()}</span>
+        {:else}
+          {enlace.texto()}
+        {/if}
       </a>
     {/each}
   </nav>
@@ -79,6 +85,8 @@
       </div>
       <span class="grid size-10 place-items-center rounded-full bg-resalte text-sm font-bold text-resalte-foreground" aria-hidden="true">{iniciales}</span>
     {/if}
-    <Button variant="ghost" size="sm" onclick={() => conTransicion(() => sesion.salir())}>{sesion.t.salir}</Button>
+    <Button variant="ghost" size="sm" aria-label={sesion.t.salir} onclick={() => conTransicion(() => sesion.salir())}>
+      <Salir class="sm:hidden" aria-hidden="true" /><span class="hidden sm:inline">{sesion.t.salir}</span>
+    </Button>
   </div>
 </header>

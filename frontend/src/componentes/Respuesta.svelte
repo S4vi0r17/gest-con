@@ -91,10 +91,8 @@
     {:else}
       <!-- Las citas son botones dentro del texto: el clic se maneja aquí para no repetir un manejador por cita -->
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <div class="prosa" aria-live="polite" onclick={irACita}>
-        {@html aHtml(consulta.texto)}{#if consulta.estado === 'escribiendo'}<span
-            class="ml-1 inline-block h-4 w-2 animate-pulse rounded-[3px] bg-resalte align-middle"
-          ></span>{/if}
+      <div class="prosa {consulta.estado === 'escribiendo' ? 'escribiendo' : ''}" aria-live="polite" onclick={irACita}>
+        {@html aHtml(consulta.texto)}
       </div>
     {/if}
 

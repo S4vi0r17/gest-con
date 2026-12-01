@@ -149,6 +149,7 @@ export type Borrador = {
   proyecto: string;
   proyecto_nombre: string;
   documento: string | null;
+  enlace: string | null;
   advertencia: string | null;
   marcadores: number;
 };
@@ -229,8 +230,9 @@ export const api = {
 
   borrador: (id: number) => pedir<Borrador>(`/api/borradores/${id}`),
 
-  guardarBorrador: (id: number, contenido: string) =>
-    pedir<Borrador>(`/api/borradores/${id}`, { method: 'PUT', body: JSON.stringify({ contenido }) }),
+  /** `alSalir` deja terminar el envío aunque la pestaña se cierre. */
+  guardarBorrador: (id: number, contenido: string, alSalir = false) =>
+    pedir<Borrador>(`/api/borradores/${id}`, { method: 'PUT', body: JSON.stringify({ contenido }), keepalive: alSalir }),
 
   publicarBorrador: (id: number) => pedir<Publicacion>(`/api/borradores/${id}/publicar`, { method: 'POST' }),
 

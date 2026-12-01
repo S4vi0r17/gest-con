@@ -12,7 +12,7 @@ Pantallas del frontend, conectadas a la API. Los wireframes de origen están en 
 | Proyectos (`/proyectos`) | Selector de proyecto; estado del proyecto en streaming con sus fuentes (CU3) y ruta de lectura con el porqué de cada paso (CU4) |
 | Subir markdown | Para la demo de RF1 |
 | Panel del administrador (`/panel`) | Solo el rol `administrador` ve el enlace. Métricas (consultas, latencia p95, % con evidencia, valoración promedio y citas válidas, en total y por idioma), vacíos de conocimiento con "Redactar borrador", indexación con "Reindexar", hallazgos de secretos y reportes |
-| Editor de borrador (`/borradores/{id}`) | [Ciclo SECI](ciclo-seci.md): campo de texto, vista previa del markdown con los marcadores resaltados, "Guardar" y "Publicar", fijos abajo |
+| Editor de borrador (`/borradores/{id}`) | [Ciclo SECI](ciclo-seci.md): campo de texto, encabezado y vista previa con los marcadores resaltados, "ir al siguiente" marcador, guardado automático y "Publicar". Un borrador ya publicado muestra su documento y "Hacer la pregunta de nuevo" |
 
 ## Diseño
 

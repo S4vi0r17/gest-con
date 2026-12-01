@@ -28,12 +28,22 @@ function guardar(clave: string, valor: unknown): void {
   }
 }
 
+/** El idioma también va en el documento: lo leen los lectores de pantalla y el título de la pestaña. */
+function aplicarIdioma(idioma: Idioma): void {
+  document.documentElement.lang = idioma;
+  document.title = `${textos[idioma].titulo} · ${textos[idioma].area}`;
+}
+
 class Sesion {
   token = $state<string | null>(leer('token'));
   perfil = $state<Perfil | null>(leer('perfil'));
   idioma = $state<Idioma>(leer('idioma') ?? 'es');
 
   t = $derived(textos[this.idioma]);
+
+  constructor() {
+    aplicarIdioma(this.idioma);
+  }
 
   entrar(token: string, perfil: Perfil): void {
     this.token = token;
@@ -52,7 +62,7 @@ class Sesion {
 
   cambiarIdioma(idioma: Idioma): void {
     this.idioma = idioma;
-    document.documentElement.lang = idioma;
+    aplicarIdioma(idioma);
     guardar('idioma', idioma);
   }
 }

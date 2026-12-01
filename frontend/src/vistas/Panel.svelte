@@ -169,8 +169,9 @@
   </section>
 
   <section class="space-y-5" aria-label={sesion.t.indexacionTitulo}>
-    {@render titulo(sesion.t.indexacionTitulo, sesion.t.ultimasEjecuciones)}
+    {@render titulo(sesion.t.indexacionTitulo, sesion.t.indexacionExplicacion)}
     {#if indexacion}
+      <h3 class="font-sans text-base font-semibold tracking-normal">{sesion.t.ultimasEjecuciones}</h3>
       <div class="overflow-x-auto rounded-lg bg-card">
         <table class="w-full text-sm">
           <thead class="text-left text-muted-foreground">

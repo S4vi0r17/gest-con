@@ -96,6 +96,9 @@ Una pantalla nueva usa estas piezas. Si necesita otra, se agrega aquí y en la p
 ## Componentes
 
 - shadcn-svelte en `frontend/src/lib/components/ui/`: Button, Checkbox, Label, Select y Skeleton, ajustados al sistema. Nada de controles nativos del navegador a la vista: un `<select>` se hace con Select.
+- Un botón deshabilitado no se aclara con opacidad: pasa a `muted` con texto `muted-foreground`, que se lee igual en los dos temas. Así se ve «Publicar» mientras quedan marcadores.
+- Navegación: en el celular van etiquetas cortas («Subir», «Panel») y «Salir» es un ícono, para que todo quepa sin desplazar la navegación. La navegación no lleva `overflow`: recortaría el rebote de la pastilla en el primer y el último enlace.
+- Mientras se escribe la respuesta, el cursor sigue a la última palabra (`.escribiendo` en `app.css`).
 - Lo propio del asistente (respuesta, fuente, filtros, estrellas) está en `frontend/src/componentes/` y usa los tokens.
 - Tema claro, oscuro o del sistema con `mode-watcher`. Íconos SVG de `@lucide/svelte`; sin emojis.
 - Textos en `frontend/src/lib/textos.ts`, en español e inglés. Ningún texto de interfaz escrito directo en un componente.

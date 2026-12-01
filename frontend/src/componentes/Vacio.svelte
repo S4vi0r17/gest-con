@@ -1,5 +1,7 @@
 <!-- Un vacío de conocimiento del panel: la pregunta, cuántas veces se hizo y su paso en el ciclo SECI. -->
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import { Button } from '$lib/components/ui/button';
   import * as Select from '$lib/components/ui/select';
   import { api, ErrorApi, type Proyecto, type Vacio } from '../lib/api';
@@ -8,7 +10,8 @@
 
   let { vacio, proyectos }: { vacio: Vacio; proyectos: Proyecto[] } = $props();
 
-  let proyecto = $state('big-data');
+  // Big Data por defecto: es el proyecto de la demo y el de más documentos
+  let proyecto = $state(untrack(() => proyectos.find((p) => p.ruta === 'big-data')?.ruta ?? proyectos[0]?.ruta ?? ''));
   let redactando = $state(false);
   let error = $state('');
 
