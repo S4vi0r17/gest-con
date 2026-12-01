@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Flecha from '@lucide/svelte/icons/chevron-down';
+
   import { Button } from '$lib/components/ui/button';
   import Filtros from '../componentes/Filtros.svelte';
   import Respuesta, { type Consulta } from '../componentes/Respuesta.svelte';
@@ -60,8 +62,11 @@
 
 <div class="mx-auto grid max-w-7xl gap-8 px-4 pt-2 pb-16 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-12 md:px-8">
   <aside>
-    <details class="rounded-lg bg-card p-4 md:hidden">
-      <summary class="min-h-8 font-semibold">{sesion.t.filtros}</summary>
+    <details class="group rounded-lg bg-card p-4 md:hidden">
+      <summary class="flex min-h-8 list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">
+        {sesion.t.filtros}
+        <Flecha class="size-5 text-muted-foreground transition-transform duration-500 ease-(--ease-resorte) group-open:rotate-180" />
+      </summary>
       <div class="mt-4"><Filtros {proyectos} bind:filtros prefijo="movil" /></div>
     </details>
     <div class="sticky top-6 hidden md:block"><Filtros {proyectos} bind:filtros prefijo="web" /></div>

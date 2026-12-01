@@ -73,7 +73,7 @@
       </div>
     </form>
   {:else if reporte === 'enviado'}
-    <p class="text-sm text-muted-foreground" role="status">{sesion.t.reportado}</p>
+    <p class="entra-resorte text-sm text-muted-foreground" role="status">{sesion.t.reportado}</p>
   {/if}
-  {#if error}<p class="text-sm text-destructive" role="alert">{error}</p>{/if}
+  {#if error}<p class="entra-resorte text-sm text-destructive" role="alert">{error}</p>{/if}
 </article>

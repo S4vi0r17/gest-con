@@ -186,6 +186,36 @@
   }
 }
 
+/* Lo pequeño que aparece (una marca, una estrella) salta desde chico. --i escalona cada 50 ms */
+@utility salta {
+  transition:
+    scale 450ms var(--ease-resorte),
+    opacity 150ms var(--ease-suave);
+  transition-delay: calc(var(--i, 0) * 50ms);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+/* Un desplegable se abre midiendo su alto con resorte, sin JavaScript */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 500ms var(--ease-resorte),
+    content-visibility 500ms allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}
+
 /* Texto de la respuesta: markdown que escribe el LLM */
 @layer components {
   .prosa {
@@ -241,18 +271,47 @@
   }
 }
 
-/* Cambio de pantalla con View Transitions */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 260ms;
-  animation-timing-function: var(--ease-suave);
+/* Cambio de pantalla, entrar y salir (lib/transicion.ts): la cabecera queda y el contenido cambia.
+   El contenido viejo se va rápido; el nuevo sube con resorte */
+main {
+  view-transition-name: contenido;
 }
 
-/* Cambio de tema: el tema nuevo se abre en círculo desde el botón (BotonTema) */
-:root[data-cambio-tema]::view-transition-old(root),
-:root[data-cambio-tema]::view-transition-new(root) {
+::view-transition-old(root),
+::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+::view-transition-group(contenido) {
+  animation: none;
+}
+
+::view-transition-old(contenido) {
+  animation: sale 150ms var(--ease-suave) both;
+}
+
+::view-transition-new(contenido) {
+  animation: entra 600ms var(--ease-resorte) both;
+}
+
+@keyframes sale {
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+/* Cambio de tema: el tema nuevo se abre en círculo desde el botón (BotonTema), sobre toda la pantalla */
+:root[data-cambio-tema] main {
+  view-transition-name: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

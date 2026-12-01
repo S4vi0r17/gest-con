@@ -35,10 +35,10 @@
         onmouseleave={() => (encima = 0)}
         onclick={() => valorar(valor)}
       >
-        ★
+        {#key puntaje}<span class="salta inline-block" style:--i={valor}>★</span>{/key}
       </button>
     {/each}
   </div>
-  {#if guardado}<span class="text-xs text-muted-foreground" role="status">{sesion.t.graciasValoracion}</span>{/if}
-  {#if error}<span class="text-xs text-destructive" role="alert">{error}</span>{/if}
+  {#if guardado}<span class="entra-resorte inline-block text-xs text-muted-foreground" role="status">{sesion.t.graciasValoracion}</span>{/if}
+  {#if error}<span class="entra-resorte inline-block text-xs text-destructive" role="alert">{error}</span>{/if}
 </div>

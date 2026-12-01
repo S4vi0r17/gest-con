@@ -5,6 +5,7 @@
   import SelectorIdioma from '../componentes/SelectorIdioma.svelte';
   import { api, ErrorApi, type UsuarioDePrueba } from '../lib/api';
   import { sesion } from '../lib/sesion.svelte';
+  import { conTransicion } from '../lib/transicion';
 
   let usuarios = $state<UsuarioDePrueba[] | null>(null);
   let cargando = $state(false);
@@ -26,7 +27,7 @@
     error = '';
     try {
       const { token, usuario: perfil } = await api.entrar(usuario);
-      sesion.entrar(token, perfil);
+      await conTransicion(() => sesion.entrar(token, perfil));
     } catch (excepcion) {
       error = excepcion instanceof ErrorApi ? excepcion.message : sesion.t.errorRed;
     }
@@ -71,7 +72,7 @@
       {/if}
 
       {#if error}
-        <p class="rounded-sm bg-destructive/12 px-4 py-3 text-sm" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {error}</p>
+        <p class="entra-resorte rounded-sm bg-destructive/12 px-4 py-3 text-sm" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {error}</p>
       {/if}
     </section>
   </main>

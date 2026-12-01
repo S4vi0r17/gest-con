@@ -48,9 +48,9 @@
         <Skeleton class="h-4 w-8/12 rounded-full" />
       </div>
     {:else if consulta.estado === 'error'}
-      <p class="rounded-sm bg-destructive/12 px-4 py-3" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {consulta.error}</p>
+      <p class="entra-resorte rounded-sm bg-destructive/12 px-4 py-3" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {consulta.error}</p>
     {:else if sinEvidencia}
-      <div class="flex gap-4">
+      <div class="entra-resorte flex gap-4">
         <span class="grid size-10 shrink-0 place-items-center rounded-full bg-muted font-mono text-muted-foreground" aria-hidden="true">∅</span>
         <div class="space-y-1">
           <p class="font-semibold">{sesion.t.sinEvidencia}</p>
@@ -94,7 +94,7 @@
     {/if}
 
     {#if consulta.final}
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div class="entra-resorte flex flex-wrap items-center justify-between gap-3 pt-1">
         {#if !sinEvidencia}<p class="text-sm text-muted-foreground">{consulta.final.etiqueta}</p>{/if}
         <div class="ml-auto flex flex-wrap items-center gap-4">
           <Estrellas respuestaId={consulta.final.respuesta_id} />

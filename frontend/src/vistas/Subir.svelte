@@ -73,7 +73,7 @@
     <div class="space-y-2">
       <span class="text-base font-semibold">{sesion.t.archivo}</span>
       <label
-        class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-10 text-center transition-colors {arrastrando ? 'border-resalte bg-accent' : 'border-input hover:border-resalte'}"
+        class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-10 text-center [transition:scale_500ms_var(--ease-resorte),border-color_200ms,background-color_200ms] {arrastrando ? 'scale-[1.02] border-resalte bg-accent' : 'border-input hover:border-resalte'}"
         ondragover={(evento) => {
           evento.preventDefault();
           arrastrando = true;
@@ -87,7 +87,7 @@
       >
         <input type="file" accept=".md,text/markdown" class="sr-only" onchange={(evento) => elegir(evento.currentTarget.files)} />
         {#if archivo}
-          <span class="font-semibold">{archivo.name}</span>
+          <span class="entra-resorte font-semibold">{archivo.name}</span>
           <span class="font-mono text-sm text-muted-foreground">{(archivo.size / 1024).toLocaleString(sesion.idioma, { maximumFractionDigits: 1 })} KB</span>
         {:else}
           <span>{sesion.t.elegirArchivo}</span>

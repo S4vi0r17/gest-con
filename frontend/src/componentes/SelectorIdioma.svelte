@@ -42,11 +42,17 @@
   }
 </script>
 
-<div class="inline-flex rounded-full bg-muted p-1" role="group" aria-label={sesion.t.idiomaInterfaz}>
+<!-- La pastilla clara se desliza con resorte hasta el idioma elegido -->
+<div class="relative grid grid-cols-2 rounded-full bg-muted p-1" role="group" aria-label={sesion.t.idiomaInterfaz}>
+  <span
+    class="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-card shadow-sm transition-[translate] duration-500 ease-(--ease-resorte)"
+    style:translate={sesion.idioma === 'en' ? '100% 0' : '0 0'}
+    aria-hidden="true"
+  ></span>
   {#each opciones as opcion (opcion.idioma)}
     <button
       type="button"
-      class="min-h-9 rounded-full px-3 font-mono text-sm font-medium transition-colors {sesion.idioma === opcion.idioma ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}"
+      class="presionable relative min-h-9 rounded-full px-3 font-mono text-sm font-medium {sesion.idioma === opcion.idioma ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}"
       aria-pressed={sesion.idioma === opcion.idioma}
       onclick={() => cambiar(opcion.idioma)}
     >
