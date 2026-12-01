@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Frontend con el sistema Grafito y rosa sobre shadcn-svelte 1.8 (bits-ui 2), `mode-watcher` y animaciones solo con CSS.**
+  Motivo: tokens semánticos con los nombres de shadcn y componentes accesibles ya resueltos; el movimiento con `@starting-style`, `linear()` y View Transitions no suma librerías.
+- **Solo cuatro componentes de shadcn (Button, Checkbox, Label, Skeleton); lo propio del asistente se arma con los tokens.**
+  Motivo: lo mínimo que resuelve bien. Se agregan otros cuando una pantalla los necesite.
+- **`components.json` y `utils.ts` se escribieron a mano y los componentes se agregan con `add --yes`.**
+  Motivo: el `init` del CLI espera respuestas interactivas y se cuelga dentro de Docker.
+- **La casilla de shadcn usa `data-[state=checked]`.**
+  Motivo: bits-ui 2 marca la casilla con `data-state="checked"`; la clase generada (`data-checked`) no la pintaba.
 - **Se borran las páginas de direcciones y de paletas; queda solo el sistema elegido (`identidad/sistema.html`).**
   Motivo: pedido del equipo. Con la elección hecha eran redundantes; siguen en el historial de git.
 - **Lo más actual, salvo que complique: si lo moderno choca con lo simple, gana lo simple.** En `AGENTS.md` y `codigo.md`.

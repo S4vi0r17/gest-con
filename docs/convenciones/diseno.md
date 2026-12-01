@@ -1,46 +1,67 @@
 # Diseño
 
-Cómo se ven las pantallas. Los tokens están en `frontend/src/app.css`; se usan por nombre (`bg-acento`), nunca con un color suelto.
-Estructura de las pantallas: wireframes del E4 ([interfaz del diseño](../diseno/interfaz.md)).
+Cómo se ven y se mueven las pantallas. El sistema completo, con celular, web, contraste y CSS, está en [sistema Grafito y rosa](../identidad/sistema.html) (dirección Expresiva). Los tokens viven en `frontend/src/app.css` y coinciden uno a uno con esa página.
 
 ## Idea
 
-La interfaz muestra de dónde sale cada respuesta. Lo que viene de los repositorios (rutas, secciones, autores, fechas y citas) va en monoespaciada; el resto, en la letra de la interfaz.
-
-- Cada `[F#]` del texto es un botón que resalta su fuente.
-- Cada fuente se lee como una referencia de repositorio: `Big Data / kafka-configuracion.md § Puertos` y `jrios → rquispe · Modificado 2026-09-18` (autor original → último editor).
+Grafito sereno para leer y trabajar; rosa eléctrico solo en lo que importa: las fuentes, las citas y lo que pide atención. Formas amplias y movimiento con resorte, como Material 3 Expressive.
 
 ## Color
 
-| Token | Valor | Uso |
+Tres capas. Las pantallas usan solo los semánticos (`bg-card`, `text-muted-foreground`), nunca un primitivo ni un color suelto.
+
+| Capa | Ejemplos | Uso |
 |---|---|---|
-| `tinta` | `#18222E` | Texto principal |
-| `pizarra` | `#4A5868` | Texto secundario y etiquetas |
-| `tenue` | `#7B8794` | Metadatos y ayudas |
-| `linea` | `#D9DFE6` | Bordes |
-| `fondo` | `#F3F5F7` | Fondo de la app |
-| `superficie` | `#FFFFFF` | Tarjetas y formularios |
-| `acento` | `#12667A` | Acciones, enlaces y citas. El único color de marca |
-| `ambar` | `#9A5A06` | Antigüedad, aviso de acceso restringido y estrellas |
-| `error` | `#B3261E` | Solo errores |
+| Primitivos, con nombre de material | `grafito-950`, `tiza-50`, `rosa-500`, `ambar-100` | Solo dentro de `app.css` |
+| Semánticos, con nombres de shadcn | `background`, `card`, `primary`, `muted`, `accent`, `destructive`, `input`, `ring`, `warning` | Todas las pantallas |
+| De componente | `cita`, `resalte`, `warning` | Marcas F#, número de cada fuente, estrellas, aviso de acceso restringido |
+
+- La acción principal va en `primary` (grafito). El rosa (`resalte`) nunca es un botón.
+- Ámbar (`warning`) para el aviso de acceso restringido y la antigüedad. Rojo (`destructive`) solo para errores.
+- Todo estado lleva texto: el color nunca habla solo.
+- Contraste medido en los dos temas: texto 4,5:1, bordes de campo 3:1.
 
 ## Letra
 
 | Rol | Familia |
 |---|---|
-| Interfaz | IBM Plex Sans 400, 500 y 600 |
-| Repositorio: rutas, secciones, citas, metadatos, latencias | IBM Plex Mono 400 y 500 |
+| Títulos y la pregunta (`font-display`) | Bricolage Grotesque |
+| Texto e interfaz (`font-sans`) | Figtree |
+| Números, fechas, rutas y F# (`font-mono`) | Geist Mono |
 
-Las fuentes van dentro del proyecto (`@fontsource`): la demo funciona sin internet.
+Base de 17 px en porcentaje (`html { font-size: 106.25% }`). Nada menor a 14 px. Fuentes incluidas con `@fontsource-variable`: la demo funciona sin internet.
 
-## Reglas
+## Forma
 
-- Una sola acción principal por pantalla, en `acento`.
-- Toda pantalla tiene estado de carga, vacío y error. El error dice qué pasó y qué hacer.
-- La respuesta del asistente lleva la etiqueta de IA. La abstención no, porque no la escribe el LLM.
-- Sin emojis: los íconos son SVG en línea.
-- Primero celular: los filtros se pliegan bajo «Filtros».
-- Foco visible con teclado y animaciones apagadas si el sistema pide menos movimiento.
+| Radio | Valor | Dónde |
+|---|---|---|
+| `rounded-sm` | 10 px | Campos, citas |
+| `rounded-md` | 16 px | Botones, avisos, fuente abierta |
+| `rounded-lg` | 24 px | Tarjetas |
+| `rounded-xl` | 32 px | Contenedor de la respuesta y formularios |
+| `rounded-full` | Píldora | Fuentes, navegación, caja de pregunta, ejemplos |
+| `forma-firma` | Esquina corta | Marca § |
+
+Controles de 44 a 48 px de alto. Etiquetas siempre visibles.
+
+## Movimiento
+
+Solo con CSS: `@starting-style`, `linear()` y View Transitions.
+
+| Utilidad o recurso | Qué hace |
+|---|---|
+| `entra-resorte` | Lo que aparece entra con resorte; `style:--i={i}` escalona una lista cada 90 ms |
+| `presionable` | El botón cambia de forma al presionarlo: de 16 a 10 px y 96 % |
+| `latido` | La fuente elegida late una vez con el anillo rosa |
+| View Transitions | Cambio entre Preguntar y Subir documento |
+
+No se mueve: el texto ya escrito, nada en bucle salvo el cursor mientras el modelo escribe, sin parallax. Con «reducir movimiento» del sistema, todo queda quieto.
+
+## Componentes
+
+- shadcn-svelte en `frontend/src/lib/components/ui/`: Button, Checkbox, Label y Skeleton, ajustados al sistema.
+- Lo propio del asistente (respuesta, fuente, filtros, estrellas) está en `frontend/src/componentes/` y usa los tokens.
+- Tema claro, oscuro o del sistema con `mode-watcher`. Íconos SVG de `@lucide/svelte`; sin emojis.
 - Textos en `frontend/src/lib/textos.ts`, en español e inglés. Ningún texto de interfaz escrito directo en un componente.
 
 ## Capturas
@@ -49,5 +70,7 @@ Las fuentes van dentro del proyecto (`@fontsource`): la demo funciona sin intern
 
 ```sh
 node scripts/captura.mjs 'http://localhost:5173/#/preguntar' preguntar.png 1280 820 --usuario maldana
-node scripts/captura.mjs 'http://localhost:5173/#/preguntar' movil.png 390 844 --usuario maldana
+node scripts/captura.mjs 'http://localhost:5173/#/preguntar' oscuro.png 390 844 --usuario maldana --js "document.documentElement.classList.add('dark')"
 ```
+
+Cada cambio de pantalla se revisa en 1280 × 820 y 390 × 844, en los dos temas.

@@ -1,5 +1,7 @@
 <!-- Subir un markdown al repositorio de un proyecto y ver cómo quedó indexado (RF1). -->
 <script lang="ts">
+  import { Button } from '$lib/components/ui/button';
+  import { Label } from '$lib/components/ui/label';
   import { api, ErrorApi, type Proyecto, type Subida } from '../lib/api';
   import { ir } from '../lib/ruta.svelte';
   import { sesion } from '../lib/sesion.svelte';
@@ -19,7 +21,7 @@
       .proyectos()
       .then((lista) => {
         proyectos = lista.filter((p) => p.ruta !== 'glosario');
-        proyecto ||= proyectos[0]?.ruta ?? '';
+        proyecto ||= proyectos.find((p) => p.ruta === 'big-data')?.ruta ?? proyectos[0]?.ruta ?? '';
       })
       .catch((excepcion) => (error = excepcion instanceof ErrorApi ? excepcion.message : sesion.t.errorRed));
   });
@@ -50,24 +52,24 @@
   }
 </script>
 
-<div class="mx-auto max-w-2xl px-4 py-8 md:px-6">
-  <h1 class="text-2xl font-semibold">{sesion.t.subirTitulo}</h1>
-  <p class="mt-2 text-pizarra">{sesion.t.subirExplicacion}</p>
+<div class="mx-auto max-w-xl px-4 pt-6 pb-16 md:px-8">
+  <h1 class="entra-resorte text-4xl leading-none font-extrabold md:text-5xl">{sesion.t.subirTitulo}</h1>
+  <p class="entra-resorte mt-4 text-lg text-muted-foreground" style:--i="1">{sesion.t.subirExplicacion}</p>
 
-  <form class="mt-8 space-y-6 rounded-xl border border-linea bg-superficie p-6 shadow-sm" onsubmit={subir}>
-    <label class="block">
-      <span class="text-sm font-medium">{sesion.t.proyecto}</span>
-      <select bind:value={proyecto} class="mt-1.5 block w-full rounded-md border border-linea bg-superficie px-3 py-2">
+  <form class="entra-resorte mt-8 space-y-6 rounded-xl bg-card p-6 md:p-8" style:--i="2" onsubmit={subir}>
+    <div class="space-y-2">
+      <Label for="proyecto" class="text-base font-semibold">{sesion.t.proyecto}</Label>
+      <select id="proyecto" bind:value={proyecto} class="block min-h-12 w-full rounded-sm bg-card px-4 ring-[1.5px] ring-input outline-none focus:ring-2 focus:ring-ring">
         {#each proyectos as opcion (opcion.ruta)}
           <option value={opcion.ruta}>{opcion.nombre}</option>
         {/each}
       </select>
-    </label>
+    </div>
 
-    <div>
-      <span class="text-sm font-medium">{sesion.t.archivo}</span>
+    <div class="space-y-2">
+      <span class="text-base font-semibold">{sesion.t.archivo}</span>
       <label
-        class="mt-1.5 flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors {arrastrando ? 'border-acento bg-acento-suave' : 'border-linea hover:border-acento'}"
+        class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-10 text-center transition-colors {arrastrando ? 'border-resalte bg-accent' : 'border-input hover:border-resalte'}"
         ondragover={(evento) => {
           evento.preventDefault();
           arrastrando = true;
@@ -81,38 +83,32 @@
       >
         <input type="file" accept=".md,text/markdown" class="sr-only" onchange={(evento) => elegir(evento.currentTarget.files)} />
         {#if archivo}
-          <span class="font-mono text-sm">{archivo.name}</span>
-          <span class="text-xs text-tenue">{(archivo.size / 1024).toLocaleString(sesion.idioma, { maximumFractionDigits: 1 })} KB</span>
+          <span class="font-semibold">{archivo.name}</span>
+          <span class="font-mono text-sm text-muted-foreground">{(archivo.size / 1024).toLocaleString(sesion.idioma, { maximumFractionDigits: 1 })} KB</span>
         {:else}
-          <span class="text-sm">{sesion.t.elegirArchivo}</span>
-          <span class="text-xs text-tenue">{sesion.t.limiteArchivo}</span>
+          <span>{sesion.t.elegirArchivo}</span>
+          <span class="text-sm text-muted-foreground">{sesion.t.limiteArchivo}</span>
         {/if}
       </label>
     </div>
 
     {#if error}
-      <p class="rounded-md bg-error-suave px-3 py-2 text-sm text-error" role="alert">{error}</p>
+      <p class="entra-resorte rounded-sm bg-destructive/12 px-4 py-3" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {error}</p>
     {/if}
 
-    <button
-      type="submit"
-      disabled={!archivo || !proyecto || subiendo}
-      class="w-full rounded-lg bg-acento px-4 py-2.5 font-medium text-white transition-colors hover:bg-acento-oscuro disabled:opacity-50"
-    >
-      {subiendo ? sesion.t.subiendo : sesion.t.subir}
-    </button>
+    <Button type="submit" class="w-full" disabled={!archivo || !proyecto || subiendo}>{subiendo ? sesion.t.subiendo : sesion.t.subir}</Button>
   </form>
 
   {#if resultado}
-    <section class="mt-6 rounded-xl border border-acento/40 bg-acento-suave p-5" role="status">
-      <p class="font-medium text-acento-oscuro">{resultado.nuevo ? sesion.t.subido : sesion.t.reemplazado}</p>
-      <p class="mt-1 font-mono text-sm text-tinta">{resultado.proyecto} / {resultado.ruta}</p>
-      <p class="mt-1 font-mono text-xs text-pizarra">
-        {resultado.fragmentos} {sesion.t.fragmentos} · {resultado.hallazgos} {sesion.t.secretosOcultos}
+    <section class="entra-resorte mt-6 space-y-1 rounded-lg bg-muted p-5" role="status">
+      <p class="font-semibold text-accent-foreground">{resultado.nuevo ? sesion.t.subido : sesion.t.reemplazado}</p>
+      <p class="font-mono text-sm">{resultado.proyecto} / {resultado.ruta}</p>
+      <p class="text-sm text-muted-foreground">
+        <span class="font-mono">{resultado.fragmentos}</span>
+        {sesion.t.fragmentos} · <span class="font-mono">{resultado.hallazgos}</span>
+        {sesion.t.secretosOcultos}
       </p>
-      <button type="button" class="mt-3 text-sm text-acento-oscuro hover:underline" onclick={() => ir('preguntar')}>
-        {sesion.t.preguntarSobreEl} →
-      </button>
+      <Button variant="ghost" size="sm" class="-ml-3.5" onclick={() => ir('preguntar')}>{sesion.t.preguntarSobreEl} →</Button>
     </section>
   {/if}
 </div>

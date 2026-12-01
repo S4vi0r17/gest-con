@@ -1,4 +1,6 @@
-// Navegación por el hash de la URL: #/preguntar y #/subir. Funciona con atrás y adelante del navegador.
+// Navegación por el hash de la URL: #/preguntar y #/subir. El cambio de pantalla usa View Transitions.
+
+import { tick } from 'svelte';
 
 export type Vista = 'preguntar' | 'subir';
 
@@ -9,7 +11,12 @@ function vistaActual(): Vista {
 export const ruta = $state({ vista: vistaActual() });
 
 window.addEventListener('hashchange', () => {
-  ruta.vista = vistaActual();
+  const cambiar = async () => {
+    ruta.vista = vistaActual();
+    await tick();
+  };
+  if (document.startViewTransition) document.startViewTransition(cambiar);
+  else cambiar();
 });
 
 export function ir(vista: Vista): void {

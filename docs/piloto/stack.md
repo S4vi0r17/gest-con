@@ -22,8 +22,10 @@ Herramientas del piloto y variables de entorno.
 
 - Node 26 LTS. Svelte 5 + Vite 8 + Tailwind 4 + TypeScript, con pnpm. Sin SvelteKit ni librería de componentes.
 - SPA que consume la API de FastAPI con el proxy de Vite. Navegación por hash: `#/preguntar` y `#/subir`.
+- shadcn-svelte 1.8 sobre bits-ui 2, con tokens semánticos en OKLCH (`app.css`). Tema claro, oscuro o del sistema con `mode-watcher`. Íconos de `@lucide/svelte`.
+- Animaciones solo con CSS moderno: `@starting-style`, `linear()` para los resortes y View Transitions.
 - Markdown de las respuestas con `marked`, saneado con `DOMPurify`: el texto viene de documentos que no controlamos.
-- IBM Plex Sans y Mono, incluidas en el proyecto con `@fontsource`.
+- Bricolage Grotesque, Figtree y Geist Mono, incluidas en el proyecto con `@fontsource-variable`.
 - Español e inglés con un selector en la cabecera (`frontend/src/lib/textos.ts`).
 - El streaming se consume con `fetch` + `ReadableStream` (SSE).
 

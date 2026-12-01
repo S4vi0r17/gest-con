@@ -22,13 +22,13 @@
   }
 </script>
 
-<div class="flex flex-wrap items-center gap-3 text-sm">
-  <span class="text-pizarra">{sesion.t.teSirvio}</span>
+<div class="flex flex-wrap items-center gap-2 text-sm">
+  <span class="text-muted-foreground">{sesion.t.teSirvio}</span>
   <div class="flex" role="group" aria-label={sesion.t.teSirvio}>
     {#each [1, 2, 3, 4, 5] as valor (valor)}
       <button
         type="button"
-        class="p-0.5 text-xl leading-none transition-colors {valor <= (encima || puntaje) ? 'text-ambar' : 'text-linea hover:text-ambar'}"
+        class="presionable grid size-9 place-items-center rounded-full text-xl leading-none {valor <= (encima || puntaje) ? 'text-resalte' : 'text-input hover:text-resalte'}"
         aria-label={`${valor} ${valor === 1 ? sesion.t.estrella : sesion.t.estrellas}`}
         aria-pressed={valor === puntaje}
         onmouseenter={() => (encima = valor)}
@@ -39,6 +39,6 @@
       </button>
     {/each}
   </div>
-  {#if guardado}<span class="text-xs text-tenue" role="status">{sesion.t.graciasValoracion}</span>{/if}
-  {#if error}<span class="text-xs text-error" role="alert">{error}</span>{/if}
+  {#if guardado}<span class="text-xs text-muted-foreground" role="status">{sesion.t.graciasValoracion}</span>{/if}
+  {#if error}<span class="text-xs text-destructive" role="alert">{error}</span>{/if}
 </div>

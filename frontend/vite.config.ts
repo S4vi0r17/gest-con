@@ -4,6 +4,9 @@ import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => ({
   plugins: [svelte(), tailwindcss()],
+  resolve: {
+    alias: { $lib: '/src/lib' },
+  },
   server: {
     port: 5173,
     proxy: {

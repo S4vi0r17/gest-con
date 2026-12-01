@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Button } from '$lib/components/ui/button';
+  import BotonTema from '../componentes/BotonTema.svelte';
   import Marca from '../componentes/Marca.svelte';
   import SelectorIdioma from '../componentes/SelectorIdioma.svelte';
   import { api, ErrorApi, type UsuarioDePrueba } from '../lib/api';
@@ -32,55 +34,45 @@
 </script>
 
 <div class="flex min-h-screen flex-col">
-  <header class="border-b border-linea bg-superficie">
-    <div class="mx-auto max-w-6xl px-4 py-3 md:px-6"><Marca /></div>
+  <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 md:px-8">
+    <Marca />
+    <div class="flex items-center gap-2"><SelectorIdioma /><BotonTema /></div>
   </header>
 
-  <main class="flex flex-1 items-start justify-center px-4 py-12 md:py-20">
-    <section class="w-full max-w-lg rounded-xl border border-linea bg-superficie p-6 shadow-sm md:p-10">
-      <h1 class="text-2xl font-semibold">{sesion.t.bienvenida}</h1>
-      <p class="mt-2 text-pizarra">{sesion.t.explicacionLogin}</p>
+  <main class="flex flex-1 items-start justify-center px-4 pt-10 pb-16 md:pt-20">
+    <section class="entra-resorte w-full max-w-md space-y-6">
+      <h1 class="text-5xl leading-none font-extrabold md:text-6xl">{sesion.t.bienvenida}</h1>
+      <p class="text-lg text-muted-foreground">{sesion.t.explicacionLogin}</p>
 
       {#if usuarios}
-        <h2 class="mt-8 text-sm font-medium text-pizarra">{sesion.t.elegirUsuario}</h2>
-        <ul class="mt-3 divide-y divide-linea overflow-hidden rounded-lg border border-linea">
-          {#each usuarios as usuario (usuario.usuario)}
-            <li>
-              <button
-                type="button"
-                class="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-acento-suave focus-visible:bg-acento-suave"
-                onclick={() => entrar(usuario.usuario)}
-              >
-                <span class="min-w-0 flex-1">
-                  <span class="block font-medium">{usuario.nombre}</span>
-                  <span class="block text-sm text-pizarra">{sesion.t.roles[usuario.rol] ?? usuario.rol}</span>
-                </span>
-                <span class="font-mono text-xs text-tenue">{usuario.usuario}</span>
-                <span class="rounded border border-linea px-1.5 font-mono text-xs uppercase text-pizarra">{usuario.idioma}</span>
-              </button>
-            </li>
-          {/each}
-        </ul>
-        <p class="mt-3 text-xs text-tenue">{sesion.t.notaSimulacion}</p>
+        <div class="space-y-3">
+          <h2 class="font-sans text-sm font-semibold tracking-normal text-muted-foreground">{sesion.t.elegirUsuario}</h2>
+          <ul class="overflow-hidden rounded-lg bg-card">
+            {#each usuarios as usuario, i (usuario.usuario)}
+              <li class="entra-resorte border-t first:border-t-0" style:--i={i}>
+                <button
+                  type="button"
+                  class="flex min-h-16 w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-accent focus-visible:bg-accent"
+                  onclick={() => entrar(usuario.usuario)}
+                >
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-semibold">{usuario.nombre}</span>
+                    <span class="block text-sm text-muted-foreground">{sesion.t.roles[usuario.rol] ?? usuario.rol}</span>
+                  </span>
+                  <span class="rounded-md px-1.5 font-mono text-xs font-semibold text-muted-foreground uppercase ring-1 ring-input">{usuario.idioma}</span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+          <p class="text-sm text-muted-foreground">{sesion.t.notaSimulacion}</p>
+        </div>
       {:else}
-        <button
-          type="button"
-          class="mt-8 w-full rounded-lg bg-acento px-4 py-3 font-medium text-white transition-colors hover:bg-acento-oscuro disabled:opacity-60"
-          disabled={cargando}
-          onclick={mostrarUsuarios}
-        >
-          {sesion.t.entrarConGitlab}
-        </button>
+        <Button class="w-full" disabled={cargando} onclick={mostrarUsuarios}>{sesion.t.entrarConGitlab}</Button>
       {/if}
 
       {#if error}
-        <p class="mt-4 rounded-md bg-error-suave px-3 py-2 text-sm text-error" role="alert">{error}</p>
+        <p class="rounded-sm bg-destructive/12 px-4 py-3 text-sm" role="alert"><b class="text-destructive">{sesion.t.etiquetaError}:</b> {error}</p>
       {/if}
-
-      <div class="mt-8 flex items-center justify-between gap-3 border-t border-linea pt-5 text-sm text-pizarra">
-        <span>{sesion.t.idiomaInterfaz}</span>
-        <SelectorIdioma />
-      </div>
     </section>
   </main>
 </div>

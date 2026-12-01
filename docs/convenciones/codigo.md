@@ -65,7 +65,9 @@ Rutas dentro de `frontend/src/`. Sin capas: el negocio vive en el backend; el fr
 |---|---|
 | `App.svelte` | Elige la vista según la sesión y la ruta |
 | `vistas/` | Una pantalla por archivo: `Login`, `Preguntar`, `Subir` |
-| `componentes/` | Piezas de las pantallas: `Respuesta`, `Fuente`, `Filtros`, `Estrellas`, `Cabecera` |
+| `componentes/` | Piezas propias de las pantallas: `Respuesta`, `Fuente`, `Filtros`, `Estrellas`, `Cabecera`, `Marca`, `SelectorIdioma`, `BotonTema` |
+| `lib/components/ui/` | Componentes de shadcn-svelte (Button, Checkbox, Label, Skeleton). Los genera su CLI; se ajustan al sistema, no se reescriben |
+| `lib/utils.ts` | `cn()` y tipos que usan los componentes de shadcn |
 | `lib/api.ts` | Todas las llamadas a la API y sus tipos |
 | `lib/sesion.svelte.ts` | Sesión e idioma de la interfaz |
 | `lib/textos.ts` | Textos de la interfaz en español e inglés |
@@ -74,6 +76,8 @@ Rutas dentro de `frontend/src/`. Sin capas: el negocio vive en el backend; el fr
 
 - Svelte 5 con runas (`$state`, `$derived`, `$props`) y TypeScript estricto.
 - Componentes en `PascalCase`; lo demás, en minúsculas.
+- Excepción de nombres: `lib/components/ui/` sigue la convención de shadcn-svelte, en inglés, con su formato (tabulaciones y comillas dobles).
+- Importaciones de shadcn con el alias `$lib`: `import { Button } from '$lib/components/ui/button'`.
 - `pnpm check` (svelte-check) sin errores ni advertencias.
 
 ## Pruebas

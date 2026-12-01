@@ -1,43 +1,193 @@
+/* Sistema Grafito y rosa, dirección Expresiva. Fuente: docs/identidad/sistema.html */
 @import 'tailwindcss';
-@import '@fontsource/ibm-plex-sans/latin-400.css';
-@import '@fontsource/ibm-plex-sans/latin-500.css';
-@import '@fontsource/ibm-plex-sans/latin-600.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import 'tw-animate-css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/geist-mono';
 
-@theme {
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+@custom-variant dark (&:is(.dark *));
 
-  --color-tinta: #18222e;
-  --color-pizarra: #4a5868;
-  --color-tenue: #7b8794;
-  --color-linea: #d9dfe6;
-  --color-fondo: #f3f5f7;
-  --color-superficie: #ffffff;
-  --color-acento: #12667a;
-  --color-acento-oscuro: #0c4d5c;
-  --color-acento-suave: #e3f1f4;
-  --color-ambar: #9a5a06;
-  --color-ambar-suave: #fbf1e1;
-  --color-error: #b3261e;
-  --color-error-suave: #fcedec;
+/* Primitivos: nombre de material. Las pantallas no los usan directo */
+:root {
+  --grafito-950: oklch(0.175 0.005 300);
+  --grafito-900: oklch(0.215 0.006 300);
+  --grafito-800: oklch(0.255 0.007 300);
+  --grafito-700: oklch(0.33 0.007 300);
+  --grafito-500: oklch(0.47 0.008 300);
+  --grafito-400: oklch(0.6 0.008 310);
+  --grafito-300: oklch(0.75 0.008 320);
+  --tiza-200: oklch(0.885 0.004 330);
+  --tiza-100: oklch(0.94 0.004 330);
+  --tiza-50: oklch(0.972 0.003 330);
+  --tiza-0: oklch(0.995 0.001 330);
+  --rosa-900: oklch(0.32 0.08 357);
+  --rosa-700: oklch(0.47 0.19 357);
+  --rosa-500: oklch(0.66 0.235 357);
+  --rosa-400: oklch(0.74 0.2 357);
+  --rosa-200: oklch(0.87 0.1 357);
+  --rosa-100: oklch(0.94 0.045 355);
+  --ambar-900: oklch(0.33 0.06 78);
+  --ambar-700: oklch(0.45 0.1 68);
+  --ambar-300: oklch(0.88 0.1 86);
+  --ambar-100: oklch(0.94 0.05 80);
+  --rojo-600: oklch(0.55 0.2 32);
+  --rojo-300: oklch(0.72 0.16 32);
+}
+
+/* Semánticos con los nombres de shadcn */
+:root {
+  --background: var(--tiza-50);
+  --foreground: var(--grafito-950);
+  --card: var(--tiza-0);
+  --card-foreground: var(--grafito-950);
+  --popover: var(--tiza-0);
+  --popover-foreground: var(--grafito-950);
+  --primary: var(--grafito-950);
+  --primary-foreground: var(--tiza-50);
+  --secondary: var(--tiza-100);
+  --secondary-foreground: var(--grafito-950);
+  --muted: var(--tiza-100);
+  --muted-foreground: var(--grafito-500);
+  --accent: var(--rosa-100);
+  --accent-foreground: var(--rosa-700);
+  --destructive: var(--rojo-600);
+  --border: var(--tiza-200);
+  --input: var(--grafito-400);
+  --ring: var(--rosa-500);
+  --warning: var(--ambar-100);
+  --warning-foreground: var(--ambar-700);
+  --cita: var(--accent);
+  --cita-foreground: var(--accent-foreground);
+  --resalte: var(--rosa-500);
+  --resalte-foreground: var(--grafito-950);
+  --radius: 1rem;
+}
+
+.dark {
+  --background: var(--grafito-950);
+  --foreground: var(--tiza-50);
+  --card: var(--grafito-900);
+  --card-foreground: var(--tiza-50);
+  --popover: var(--grafito-900);
+  --popover-foreground: var(--tiza-50);
+  --primary: var(--tiza-50);
+  --primary-foreground: var(--grafito-950);
+  --secondary: var(--grafito-800);
+  --secondary-foreground: var(--tiza-50);
+  --muted: var(--grafito-800);
+  --muted-foreground: var(--grafito-300);
+  --accent: var(--rosa-900);
+  --accent-foreground: var(--rosa-200);
+  --destructive: var(--rojo-300);
+  --border: var(--grafito-700);
+  --input: var(--grafito-400);
+  --ring: var(--rosa-400);
+  --warning: var(--ambar-900);
+  --warning-foreground: var(--ambar-300);
+  --resalte: var(--rosa-400);
+}
+
+@theme inline {
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-cita: var(--cita);
+  --color-cita-foreground: var(--cita-foreground);
+  --color-resalte: var(--resalte);
+  --color-resalte-foreground: var(--resalte-foreground);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 8px);
+  --radius-xl: calc(var(--radius) + 16px);
+  /* Resorte real, como M3 Expressive. Sin soporte de linear(), el navegador usa ease */
+  --ease-resorte: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077 24.3%, 1.104 28%, 1.102 31.1%, 1.083 35.8%, 1.02 47.1%, 0.997 52.3%, 0.991 57.4%, 1.001 76.1%, 1);
+  --ease-suave: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer base {
+  /* 17 px de base, en porcentaje para respetar el tamaño que elija la persona */
+  html {
+    font-size: 106.25%;
+    background-color: var(--background);
+  }
+
   body {
-    @apply bg-fondo font-sans text-tinta antialiased;
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+  }
+
+  * {
+    @apply border-border;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-acento;
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-balance;
+  }
+}
+
+/* La esquina corta de la firma: marca § y resaltado */
+@utility forma-firma {
+  border-radius: var(--radius) var(--radius) var(--radius) calc(var(--radius) / 3);
+}
+
+/* Botón que cambia de forma al presionarlo */
+@utility presionable {
+  transition:
+    border-radius 350ms var(--ease-resorte),
+    scale 350ms var(--ease-resorte),
+    background-color 200ms var(--ease-suave),
+    color 200ms var(--ease-suave);
+
+  &:active:not(:disabled) {
+    border-radius: calc(var(--radius) - 6px);
+    scale: 0.96;
+  }
+}
+
+/* Entrada con resorte al aparecer, sin JavaScript. --i escalona la entrada de una lista */
+@utility entra-resorte {
+  transition:
+    opacity 500ms var(--ease-suave),
+    translate 600ms var(--ease-resorte),
+    scale 600ms var(--ease-resorte);
+  transition-delay: calc(var(--i, 0) * 90ms);
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.94;
   }
 }
 
 /* Texto de la respuesta: markdown que escribe el LLM */
 @layer components {
   .prosa {
-    @apply space-y-3 leading-relaxed text-tinta;
+    @apply space-y-3 text-[1.05rem] leading-relaxed;
   }
 
   .prosa ul {
@@ -53,11 +203,11 @@
   }
 
   .prosa code {
-    @apply rounded bg-fondo px-1 py-0.5 font-mono text-[0.9em];
+    @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.88em];
   }
 
   .prosa pre {
-    @apply overflow-x-auto rounded-md bg-fondo p-3 font-mono text-sm;
+    @apply overflow-x-auto rounded-md bg-muted p-3 font-mono text-sm;
   }
 
   .prosa pre code {
@@ -65,15 +215,50 @@
   }
 
   .cita {
-    @apply mx-0.5 inline-flex -translate-y-px cursor-pointer items-center rounded bg-acento-suave px-1.5 font-mono text-xs font-medium text-acento-oscuro transition-colors hover:bg-acento hover:text-white;
+    @apply mx-0.5 inline-flex -translate-y-px cursor-pointer items-center rounded-[7px] bg-cita px-1.5 font-mono text-xs font-semibold text-cita-foreground;
+    transition:
+      background-color 200ms var(--ease-suave),
+      color 200ms var(--ease-suave),
+      scale 300ms var(--ease-resorte);
+
+    &:hover {
+      @apply bg-resalte text-resalte-foreground;
+    }
+
+    &:active {
+      scale: 0.9;
+    }
   }
+}
+
+/* La fuente elegida late una vez con el anillo rosa */
+@keyframes latido {
+  40% {
+    scale: 1.015;
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--resalte) 30%, transparent);
+  }
+}
+
+/* Cambio de pantalla con View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-suave);
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*) {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .cita,
+  [data-slot='button'] {
+    border: 1px solid CanvasText;
   }
 }

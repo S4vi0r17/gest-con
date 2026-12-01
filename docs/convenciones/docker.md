@@ -23,6 +23,7 @@ La imagen de la API lleva solo dependencias. El código se monta desde el repo: 
 | `docker compose build api` | Reconstruye la imagen tras cambiar `pyproject.toml`, `uv.lock` o el `Dockerfile` |
 | `cd backend && uv add <paquete>` | Agrega una dependencia del backend y actualiza `uv.lock` (requiere uv en la máquina) |
 | `docker compose exec web pnpm add <paquete>` | Agrega una dependencia al frontend y actualiza `pnpm-lock.yaml` |
+| `docker compose exec web pnpm dlx shadcn-svelte@1.8.2 add <componente> --yes` | Agrega un componente de shadcn-svelte a `src/lib/components/ui/` |
 | `docker compose down -v` | Borra la base. Se usa si cambia una tabla existente; luego se reindexa |
 
 ## Notas
