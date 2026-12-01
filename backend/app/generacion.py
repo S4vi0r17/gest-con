@@ -40,8 +40,7 @@ def armar_prompt(pregunta: str, idioma: str, fragmentos: list[dict], glosario: l
     )
 
 
-def redactar(
-    pregunta: str, idioma: str, fragmentos: list[dict], glosario: list[tuple[str, str]]
-) -> llm.Completado:
+def redactar(pregunta: str, idioma: str, fragmentos: list[dict], glosario: list[tuple[str, str]]):
+    """Generador del texto del LLM; al terminar devuelve un llm.Completado."""
     sistema = SISTEMA.format(idioma=NOMBRE_IDIOMA[idioma])
-    return llm.completar(sistema, armar_prompt(pregunta, idioma, fragmentos, glosario))
+    return llm.completar_en_flujo(sistema, armar_prompt(pregunta, idioma, fragmentos, glosario))

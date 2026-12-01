@@ -89,17 +89,20 @@ class LLMFalso:
         self.llamadas: list[tuple[str, str]] = []
         self.error: Exception | None = None
 
-    def __call__(self, sistema: str, usuario: str) -> llm.Completado:
+    def __call__(self, sistema: str, usuario: str):
+        """Entrega la respuesta palabra por palabra, como el streaming real."""
         self.llamadas.append((sistema, usuario))
         if self.error:
             raise self.error
+        for palabra in self.respuesta.split(' '):
+            yield palabra + ' '
         return llm.Completado(self.respuesta, 100, 20)
 
 
 @pytest.fixture
 def llm_falso(monkeypatch) -> LLMFalso:
     falso = LLMFalso()
-    monkeypatch.setattr(llm, 'completar', falso)
+    monkeypatch.setattr(llm, 'completar_en_flujo', falso)
     return falso
 
 

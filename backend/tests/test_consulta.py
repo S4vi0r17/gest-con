@@ -176,4 +176,52 @@ def test_valida_la_pregunta_y_el_filtro_de_proyecto(cliente, entrar):
     cabecera = entrar('maldana')
 
     assert preguntar(cliente, cabecera, '   ').status_code == 422
-    assert preguntar(cliente, cabecera, 'puerto kafka', proyecto='nube-privada').status_code == 403
+    assert preguntar(cliente, cabecera, 'puerto kafka', proyectos=['nube-privada']).status_code == 403
+
+
+def test_filtra_por_proyecto_tipo_e_idioma(cliente, entrar, llm_falso):
+    filtros = {'tipos': ['estado-proyecto'], 'idiomas': ['en']}
+    preguntar(cliente, entrar('ebenites'), 'status progress blockers workstream', **filtros)
+
+    enviados = prompts(llm_falso)
+    assert 'status-2026-11.md' in enviados
+    assert 'estado-2026-11.md' not in enviados
+
+
+def test_el_streaming_emite_meta_texto_y_final(cliente, entrar, llm_falso):
+    llm_falso.respuesta = 'Los clientes usan el puerto 9093 con SASL_SSL según la configuración vigente [F1].'
+
+    with cliente.stream(
+        'POST', '/api/consultas/stream', json={'pregunta': 'puerto clientes kafka'}, headers=entrar('maldana')
+    ) as respuesta:
+        cuerpo = ''.join(respuesta.iter_text())
+
+    eventos = [linea.removeprefix('event: ') for linea in cuerpo.splitlines() if linea.startswith('event: ')]
+    assert eventos[0] == 'meta'
+    assert 'token' in eventos
+    assert eventos[-1] == 'final'
+    assert '"con_evidencia": true' in cuerpo
+
+
+def test_el_streaming_no_muestra_la_marca_de_abstencion(cliente, entrar, llm_falso):
+    llm_falso.respuesta = 'SIN_EVIDENCIA'
+
+    with cliente.stream(
+        'POST', '/api/consultas/stream', json={'pregunta': 'puerto clientes kafka'}, headers=entrar('maldana')
+    ) as respuesta:
+        cuerpo = ''.join(respuesta.iter_text())
+
+    assert 'event: token' not in cuerpo
+    assert '"con_evidencia": false' in cuerpo
+
+
+def test_el_streaming_avisa_un_fallo_del_llm_como_evento(cliente, entrar, llm_falso):
+    llm_falso.error = ErrorLLM('El servicio de IA no responde. Intenta de nuevo en unos segundos.')
+
+    with cliente.stream(
+        'POST', '/api/consultas/stream', json={'pregunta': 'puerto clientes kafka'}, headers=entrar('maldana')
+    ) as respuesta:
+        cuerpo = ''.join(respuesta.iter_text())
+
+    assert 'event: error' in cuerpo
+    assert 'El servicio de IA no responde' in cuerpo

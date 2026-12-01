@@ -10,7 +10,7 @@ from . import embeddings
 from .config import config
 from .db import conexion
 from .llm import ErrorLLM
-from .rutas import auth, consultas
+from .rutas import auth, consultas, documentos, proyectos, respuestas
 
 
 @asynccontextmanager
@@ -26,8 +26,8 @@ app = FastAPI(
     description='Prototipo RAG del Entregable 6. Gestión del Conocimiento, UNMSM FISI, Grupo 01.',
     version='0.1.0',
 )
-app.include_router(auth.router)
-app.include_router(consultas.router)
+for modulo in (auth, consultas, respuestas, documentos, proyectos):
+    app.include_router(modulo.router)
 
 
 @app.exception_handler(ErrorLLM)

@@ -50,13 +50,24 @@ def terminos_del_glosario(con, pregunta: str) -> list[tuple[str, str]]:
     return encontrados
 
 
-def buscar(con, pregunta: str, proyectos: list[int]) -> Resultado:
-    """Los mejores fragmentos vigentes de los proyectos dados."""
+def buscar(
+    con, pregunta: str, proyectos: list[int], tipos: list[str] | None = None, idiomas: list[str] | None = None
+) -> Resultado:
+    """Los mejores fragmentos vigentes de los proyectos dados, con filtros opcionales de tipo e idioma."""
     vector = embeddings.vectorizar([pregunta])[0]
     glosario = terminos_del_glosario(con, pregunta)
     k = config().top_k_fusion
     filtro = 'f.proyecto_id = ANY(%(proyectos)s) AND d.estado = %(vigente)s'
-    parametros = {'proyectos': proyectos, 'vigente': 'vigente', 'vector': vector, 'k': k}
+    filtro += ' AND d.tipo = ANY(%(tipos)s)' if tipos else ''
+    filtro += ' AND f.idioma = ANY(%(idiomas)s)' if idiomas else ''
+    parametros = {
+        'proyectos': proyectos,
+        'vigente': 'vigente',
+        'tipos': tipos,
+        'idiomas': idiomas,
+        'vector': vector,
+        'k': k,
+    }
 
     con.execute(BARRIDO_ITERATIVO)
     densos = con.execute(

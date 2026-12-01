@@ -2,6 +2,7 @@
 guardarraíl y registro. El contenido no autorizado nunca llega al LLM ni al cliente."""
 
 import time
+from collections.abc import Iterator
 from datetime import date
 
 from psycopg.types.json import Jsonb
@@ -17,60 +18,98 @@ class SinPermiso(Exception):
     """El usuario pidió filtrar por un proyecto que no puede leer."""
 
 
-def consultar(usuario: str, pregunta: str, proyecto: str | None = None) -> dict:
+# Lo último del flujo se retiene: un secreto a medio escribir no se emite antes de reconocerlo
+COLA_RETENIDA = 80
+
+
+def validar_filtros(usuario: str, proyectos: list[str] | None) -> None:
+    autorizados = permisos.proveedor.proyectos_autorizados(usuario)
+    for proyecto in proyectos or []:
+        if proyecto not in autorizados:
+            raise SinPermiso(proyecto)
+
+
+def consultar(usuario: str, pregunta: str, **filtros) -> dict:
+    """La consulta completa, sin streaming: para los tests y la evaluación."""
+    for evento, datos in flujo(usuario, pregunta, **filtros):
+        if evento == 'final':
+            return datos
+    raise RuntimeError('el flujo de consulta terminó sin evento final')
+
+
+def flujo(
+    usuario: str,
+    pregunta: str,
+    proyectos: list[str] | None = None,
+    tipos: list[str] | None = None,
+    idiomas: list[str] | None = None,
+) -> Iterator[tuple[str, dict]]:
+    """Eventos de la consulta: meta, aviso (si hay), token (texto parcial) y final (respuesta validada)."""
     inicio = time.monotonic()
+    validar_filtros(usuario, proyectos)
     perfil = permisos.proveedor.usuario(usuario) or {}
     autorizados = permisos.proveedor.proyectos_autorizados(usuario)
-    if proyecto and proyecto not in autorizados:
-        raise SinPermiso(proyecto)
     latencias = {'permisos_ms': _ms(inicio)}
     idioma = detectar_idioma(pregunta, perfil.get('idioma', 'es'))
+    yield 'meta', {'idioma': idioma}
 
+    inicio_recuperacion = time.monotonic()
     with conexion() as con:
         ids = _ids_de_proyectos(con, autorizados)
-        busqueda = [ids[proyecto]] if proyecto else list(ids.values())
-
-        inicio_recuperacion = time.monotonic()
-        resultado = recuperacion.buscar(con, pregunta, busqueda)
+        busqueda = [ids[p] for p in proyectos] if proyectos else list(ids.values())
+        resultado = recuperacion.buscar(con, pregunta, busqueda, tipos, idiomas)
         restringidos = recuperacion.proyectos_restringidos(con, resultado.vector, list(ids.values()))
-        latencias['recuperacion_ms'] = _ms(inicio_recuperacion)
+    latencias['recuperacion_ms'] = _ms(inicio_recuperacion)
 
-        enviados = resultado.fragmentos[: config().top_k_llm]
-        con_evidencia = bool(enviados) and resultado.mejor_similitud >= config().umbral_evidencia
-        texto, citadas, invalidas, secretos, tokens = guardarrail.ABSTENCION[idioma], [], 0, 0, (None, None)
+    aviso = None
+    if restringidos:
+        mensaje = guardarrail.AVISO_RESTRINGIDO[idioma].format(proyectos=', '.join(restringidos))
+        aviso = {'proyectos': restringidos, 'mensaje': mensaje}
+        yield 'aviso', aviso
 
-        if con_evidencia:
-            inicio_llm = time.monotonic()
-            try:
-                completado = generacion.redactar(pregunta, idioma, enviados, resultado.glosario)
-            except ErrorLLM as error:
-                latencias['total_ms'] = _ms(inicio)
+    enviados = resultado.fragmentos[: config().top_k_llm]
+    con_evidencia = bool(enviados) and resultado.mejor_similitud >= config().umbral_evidencia
+    texto, citadas, invalidas, secretos, tokens = guardarrail.ABSTENCION[idioma], [], 0, 0, (None, None)
+
+    if con_evidencia:
+        inicio_llm = time.monotonic()
+        generador = generacion.redactar(pregunta, idioma, enviados, resultado.glosario)
+        acumulado, emitido = '', 0
+        try:
+            while True:
+                try:
+                    acumulado += next(generador)
+                except StopIteration as fin:
+                    completado = fin.value
+                    break
+                if latencias.get('primer_token_ms') is None:
+                    latencias['primer_token_ms'] = _ms(inicio)
+                emitible = _emitible(acumulado)
+                if len(emitible) > emitido:
+                    yield 'token', {'texto': emitible[emitido:]}
+                    emitido = len(emitible)
+        except ErrorLLM as error:
+            latencias['total_ms'] = _ms(inicio)
+            with conexion() as con:
                 _registrar_fallo(con, usuario, pregunta, idioma, latencias, str(error))
-                raise
-            latencias['llm_ms'] = _ms(inicio_llm)
-            tokens = (completado.tokens_entrada, completado.tokens_salida)
-            texto, citadas, invalidas = guardarrail.validar_citas(completado.texto, len(enviados))
-            # Sin una sola cita válida no hay respaldo: se trata como abstención (RNF1)
-            if generacion.SIN_EVIDENCIA in texto or not citadas:
-                con_evidencia, texto, citadas = False, guardarrail.ABSTENCION[idioma], []
-            texto, secretos = guardarrail.ocultar_secretos(texto)
+            raise
+        latencias['llm_ms'] = _ms(inicio_llm)
+        tokens = (completado.tokens_entrada, completado.tokens_salida)
+        texto, citadas, invalidas = guardarrail.validar_citas(completado.texto, len(enviados))
+        # Sin una sola cita válida no hay respaldo: se trata como abstención (RNF1)
+        if generacion.SIN_EVIDENCIA in texto or not citadas:
+            con_evidencia, texto, citadas = False, guardarrail.ABSTENCION[idioma], []
+        texto, secretos = guardarrail.ocultar_secretos(texto)
 
-        latencias['total_ms'] = _ms(inicio)
-        fuentes = [_fuente(numero, enviados[numero - 1]) for numero in citadas]
-        aviso = (
-            {
-                'proyectos': restringidos,
-                'mensaje': guardarrail.AVISO_RESTRINGIDO[idioma].format(proyectos=', '.join(restringidos)),
-            }
-            if restringidos
-            else None
-        )
+    latencias['total_ms'] = _ms(inicio)
+    fuentes = [_fuente(numero, enviados[numero - 1]) for numero in citadas]
+    with conexion() as con:
         consulta_id, respuesta_id = _registrar(
             con,
             usuario=usuario,
             pregunta=pregunta,
             idioma=idioma,
-            proyecto=proyecto,
+            filtros={'proyectos': proyectos, 'tipos': tipos, 'idiomas': idiomas},
             latencias=latencias,
             tokens=tokens,
             texto=texto,
@@ -81,19 +120,31 @@ def consultar(usuario: str, pregunta: str, proyecto: str | None = None) -> dict:
             fuentes=fuentes,
         )
 
-    return {
-        'consulta_id': consulta_id,
-        'respuesta_id': respuesta_id,
-        'respuesta': texto,
-        'idioma': idioma,
-        'con_evidencia': con_evidencia,
-        'etiqueta': guardarrail.ETIQUETA[idioma],
-        'fuentes': fuentes,
-        'aviso_restringido': aviso,
-        'citas_invalidas': invalidas,
-        'modelo': config().llm_model,
-        'latencias': latencias,
-    }
+    yield (
+        'final',
+        {
+            'consulta_id': consulta_id,
+            'respuesta_id': respuesta_id,
+            'respuesta': texto,
+            'idioma': idioma,
+            'con_evidencia': con_evidencia,
+            'etiqueta': guardarrail.ETIQUETA[idioma],
+            'fuentes': fuentes,
+            'aviso_restringido': aviso,
+            'citas_invalidas': invalidas,
+            'modelo': config().llm_model,
+            'latencias': latencias,
+        },
+    )
+
+
+def _emitible(acumulado: str) -> str:
+    """Lo que ya se puede mostrar: sin la marca de abstención y con los secretos ocultos."""
+    limpio = acumulado.strip()
+    if generacion.SIN_EVIDENCIA.startswith(limpio) or limpio.startswith(generacion.SIN_EVIDENCIA):
+        return ''
+    enmascarado, _ = guardarrail.ocultar_secretos(acumulado)
+    return enmascarado[: max(0, len(enmascarado) - COLA_RETENIDA)]
 
 
 def _ms(desde: float) -> int:
@@ -129,15 +180,17 @@ def _registrar(con, **datos) -> tuple[int, int]:
     usuario_id = permisos.registrar_usuario(con, datos['usuario'])
     latencias = datos['latencias']
     consulta_id = con.execute(
-        """INSERT INTO consulta (usuario_id, texto, idioma, filtros, latencia_ms, latencia_permisos_ms,
-               latencia_recuperacion_ms, latencia_llm_ms, modelo, tokens_entrada, tokens_salida)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+        """INSERT INTO consulta (usuario_id, texto, idioma, filtros, latencia_ms, latencia_primer_token_ms,
+               latencia_permisos_ms, latencia_recuperacion_ms, latencia_llm_ms, modelo, tokens_entrada,
+               tokens_salida)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
         [
             usuario_id,
             datos['pregunta'],
             datos['idioma'],
-            Jsonb({'proyecto': datos['proyecto']}),
+            Jsonb(datos['filtros']),
             latencias['total_ms'],
+            latencias.get('primer_token_ms'),
             latencias['permisos_ms'],
             latencias['recuperacion_ms'],
             latencias.get('llm_ms'),
@@ -199,4 +252,3 @@ def _registrar_fallo(con, usuario: str, pregunta: str, idioma: str, latencias: d
         ],
     ).fetchone()['id']
     auditoria.registrar(con, 'error-llm', usuario_id, consulta_id, {'error': error})
-    con.commit()

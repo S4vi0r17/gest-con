@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
 
-from .. import auditoria
+from .. import auditoria, gitlab_simulado
 from ..config import config
 from ..db import conexion
 from ..permisos import proveedor, registrar_usuario
@@ -43,6 +43,15 @@ def perfil(usuario: str) -> dict:
         'idioma': datos['idioma'],
         'proyectos': proveedor.proyectos_autorizados(usuario),
     }
+
+
+@router.get('/auth/usuarios')
+def usuarios_de_prueba() -> list[dict]:
+    """Los usuarios del GitLab simulado, para elegir con cuál entrar. En producción no existe: hay OAuth."""
+    return [
+        {'usuario': usuario, 'nombre': datos['nombre'], 'rol': datos['rol'], 'idioma': datos['idioma']}
+        for usuario, datos in gitlab_simulado.leer()['usuarios'].items()
+    ]
 
 
 @router.post('/auth/login')

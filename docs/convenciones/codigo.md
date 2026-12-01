@@ -43,7 +43,7 @@ Rutas dentro de `backend/app/`. Un módulo por servicio del diseño ([arquitectu
 | `cli.py` | `init-db`, `reindexar` |
 | `auditoria.py` | Una fila de `evento_auditoria` por acción |
 | `gitlab_simulado.py` | Lee `corpus/gitlab.yaml` en cada llamada: proyectos, usuarios e historial |
-| `rutas/` | Un router por recurso: `auth` (login simulado y token firmado), `consultas`, `documentos`, `proyectos`, `vacios`, `admin` |
+| `rutas/` | Un router por recurso: `auth` (login simulado y token firmado), `consultas` (completa y en streaming), `respuestas` (valorar), `documentos` (subir y reportar), `proyectos`, `vacios`, `admin` |
 | `permisos.py` | `ProveedorPermisos`: los proyectos que puede leer un usuario, desde `gitlab_simulado.py` |
 | `indexacion.py` | Encabezado YAML, corte por encabezados, idioma, upsert por hash y glosario |
 | `secretos.py` | Reglas, enmascarado y hallazgos |
