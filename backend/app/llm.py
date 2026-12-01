@@ -9,6 +9,9 @@ import openai
 
 from .config import config
 
+# Tope de la respuesta: alcanza para unas frases con citas y cuida el límite por minuto de Groq
+MAX_TOKENS_RESPUESTA = 800
+
 
 class ErrorLLM(Exception):
     """El LLM no respondió. El mensaje se muestra al usuario."""
@@ -38,7 +41,7 @@ def completar_en_flujo(sistema: str, usuario: str) -> Generator[str, None, Compl
         flujo = _cliente().chat.completions.create(
             model=config().llm_model,
             temperature=config().llm_temperature,
-            max_tokens=800,
+            max_tokens=MAX_TOKENS_RESPUESTA,
             stream=True,
             stream_options={'include_usage': True},
             messages=[{'role': 'system', 'content': sistema}, {'role': 'user', 'content': usuario}],

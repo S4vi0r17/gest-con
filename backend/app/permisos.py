@@ -5,8 +5,14 @@ from typing import Protocol
 from . import gitlab_simulado
 
 
+class SinPermiso(Exception):
+    """El usuario pidió un proyecto que no puede leer. La API responde 403 (main.py)."""
+
+
 class ProveedorPermisos(Protocol):
     """Lo que el asistente necesita de GitLab. Hoy lo cumple el simulado; en producción, GitLab (R5)."""
+
+    def usuarios(self) -> dict[str, dict]: ...
 
     def usuario(self, nombre: str) -> dict | None: ...
 
@@ -14,8 +20,11 @@ class ProveedorPermisos(Protocol):
 
 
 class GitLabSimulado:
+    def usuarios(self) -> dict[str, dict]:
+        return gitlab_simulado.leer()['usuarios']
+
     def usuario(self, nombre: str) -> dict | None:
-        return gitlab_simulado.leer()['usuarios'].get(nombre)
+        return self.usuarios().get(nombre)
 
     def proyectos_autorizados(self, nombre: str) -> list[str]:
         usuario = self.usuario(nombre)

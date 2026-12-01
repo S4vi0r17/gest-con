@@ -13,22 +13,20 @@ from .db import conexion
 from .indexacion import detectar_idioma
 from .llm import ErrorLLM
 
-
-class SinPermiso(Exception):
-    """El usuario pidió filtrar por un proyecto que no puede leer."""
-
-
 # Lo último del flujo se retiene: un secreto a medio escribir no se emite antes de reconocerlo.
 # Una clave privada es más larga que la cola: desde un BEGIN sin cerrar se retiene todo
 COLA_RETENIDA = 80
 INICIO_CLAVE = '-----BEGIN'
+
+# Promedio del calendario gregoriano: 365,25 / 12
+DIAS_POR_MES = 30.44
 
 
 def validar_filtros(usuario: str, proyectos: list[str] | None) -> None:
     autorizados = permisos.proveedor.proyectos_autorizados(usuario)
     for proyecto in proyectos or []:
         if proyecto not in autorizados:
-            raise SinPermiso(proyecto)
+            raise permisos.SinPermiso(proyecto)
 
 
 def consultar(usuario: str, pregunta: str, **filtros) -> dict:
@@ -175,7 +173,7 @@ def _fuente(numero: int, fragmento: dict) -> dict:
         'fecha_modificacion': fragmento['fecha_modificacion'],
         'autor_original': fragmento['autor_original'],
         'ultimo_editor': fragmento['ultimo_editor'],
-        'antiguo': dias > config().meses_antiguedad * 30.44,
+        'antiguo': dias > config().meses_antiguedad * DIAS_POR_MES,
         'enlace': f'https://gitlab.simulado/{fragmento["proyecto_ruta"]}/-/blob/main/{fragmento["ruta"]}',
         'texto': fragmento['texto'],
     }

@@ -10,6 +10,7 @@ from . import embeddings
 from .config import config
 from .db import conexion
 from .llm import ErrorLLM
+from .permisos import SinPermiso
 from .rutas import auth, consultas, documentos, proyectos, respuestas
 
 
@@ -23,11 +24,16 @@ async def arranque(_: FastAPI):
 app = FastAPI(
     lifespan=arranque,
     title='Asistente de conocimiento para IT Delivery',
-    description='Prototipo RAG del Entregable 6. Gestión del Conocimiento, UNMSM FISI, Grupo 01.',
+    description='Prototipo RAG: responde con la documentación que cada persona puede leer, con sus fuentes.',
     version='0.1.0',
 )
 for modulo in (auth, consultas, respuestas, documentos, proyectos):
     app.include_router(modulo.router)
+
+
+@app.exception_handler(SinPermiso)
+def sin_permiso(_: Request, error: SinPermiso) -> JSONResponse:
+    return JSONResponse({'detail': f'No tienes acceso al proyecto {error}.'}, status_code=403)
 
 
 @app.exception_handler(ErrorLLM)

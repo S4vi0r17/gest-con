@@ -3,12 +3,12 @@
 import json
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, StringConstraints
 
-from ..consulta import SinPermiso, consultar, flujo, validar_filtros
+from ..consulta import consultar, flujo, validar_filtros
 from ..llm import ErrorLLM
 from .auth import Usuario
 
@@ -33,19 +33,13 @@ def _filtros(datos: Pregunta) -> dict:
 @router.post('/consultas')
 def crear_consulta(datos: Pregunta, usuario: Usuario) -> dict:
     """Responde solo con documentos que el usuario puede leer, verificados en esta misma consulta."""
-    try:
-        return consultar(usuario, datos.pregunta, **_filtros(datos))
-    except SinPermiso as error:
-        raise HTTPException(403, f'No tienes acceso al proyecto {error}.') from error
+    return consultar(usuario, datos.pregunta, **_filtros(datos))
 
 
 @router.post('/consultas/stream')
 def crear_consulta_en_flujo(datos: Pregunta, usuario: Usuario) -> StreamingResponse:
     """La misma consulta en Server-Sent Events: meta, aviso, token y final. Un fallo llega como `error`."""
-    try:
-        validar_filtros(usuario, datos.proyectos)
-    except SinPermiso as error:
-        raise HTTPException(403, f'No tienes acceso al proyecto {error}.') from error
+    validar_filtros(usuario, datos.proyectos)
 
     def eventos():
         try:

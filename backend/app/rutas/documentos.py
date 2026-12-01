@@ -12,7 +12,7 @@ from .. import auditoria, gitlab_simulado
 from ..config import config
 from ..db import conexion
 from ..indexacion import leer_encabezado, reindexar
-from ..permisos import proveedor, registrar_usuario
+from ..permisos import SinPermiso, proveedor, registrar_usuario
 from .auth import Usuario
 
 router = APIRouter(prefix='/api', tags=['documentos'])
@@ -38,7 +38,7 @@ def nombre_de_archivo(original: str) -> str:
 def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuario) -> dict:
     """Guarda el markdown en el proyecto, como un push a GitLab, y lo indexa. Si ya existe, lo reemplaza."""
     if proyecto not in proveedor.proyectos_autorizados(usuario):
-        raise HTTPException(403, f'No tienes acceso al proyecto {proyecto}.')
+        raise SinPermiso(proyecto)
     if not (archivo.filename or '').lower().endswith('.md'):
         raise HTTPException(400, 'Solo se aceptan archivos markdown (.md).')
     contenido = archivo.file.read(TAMANO_MAXIMO + 1)
