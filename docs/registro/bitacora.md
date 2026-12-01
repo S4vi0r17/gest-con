@@ -9,7 +9,8 @@ Estado al cierre del 2026-12-01. Una sesión nueva empieza aquí y en [tareas](.
 - **Funciona de punta a punta.** `docker compose up -d` levanta `db` (PostgreSQL 19 + pgvector), `api` (FastAPI, Python 3.14) y `web` (Svelte en `localhost:5173`).
 - **Qué hace hoy:** todo el alcance salvo las pruebas piloto: entrar, preguntar con streaming y citas, aviso de acceso restringido, abstención, secretos, valorar, reportar, subir markdown, estado del proyecto (CU3), ruta de lectura (CU4), panel del administrador y ciclo SECI completo.
 - **Calidad:** 95 pruebas; `scripts/verificar.sh` termina en `Todo en orden.`; `svelte-check` sin errores ni advertencias.
-- **Hecho:** tareas 1 a 4 y 6, el rediseño y la revisión del repo contra las convenciones.
+- **Hecho:** tareas 1 a 4 y 6, el rediseño, la revisión del repo contra las convenciones y una revisión de UX y diseño de todas las pantallas en el Chrome del equipo (claro, oscuro, ES y EN).
+- **Diseño:** las reglas nuevas están en [diseño](../convenciones/diseno.md): nada pasa por debajo de otra cosa, nada recto dentro de lo redondo, sin barras dentro de cajas, sin desenfoques, texto de la interfaz no seleccionable y botones deshabilitados con colores `muted`.
 - **Siguiente:** tarea 7, pruebas piloto.
   - Crear `evaluacion/` con el conjunto de preguntas (redactadas o revisadas por el equipo), `evaluar.py` y una carpeta de resultados por corrida. Usar la skill `evaluar`.
   - Corrida de calibración: confirma los umbrales (`UMBRAL_EVIDENCIA` 0,55 y `UMBRAL_AVISO_RESTRINGIDO` 0,60). Después, la corrida final y los gráficos.
@@ -26,10 +27,21 @@ Estado al cierre del 2026-12-01. Una sesión nueva empieza aquí y en [tareas](.
   - Si el editor marca errores en Svelte o CSS, primero `pnpm check` en `web`: si da 0, es el editor ([docker](../convenciones/docker.md)).
   - Los breakpoints de Tailwind van en rem del navegador (16 px), no del `html` (17 px): `xl` es 1280 px.
 - **Mejoras anotadas, sin urgencia:** en [tareas](../plan/tareas.md), bloque «Deuda conocida».
-- **Pendiente del equipo:** [preguntas abiertas](preguntas-abiertas.md) y qué hacer con `docs/identidad/prompts-logo.md` (sin commitear).
+- **Base de desarrollo:** tiene consultas y borradores de prueba («hola», «kafaa», el borrador del certificado TLS). Para la demo conviene partir de una base limpia: `docker compose down -v` (con confirmación), `up -d` y reindexar.
+- **Pendiente del equipo:** [preguntas abiertas](preguntas-abiertas.md).
 
 ## 2026-12-01
 
+- Sin desenfoques ni desvanecidos (probado en el Chrome del equipo). Editor: se probaron una tarjeta fija con desvanecido, una barra superior y una franja sólida; todas rebanaban el contenido o perdían lo redondo. Quedó la tarjeta quieta arriba y dos ventanas redondas que se desplazan por dentro sin barra, elegidas por el equipo. El cambio de idioma sube los textos en ola sin desenfoque. El texto de la interfaz ya no se selecciona, salvo campos, respuestas, código, fragmentos y rutas.
+- Revisión de «nada recto dentro de lo redondo» en todas las pantallas, pedida por el equipo: la caja del editor chocaba en recto contra la tarjeta fija (ahora se desvanece bajo una franja que tapa también su anillo); los marcadores y códigos de dos líneas se cortaban en recto (`box-decoration-clone`); la pregunta y el fragmento de una fuente tenían scroll dentro de su caja (ahora crecen); las tablas del panel y los bloques de código se deslizan sin barra. Bien desde antes: lista de Entrar, Select, barra de avance y citas.
+- Un solo desplazamiento en el editor (probado en el Chrome del equipo): el texto y la vista previa crecen, la tarjeta de avance y «Publicar» queda fija arriba con una franja de fondo, e «Ir al siguiente» lleva la página al marcador. Las barras vuelven a ser las nativas.
+- Panel en línea con el resto: tarjetas y tablas entran con resorte y escalonadas; mientras la IA redacta un borrador, la tarjeta muestra un esqueleto.
+- Editor de borradores más expresivo, con las piezas del sistema (probado en el Chrome del equipo, ES y EN):
+  - La pregunta es el título; arriba, una tarjeta con la barra de avance, el guardado, «Ir al siguiente marcador» y «Publicar». Ya no hace falta una barra fija.
+  - La barra crece con resorte y el número salta; al terminar, «✓ Listo para publicar» y «Publicar» late una vez.
+  - «Ir al siguiente» lleva también la vista previa al marcador y lo hace latir. Error corregido: enfocar la caja desplazaba la página y el botón se iba.
+  - Publicar cambia como una pantalla (`conTransicion`), con el ✓ rosa que salta.
+  - `latiendo` es una sola pieza para la fuente, el marcador y «Publicar». Barras de desplazamiento finas con los colores del tema.
 - Recorrido completo en el Chrome del equipo (extensión de Claude), en claro, oscuro, ES y EN: Entrar, Preguntar, Proyectos, Subir, Panel y editor. Sin errores en la consola.
   - Editor: la barra de «Publicar» era fija y semitransparente y tapaba el final de los paneles; se veía el borde de la caja a través. Ahora va debajo en pantallas anchas, y fija y opaca solo en el celular.
   - El título de la pestaña y el `lang` del documento siguen el idioma, también al recargar.

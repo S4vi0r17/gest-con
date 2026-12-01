@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-12-01
 
+- **Sin desenfoques ni desvanecidos en ninguna pantalla.** El cambio de idioma ya no enfoca los textos desde un desenfoque: suben y aparecen en ola (reemplaza la decisión del 2026-11-30). La tarjeta del editor ya no desvanece lo que pasa debajo: ahora no pasa nada por debajo.
+  Motivo: pedido del equipo. El desenfoque se veía forzado y no es del estilo expresivo de Google, que pone lo expresivo en la forma, el color y el resorte.
+- **El texto de la interfaz no se selecciona; sí lo que se copia** (campos, respuestas, código, fragmentos y rutas).
+  Motivo: pedido del equipo. Un doble clic en un botón o una tarjeta pintaba selecciones sin sentido.
+
+- **Nada pasa por debajo de otra cosa y no se ven barras de desplazamiento dentro de cajas.** El editor de borradores, en pantallas anchas, son dos ventanas redondas que se desplazan por dentro sin barra visible, bajo una tarjeta de herramientas quieta. La página usa la barra nativa.
+  Motivo: pedido del equipo tras probar tres variantes. Una barra dentro de una caja redonda corta la esquina; una tarjeta fija rebana lo que pasa debajo, con o sin desvanecido; convertirla en barra superior perdía las formas redondas. El equipo eligió las ventanas redondas.
+
 - **El editor de borradores se guarda solo (1,5 s después de la última tecla y al salir); se quita el botón «Guardar».**
   Motivo: pedido del equipo tras probar. Decía «Guardado» sin que nadie hubiera guardado, y salir con cambios los perdía sin aviso. Guardar solo evita las dos cosas sin diálogos del navegador.
 
