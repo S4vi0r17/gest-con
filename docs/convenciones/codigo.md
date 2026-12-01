@@ -45,19 +45,21 @@ Rutas dentro de `backend/app/`. Un módulo por servicio del diseño ([arquitectu
 | `schema.sql` | Todas las tablas |
 | `cli.py` | `init-db`, `reindexar` |
 | `auditoria.py` | Una fila de `evento_auditoria` por acción |
-| `gitlab_simulado.py` | Lee `corpus/gitlab.yaml` en cada llamada: proyectos, usuarios e historial |
-| `rutas/` | Un router por recurso: `auth` (login simulado y token firmado), `consultas` (completa y en streaming), `respuestas` (valorar), `documentos` (subir y reportar), `proyectos`; `vacios` y `admin` llegan en la tarea 6 |
+| `gitlab_simulado.py` | Lee `corpus/gitlab.yaml` en cada llamada: proyectos, usuarios e historial. Enlace de cada documento |
+| `corpus.py` | Escribe un markdown en el corpus como un push: archivo, historial y reindexado. Lo usan la subida y la publicación |
+| `rutas/` | Un router por recurso: `auth` (login simulado, token firmado y rol de administrador), `consultas` (completa y en streaming), `respuestas` (valorar), `documentos` (subir y reportar), `proyectos` (lista y ruta de lectura), `vacios` (borradores del ciclo SECI) y `admin` (panel) |
 | `permisos.py` | `ProveedorPermisos` (usuarios y proyectos que puede leer cada uno, desde `gitlab_simulado.py`) y `SinPermiso`, que la API responde con 403 |
 | `indexacion.py` | Encabezado YAML, corte por encabezados, idioma, upsert por hash y glosario |
 | `secretos.py` | Reglas, enmascarado y hallazgos |
 | `embeddings.py` | BGE-M3 |
 | `recuperacion.py` | Densa + léxica + RRF, filtro de permisos, glosario y detección restringida |
-| `llm.py` | Cliente compatible con OpenAI: reintentos ante 429, sin `<think>` |
-| `generacion.py` | Prompt con las 7 reglas y parseo de `[F#]` |
+| `llm.py` | Cliente compatible con OpenAI: en streaming o completo, reintentos ante 429, sin `<think>` |
+| `generacion.py` | Prompts: consulta con las 7 reglas, estado del proyecto, borrador y ruta de lectura |
 | `guardarrail.py` | Citas válidas, filtro de secretos y etiqueta de IA |
 | `consulta.py` | Orquesta el flujo de consulta, normal y en streaming |
-| `vacios.py` | Ciclo SECI: vacíos, borrador y publicación (tarea 6) |
-| `admin.py` | Datos del panel (tarea 6) |
+| `ruta_lectura.py` | Ruta de lectura (CU4): orden por regla y justificación del LLM |
+| `vacios.py` | Ciclo SECI: vacíos, borrador y publicación |
+| `admin.py` | Datos del panel: indexación, hallazgos, reportes y métricas |
 
 ## Frontend
 
@@ -66,15 +68,15 @@ Rutas dentro de `frontend/src/`. Sin capas: el negocio vive en el backend; el fr
 | Carpeta o archivo | Qué va ahí |
 |---|---|
 | `App.svelte` | Elige la vista según la sesión y la ruta |
-| `vistas/` | Una pantalla por archivo: `Login`, `Preguntar`, `Subir` |
-| `componentes/` | Piezas propias de las pantallas: `Respuesta`, `Fuente`, `Filtros`, `Estrellas`, `Cabecera`, `Marca`, `SelectorIdioma`, `BotonTema` |
+| `vistas/` | Una pantalla por archivo: `Login`, `Preguntar`, `Proyectos`, `Subir`, `Panel`, `Borrador` |
+| `componentes/` | Piezas propias de las pantallas: `Respuesta` (y `responder`, que la llena desde el streaming), `Fuente`, `Filtros`, `Estrellas`, `Vacio`, `Cabecera`, `Marca`, `SelectorIdioma`, `BotonTema` |
 | `lib/components/ui/` | Componentes de shadcn-svelte (lista en [diseño](diseno.md)). Los genera su CLI; se ajustan al sistema, no se reescriben |
 | `lib/utils.ts` | `cn()` y tipos que usan los componentes de shadcn |
 | `lib/api.ts` | Todas las llamadas a la API y sus tipos |
 | `lib/sesion.svelte.ts` | Sesión e idioma de la interfaz |
 | `lib/textos.ts` | Textos de la interfaz en español e inglés |
 | `lib/markdown.ts` | Markdown seguro con citas clicables |
-| `lib/ruta.svelte.ts` | Rutas `/preguntar` y `/subir` con la Navigation API |
+| `lib/ruta.svelte.ts` | Rutas `/preguntar`, `/proyectos`, `/subir`, `/panel` y `/borradores/{id}` con la Navigation API |
 | `lib/transicion.ts` | Cambio de pantalla, entrar y salir con View Transitions |
 
 - Svelte 5 con runas (`$state`, `$derived`, `$props`) y TypeScript estricto.

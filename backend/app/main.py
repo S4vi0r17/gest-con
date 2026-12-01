@@ -11,7 +11,7 @@ from .config import config
 from .db import conexion
 from .llm import ErrorLLM
 from .permisos import SinPermiso
-from .rutas import auth, consultas, documentos, proyectos, respuestas
+from .rutas import admin, auth, consultas, documentos, proyectos, respuestas, vacios
 
 
 @asynccontextmanager
@@ -27,7 +27,7 @@ app = FastAPI(
     description='Prototipo RAG: responde con la documentación que cada persona puede leer, con sus fuentes.',
     version='0.1.0',
 )
-for modulo in (auth, consultas, respuestas, documentos, proyectos):
+for modulo in (auth, consultas, respuestas, documentos, proyectos, vacios, admin):
     app.include_router(modulo.router)
 
 

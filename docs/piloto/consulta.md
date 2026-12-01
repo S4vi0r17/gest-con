@@ -42,8 +42,10 @@ Medidos con BGE-M3 sobre 12 preguntas de prueba el 2026-11-30. Son preliminares:
 
 ## Modos especiales
 
-- CU3: modo "estado del proyecto". Filtro `tipo = estado-proyecto`, orden por fecha.
-- CU4: `GET /api/proyectos/{id}/ruta-lectura`.
+| Caso | Implementación |
+|---|---|
+| CU3, estado del proyecto | `modo: estado-proyecto` en la consulta. Sin búsqueda ni umbral: toma los fragmentos de los informes `tipo = estado-proyecto` vigentes de los proyectos pedidos, del más reciente al más antiguo, hasta `TOP_K_LLM`. El prompt suma una instrucción: resumir avance, bloqueos y riesgos con fechas y decir qué cambió. Sin informes, se abstiene. Se guarda en `consulta.modo` y no cuenta como vacío |
+| CU4, ruta de lectura | `GET /api/proyectos/{proyecto}/ruta-lectura`, en `ruta_lectura.py`. El orden lo fija una regla: README, guías, referencia, sin tipo y el informe de estado más reciente; dentro de cada grupo, lo más citado primero. El LLM escribe una frase por paso. Si el LLM falla, la ruta se muestra igual, sin frases |
 
 ## Streaming
 

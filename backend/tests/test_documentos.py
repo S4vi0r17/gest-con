@@ -42,3 +42,16 @@ def test_subir_valida_el_archivo_y_el_proyecto(cliente, entrar):
     assert subir('big-data', 'a.md', b'\xff\xfe').status_code == 400
     assert subir('big-data', 'a.md', b'---\n- no es un diccionario\n---\n# A').status_code == 400
     assert subir('big-data', 'a.md', b'x' * (512 * 1024 + 1)).status_code == 413
+
+
+def test_el_historial_se_escribe_sin_anclas_de_yaml(cliente, entrar, indexado):
+    cliente.post(
+        '/api/documentos',
+        data={'proyecto': 'big-data'},
+        files={'archivo': ('nuevo.md', b'# Nuevo\n\nTexto.')},
+        headers=entrar('maldana'),
+    )
+
+    gitlab = (indexado.carpeta / 'gitlab.yaml').read_text(encoding='utf-8')
+    assert '&id' not in gitlab
+    assert '*id' not in gitlab

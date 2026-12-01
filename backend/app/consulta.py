@@ -7,7 +7,7 @@ from datetime import date
 
 from psycopg.types.json import Jsonb
 
-from . import auditoria, generacion, guardarrail, permisos, recuperacion
+from . import auditoria, generacion, gitlab_simulado, guardarrail, permisos, recuperacion
 from .config import config
 from .db import conexion
 from .indexacion import detectar_idioma
@@ -43,8 +43,11 @@ def flujo(
     proyectos: list[str] | None = None,
     tipos: list[str] | None = None,
     idiomas: list[str] | None = None,
+    modo: str = 'normal',
 ) -> Iterator[tuple[str, dict]]:
-    """Eventos de la consulta: meta, aviso (si hay), token (texto parcial) y final (respuesta validada)."""
+    """Eventos de la consulta: meta, aviso (si hay), token (texto parcial) y final (respuesta validada).
+
+    En modo `estado-proyecto` (CU3) se usan los informes de estado por fecha, sin búsqueda ni umbral."""
     inicio = time.monotonic()
     validar_filtros(usuario, proyectos)
     perfil = permisos.proveedor.usuario(usuario) or {}
@@ -58,8 +61,14 @@ def flujo(
         ids = _ids_de_proyectos(con, autorizados)
         # Un proyecto autorizado puede no estar indexado todavía: se omite
         busqueda = [ids[p] for p in proyectos if p in ids] if proyectos else list(ids.values())
-        resultado = recuperacion.buscar(con, pregunta, busqueda, tipos, idiomas)
-        restringidos = recuperacion.proyectos_restringidos(con, resultado.vector, list(ids.values()))
+        if modo == 'estado-proyecto':
+            enviados, glosario, restringidos = recuperacion.estados(con, busqueda), [], []
+            con_evidencia = bool(enviados)
+        else:
+            resultado = recuperacion.buscar(con, pregunta, busqueda, tipos, idiomas)
+            restringidos = recuperacion.proyectos_restringidos(con, resultado.vector, list(ids.values()))
+            enviados, glosario = resultado.fragmentos[: config().top_k_llm], resultado.glosario
+            con_evidencia = bool(enviados) and resultado.mejor_similitud >= config().umbral_evidencia
     latencias['recuperacion_ms'] = _ms(inicio_recuperacion)
 
     aviso = None
@@ -68,13 +77,11 @@ def flujo(
         aviso = {'proyectos': restringidos, 'mensaje': mensaje}
         yield 'aviso', aviso
 
-    enviados = resultado.fragmentos[: config().top_k_llm]
-    con_evidencia = bool(enviados) and resultado.mejor_similitud >= config().umbral_evidencia
     texto, citadas, invalidas, secretos, tokens = guardarrail.ABSTENCION[idioma], [], 0, 0, (None, None)
 
     if con_evidencia:
         inicio_llm = time.monotonic()
-        generador = generacion.redactar(pregunta, idioma, enviados, resultado.glosario)
+        generador = generacion.redactar(pregunta, idioma, enviados, glosario, modo)
         acumulado, emitido = '', 0
         try:
             while True:
@@ -92,7 +99,7 @@ def flujo(
         except ErrorLLM as error:
             latencias['total_ms'] = _ms(inicio)
             with conexion() as con:
-                _registrar_fallo(con, usuario, pregunta, idioma, latencias, str(error))
+                _registrar_fallo(con, usuario, pregunta, idioma, modo, latencias, str(error))
             raise
         latencias['llm_ms'] = _ms(inicio_llm)
         tokens = (completado.tokens_entrada, completado.tokens_salida)
@@ -110,6 +117,7 @@ def flujo(
             usuario=usuario,
             pregunta=pregunta,
             idioma=idioma,
+            modo=modo,
             filtros={'proyectos': proyectos, 'tipos': tipos, 'idiomas': idiomas},
             latencias=latencias,
             tokens=tokens,
@@ -174,7 +182,7 @@ def _fuente(numero: int, fragmento: dict) -> dict:
         'autor_original': fragmento['autor_original'],
         'ultimo_editor': fragmento['ultimo_editor'],
         'antiguo': dias > config().meses_antiguedad * DIAS_POR_MES,
-        'enlace': f'https://gitlab.simulado/{fragmento["proyecto_ruta"]}/-/blob/main/{fragmento["ruta"]}',
+        'enlace': gitlab_simulado.enlace(fragmento['proyecto_ruta'], fragmento['ruta']),
         'texto': fragmento['texto'],
     }
 
@@ -184,14 +192,15 @@ def _registrar(con, **datos) -> tuple[int, int]:
     usuario_id = permisos.registrar_usuario(con, datos['usuario'])
     latencias = datos['latencias']
     consulta_id = con.execute(
-        """INSERT INTO consulta (usuario_id, texto, idioma, filtros, latencia_ms, latencia_primer_token_ms,
-               latencia_permisos_ms, latencia_recuperacion_ms, latencia_llm_ms, modelo, tokens_entrada,
-               tokens_salida)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+        """INSERT INTO consulta (usuario_id, texto, idioma, modo, filtros, latencia_ms,
+               latencia_primer_token_ms, latencia_permisos_ms, latencia_recuperacion_ms, latencia_llm_ms,
+               modelo, tokens_entrada, tokens_salida)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
         [
             usuario_id,
             datos['pregunta'],
             datos['idioma'],
+            datos['modo'],
             Jsonb(datos['filtros']),
             latencias['total_ms'],
             latencias.get('primer_token_ms'),
@@ -238,17 +247,20 @@ def _registrar(con, **datos) -> tuple[int, int]:
     return consulta_id, respuesta_id
 
 
-def _registrar_fallo(con, usuario: str, pregunta: str, idioma: str, latencias: dict, error: str) -> None:
+def _registrar_fallo(
+    con, usuario: str, pregunta: str, idioma: str, modo: str, latencias: dict, error: str
+) -> None:
     """Una consulta que falló también queda registrada (RNF9), sin respuesta."""
     usuario_id = permisos.registrar_usuario(con, usuario)
     consulta_id = con.execute(
-        """INSERT INTO consulta (usuario_id, texto, idioma, latencia_ms, latencia_permisos_ms,
+        """INSERT INTO consulta (usuario_id, texto, idioma, modo, latencia_ms, latencia_permisos_ms,
                latencia_recuperacion_ms, modelo)
-           VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
         [
             usuario_id,
             pregunta,
             idioma,
+            modo,
             latencias['total_ms'],
             latencias['permisos_ms'],
             latencias['recuperacion_ms'],

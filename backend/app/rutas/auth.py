@@ -14,6 +14,8 @@ from ..permisos import proveedor, registrar_usuario
 
 router = APIRouter(prefix='/api', tags=['sesión'])
 
+ROL_ADMINISTRADOR = 'administrador'
+
 
 class Login(BaseModel):
     usuario: str
@@ -33,6 +35,16 @@ def usuario_actual(authorization: Annotated[str | None, Header()] = None) -> str
 
 
 Usuario = Annotated[str, Depends(usuario_actual)]
+
+
+def administrador_actual(usuario: Usuario) -> str:
+    """El panel y el ciclo SECI son del administrador del conocimiento (roles del diseño)."""
+    if proveedor.usuario(usuario)['rol'] != ROL_ADMINISTRADOR:
+        raise HTTPException(403, 'Esta sección es solo para el administrador del conocimiento.')
+    return usuario
+
+
+Administrador = Annotated[str, Depends(administrador_actual)]
 
 
 def _publico(usuario: str, datos: dict) -> dict:

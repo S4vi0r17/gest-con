@@ -23,6 +23,13 @@ Qué cambia respecto del diseño objetivo y por qué. Cada adaptación se justif
 | Log Tank Service | Tabla de auditoría + registros JSON | Latencia y tokens medibles |
 | RNF10 (sin servicios externos) | Se incumple de forma controlada: se envían fragmentos a Groq | Mitigación: corpus 100 % ficticio, sin datos de Huawei ni de operadoras. En producción, el LLM vuelve a MaaS |
 
+## Funciones
+
+| Diseño | Piloto | Justificación |
+|---|---|---|
+| CU4: el LLM propone el orden de lectura con justificación (diseño, IA) | El orden lo fija una regla (introducción → guías → referencia → estado, y por uso); el LLM solo justifica cada paso | Mismo orden en cada demo y una ruta útil aunque el LLM no responda |
+| Ciclo SECI: un ingeniero completa el borrador | Lo hace el administrador del conocimiento, desde su panel | El panel es solo del administrador; el piloto no tiene un rol de responsable por repositorio |
+
 ## Groq: API gratuita
 
 - Registro en `console.groq.com`, sin tarjeta. La clave (empieza con `gsk_`) va en `LLM_API_KEY` del `.env`.

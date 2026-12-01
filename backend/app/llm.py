@@ -68,6 +68,16 @@ def completar_en_flujo(sistema: str, usuario: str) -> Generator[str, None, Compl
     )
 
 
+def completar(sistema: str, usuario: str) -> Completado:
+    """La respuesta entera, sin streaming: para el borrador y la ruta de lectura."""
+    generador = completar_en_flujo(sistema, usuario)
+    while True:
+        try:
+            next(generador)
+        except StopIteration as fin:
+            return fin.value
+
+
 def _sin_razonamiento(texto: str) -> str:
     """Respaldo: si el modelo razona en voz alta, eso no es parte de la respuesta."""
     return re.sub(r'<think>.*?(</think>|$)', '', texto, flags=re.S)

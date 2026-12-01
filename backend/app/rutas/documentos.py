@@ -1,36 +1,21 @@
 """Documentos: subir un markdown (RF1) y reportarlo como desactualizado (RF5)."""
 
-import re
-import threading
-import unicodedata
 from typing import Annotated
 
 from fastapi import APIRouter, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
-from .. import auditoria, gitlab_simulado
-from ..config import config
+from .. import auditoria, corpus
 from ..db import conexion
-from ..indexacion import leer_encabezado, reindexar
+from ..indexacion import leer_encabezado
 from ..permisos import SinPermiso, proveedor, registrar_usuario
 from .auth import Usuario
 
 router = APIRouter(prefix='/api', tags=['documentos'])
 
-TAMANO_MAXIMO = 512 * 1024
-# Una subida a la vez: escribir el archivo, anotar el historial y reindexar van juntos
-_subiendo = threading.Lock()
-
 
 class Reporte(BaseModel):
     motivo: Annotated[str | None, Field(max_length=500)] = None
-
-
-def nombre_de_archivo(original: str) -> str:
-    """Minúsculas, sin tildes ni espacios: «Guía de Kafka.md» pasa a «guia-de-kafka.md»."""
-    sin_tildes = unicodedata.normalize('NFKD', original).encode('ascii', 'ignore').decode()
-    base = re.sub(r'[^a-z0-9]+', '-', sin_tildes.lower().removesuffix('.md')).strip('-')
-    return f'{base or "documento"}.md'
 
 
 # Sin async: indexar es trabajo pesado y FastAPI lo corre aparte, sin frenar al resto de la API
@@ -41,8 +26,8 @@ def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuari
         raise SinPermiso(proyecto)
     if not (archivo.filename or '').lower().endswith('.md'):
         raise HTTPException(400, 'Solo se aceptan archivos markdown (.md).')
-    contenido = archivo.file.read(TAMANO_MAXIMO + 1)
-    if len(contenido) > TAMANO_MAXIMO:
+    contenido = archivo.file.read(corpus.TAMANO_MAXIMO + 1)
+    if len(contenido) > corpus.TAMANO_MAXIMO:
         raise HTTPException(413, 'El archivo pasa de 512 KB.')
     try:
         texto = contenido.decode('utf-8')
@@ -52,13 +37,9 @@ def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuari
             400, 'El archivo no es un markdown UTF-8 válido o su encabezado YAML tiene errores.'
         ) from error
 
-    nombre = nombre_de_archivo(archivo.filename)
-    with _subiendo:
-        destino = config().corpus_dir / proyecto / nombre
-        nuevo = not destino.exists()
-        destino.write_text(texto, encoding='utf-8')
-        gitlab_simulado.registrar_cambio(f'{proyecto}/{nombre}', usuario)
-        resumen = reindexar(origen='subida')
+    nombre = corpus.nombre_de_archivo(archivo.filename)
+    guardado = corpus.guardar(proyecto, nombre, texto, usuario, origen='subida', reemplazar=True)
+    nuevo = guardado['nuevo']
 
     with conexion() as con:
         documento = con.execute(
@@ -82,7 +63,7 @@ def subir(proyecto: Annotated[str, Form()], archivo: UploadFile, usuario: Usuari
         'estado': documento['estado'],
         'fragmentos': documento['fragmentos'],
         'hallazgos': documento['hallazgos'],
-        'documentos_cambiados': resumen['documentos_cambiados'],
+        'documentos_cambiados': guardado['resumen']['documentos_cambiados'],
     }
 
 

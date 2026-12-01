@@ -12,7 +12,10 @@ SECCIONES = ('proyectos', 'usuarios', 'historial')
 
 
 class _Escritor(yaml.SafeDumper):
-    """Escribe como está el archivo a mano: listas en línea, el resto en bloques."""
+    """Escribe como está el archivo a mano: listas en línea, el resto en bloques y sin anclas `&id`."""
+
+    def ignore_aliases(self, data) -> bool:
+        return True
 
 
 _Escritor.add_representer(
@@ -42,3 +45,8 @@ def registrar_cambio(ruta: str, usuario: str, corpus: Path | None = None) -> Non
     cuerpo = yaml.dump(datos, Dumper=_Escritor, sort_keys=False, allow_unicode=True, default_flow_style=False)
     cuerpo = re.sub(r'\n(?=\S)', '\n\n', cuerpo)  # una línea en blanco entre secciones
     archivo.write_text(f'{comentario}\n{cuerpo}', encoding='utf-8')
+
+
+def enlace(proyecto: str, ruta: str) -> str:
+    """Dirección del documento en GitLab, para abrirlo desde una fuente o la ruta de lectura."""
+    return f'https://gitlab.simulado/{proyecto}/-/blob/main/{ruta}'

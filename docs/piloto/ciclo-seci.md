@@ -20,7 +20,25 @@ Muestra en vivo el ciclo del modelo del E4 (apartado 2.1.4): *una pregunta que e
 - Estructura la pregunta y deja marcadores `[COMPLETAR: …]` donde va el conocimiento del ingeniero.
 - Lo indica el prompt y se valida: si el borrador no tiene marcadores, se muestra una advertencia.
 
+## Cómo quedó implementado
+
+Código en `backend/app/vacios.py`, con el prompt en `generacion.py` y la escritura en `corpus.py`.
+
+| Punto | Implementación |
+|---|---|
+| Quién | El administrador del conocimiento: el ciclo empieza en su panel |
+| Vacío | Respuestas con `con_evidencia = false` en modo normal, agrupadas por texto sin mayúsculas, tildes ni signos. Su `id` es el de la consulta más reciente |
+| Proyecto del documento | Lo elige el administrador al redactar |
+| Encabezado | Lo arma el backend: `estado: borrador`, `tipo: guia`, `tema: [COMPLETAR: tema]` y el idioma de la pregunta |
+| Cuerpo | El LLM escribe en el idioma de la pregunta, con las cinco secciones de la plantilla. Se quita un bloque ``` o un encabezado YAML que agregue por su cuenta |
+| Advertencia | Si el cuerpo no trae ningún `[COMPLETAR`, la pantalla avisa que revise los datos técnicos |
+| Editor | `/borradores/{id}`: markdown a la izquierda, vista previa con los marcadores resaltados a la derecha, cuántos quedan y «Publicar» bloqueado hasta que no quede ninguno |
+| Publicar | Nombre del archivo desde el título; no pisa un documento existente. Escribe el archivo, anota el historial en `gitlab.yaml` y reindexa (`origen = publicacion`), igual que una subida |
+| Después | «Hacer la pregunta de nuevo» abre Preguntar con la misma pregunta |
+
+Publicar escribe en `corpus/`: después de ensayar la demo, ver el [guion](../guias/demo.md).
+
 ## Registro
 
-- Cada paso se registra en la auditoría.
+- Cada paso se registra en la auditoría: `borrador-generado`, `borrador-editado` y `borrador-publicado`.
 - Este flujo es la mejor evidencia de que el prototipo implementa el *modelo de GC* y no solo un chatbot.

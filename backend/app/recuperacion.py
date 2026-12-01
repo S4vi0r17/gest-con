@@ -98,6 +98,17 @@ def buscar(
     )
 
 
+def estados(con, proyectos: list[int]) -> list[dict]:
+    """CU3: fragmentos de los informes de estado vigentes, del más reciente al más antiguo."""
+    filas = con.execute(
+        """SELECT f.id FROM fragmento f JOIN documento d ON d.id = f.documento_id
+           WHERE f.proyecto_id = ANY(%s) AND d.estado = 'vigente' AND d.tipo = 'estado-proyecto'
+           ORDER BY d.fecha_modificacion DESC, d.id, f.orden LIMIT %s""",
+        [proyectos, config().top_k_llm],
+    ).fetchall()
+    return _detalles(con, [fila['id'] for fila in filas], {})
+
+
 def proyectos_restringidos(con, vector: np.ndarray, autorizados: list[int]) -> list[str]:
     """Nombres de proyectos sin permiso con algo parecido a la pregunta. Nunca devuelve contenido (RF6)."""
     filas = con.execute(

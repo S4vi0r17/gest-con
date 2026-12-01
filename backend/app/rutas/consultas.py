@@ -20,6 +20,8 @@ class Pregunta(BaseModel):
     proyectos: list[str] | None = None
     tipos: list[Literal['guia', 'estado-proyecto', 'referencia', 'glosario', 'otro']] | None = None
     idiomas: list[Literal['es', 'en']] | None = None
+    # estado-proyecto: CU3, resume los informes de estado del proyecto, del más reciente al más antiguo
+    modo: Literal['normal', 'estado-proyecto'] = 'normal'
 
 
 def _evento(nombre: str, datos: dict) -> str:
