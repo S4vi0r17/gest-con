@@ -13,8 +13,8 @@ Herramientas del piloto y variables de entorno.
 | Búsqueda léxica | `tsvector` de PostgreSQL con configuración `simple` (sirve para ambos idiomas) + índice GIN |
 | Fusión | Reciprocal Rank Fusion (k = 60) |
 | Idioma | `langdetect`, por fragmento |
-| Markdown | `python-frontmatter` + corte propio por encabezados, que conserva bloques de código y tablas |
-| Secretos | Reglas regex al estilo gitleaks (claves AWS, tokens tipo `glpat-`, `password=`, claves privadas PEM, cadenas de conexión) + entropía. El hallazgo se enmascara antes del embedding |
+| Markdown | Lectura propia del encabezado YAML y corte por encabezados, que conserva bloques de código y tablas |
+| Secretos | Reglas regex al estilo gitleaks: claves AWS, tokens `glpat-`, `password=`, claves privadas PEM y cadenas de conexión. Sin entropía. El hallazgo se enmascara antes del embedding |
 | LLM | SDK `openai` → Groq |
 | Pruebas | `pytest` para las pruebas funcionales y de seguridad; script de evaluación aparte |
 

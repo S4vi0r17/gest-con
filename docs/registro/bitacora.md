@@ -11,4 +11,8 @@ Una línea por avance. Lo más nuevo arriba.
 - Usuarios de prueba: los integrantes del grupo. Repeticiones quitadas entre `alcance.md` y `stack.md`, y entre el README y `docker.md`. README: solo levantar el entorno, con la nota de Windows.
 - Sin webhook: decisión del equipo. GitLab simulado ahora; GitLab CE real queda opcional para la semana 7.
 - Corpus: 21 documentos en 4 proyectos, `corpus/gitlab.yaml` con proyectos, usuarios, permisos e historial, y los 9 casos sembrados ubicados en `docs/piloto/corpus.md`. `test_corpus.py` comprueba su coherencia.
-- Próximo paso: ingesta e indexación (tarea 2): corte por encabezados, idioma, secretos, BGE-M3, upsert por hash y `reindexar`.
+- Indexación (tarea 2): `secretos.py`, `indexacion.py`, `embeddings.py`, `gitlab_simulado.py` y `reindexar`. 34 pruebas en una base aparte, `asistente_test`.
+  - Corrida real con BGE-M3: 21 documentos, 96 fragmentos (63 ES, 33 EN), 1 excluido, 4 hallazgos y 32 términos de glosario. 2 min 23 s con la descarga del modelo; una segunda corrida tarda 4,5 s y no reprocesa nada.
+  - Prueba rápida entre idiomas: «Which port do Kafka clients use?» trae primero `kafka-configuracion.md` (ES); «¿Cómo creo una máquina virtual?» trae `aprovisionamiento-vm.md` (EN).
+  - El modelo ocupa 4,3 GB: la librería baja el `.bin` y el `.safetensors`.
+- Próximo paso: recuperación híbrida, generación con Groq, guardarraíl y `POST /api/consultas` (tarea 3). Hace falta `LLM_API_KEY` en `.env`.

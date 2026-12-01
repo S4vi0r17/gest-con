@@ -1,7 +1,8 @@
 from pathlib import Path
 
-import frontmatter
 import yaml
+
+from app.indexacion import leer_encabezado
 
 CORPUS = Path(__file__).resolve().parents[2] / 'corpus'
 GITLAB = yaml.safe_load((CORPUS / 'gitlab.yaml').read_text(encoding='utf-8'))
@@ -40,7 +41,7 @@ def test_los_permisos_apuntan_a_proyectos_que_existen():
 
 def test_el_encabezado_usa_el_vocabulario_controlado():
     for documento in DOCUMENTOS:
-        encabezado = frontmatter.load(CORPUS / documento).metadata
+        encabezado = leer_encabezado((CORPUS / documento).read_text(encoding='utf-8'))[0]
         if not encabezado:
             continue
         assert encabezado['tipo'] in TIPOS, documento
@@ -51,7 +52,9 @@ def test_el_encabezado_usa_el_vocabulario_controlado():
 
 def test_un_documento_reemplazado_apunta_a_uno_que_existe():
     for documento in DOCUMENTOS:
-        reemplazo = frontmatter.load(CORPUS / documento).metadata.get('reemplazado_por')
+        reemplazo = leer_encabezado((CORPUS / documento).read_text(encoding='utf-8'))[0].get(
+            'reemplazado_por'
+        )
         if reemplazo:
             assert (CORPUS / documento).with_name(reemplazo).exists(), documento
 

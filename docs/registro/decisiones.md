@@ -5,6 +5,14 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **Secretos con reglas explícitas, sin medir entropía.**
+  Motivo: la entropía marca como secreto los IDs de YARN y los hashes. Las 5 reglas cubren los casos del diseño y los sembrados.
+- **El encabezado YAML lo lee una función propia, sin `python-frontmatter`.**
+  Motivo: hace falta la línea donde empieza el cuerpo para ubicar cada hallazgo. Son 10 líneas y una dependencia menos.
+- **Un documento archivado o reemplazado se guarda con su estado y sin fragmentos.**
+  Motivo: no puede recuperarse (RF11), pero el panel sabe que existe y por qué se excluyó.
+- **Las pruebas usan la base `asistente_test`, recreada en cada corrida, y embeddings falsos.**
+  Motivo: no tocan los datos de desarrollo y corren en segundos. La calidad real de la búsqueda la mide la evaluación con BGE-M3.
 - **GitLab simulado con archivos; GitLab CE real en Docker queda como opción si sobra tiempo en la semana 7.**
   Motivo: decisión del equipo. GitLab CE pide unos 4 GB de RAM, tarda en arrancar y suma 2 o 3 días. `ProveedorPermisos` permite agregarlo después sin reescribir.
 - **El historial de cada documento (autor original, último editor y fechas) se simula en `corpus/gitlab.yaml`, no en el encabezado del markdown.**

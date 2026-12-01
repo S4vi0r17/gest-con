@@ -24,6 +24,6 @@ La imagen de la API lleva solo dependencias. El código se monta desde el repo: 
 
 ## Notas
 
-- El modelo de embeddings se descarga una vez a `.cache/` (ignorado por git).
+- El modelo de embeddings se descarga una vez a `.cache/` (≈ 4,3 GB, ignorado por git).
 - La API corre con el usuario `1000:1000`: en Linux, lo que escribe en el repo no queda a nombre de root. En Windows y macOS no importa.
 - Sin migraciones: `schema.sql` usa `IF NOT EXISTS`. Una columna nueva en una tabla existente pide `down -v`.
