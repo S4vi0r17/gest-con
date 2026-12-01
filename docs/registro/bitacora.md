@@ -2,6 +2,18 @@
 
 Una línea por avance. Lo más nuevo arriba.
 
+## Para retomar
+
+Estado al cierre del 2026-11-30. Una sesión nueva empieza aquí y en [tareas](../plan/tareas.md).
+
+- **Funciona de punta a punta:** `docker compose up -d` levanta `db` (PostgreSQL 19 + pgvector), `api` (FastAPI, Python 3.14) y `web` (Svelte en `localhost:5173`). Login simulado, preguntar con streaming y citas, permisos con aviso de acceso restringido, abstención, secretos enmascarados, valorar, reportar y subir markdown. 62 pruebas; `scripts/verificar.sh` en orden.
+- **Hecho:** tareas 1 a 4 y el rediseño completo (sistema Grafito y rosa, marca Convergencia, tema claro y oscuro, animaciones).
+- **Siguiente:** tarea 6: panel del administrador, CU3, CU4 y ciclo SECI. La API ya tiene las tablas (`borrador`, `reporte_obsoleto`, `hallazgo_secreto`, `ejecucion_indexacion`); faltan las rutas `admin`, `vacios`, `borradores` y `proyectos/{id}/ruta-lectura`, y sus pantallas. Usar la skill `nueva-funcion`.
+- **Después:** tarea 7 (pruebas piloto con `evaluar.py`; preguntas redactadas o revisadas por el equipo) y tarea 8 (informe .docx y demo). Los mockups los hace el equipo en Excalidraw.
+- **Antes de usar Groq:** clave en `LLM_API_KEY` del `.env`. Modelo `qwen/qwen3.8-27b`; 8000 tokens por minuto, unas 3 consultas por minuto.
+- **Tropiezos conocidos:** `docker compose restart` no relee el `.env` (usar `up -d`); Node 26 no trae corepack; el `init` de shadcn-svelte se cuelga en Docker (usar `add --yes`); una tabla cambiada pide `docker compose down -v` y reindexar; las capturas se sacan con `scripts/captura.mjs`.
+- **Pendiente del equipo:** [preguntas abiertas](preguntas-abiertas.md).
+
 ## 2026-11-30
 
 - Alcance acordado en [alcance.md](../piloto/alcance.md).
@@ -39,4 +51,7 @@ Una línea por avance. Lo más nuevo arriba.
   - Falta: `Marca.svelte` todavía muestra el §. Cambiarlo por `simbolo-tinta.svg` o la ficha, y la fila «Marca §» de `convenciones/diseno.md`.
   - Falta: correr `uv run scripts/marca.py` sin `FUENTE` después de `pnpm install` en `frontend/`. Esta vez la letra salió de otra copia del mismo paquete (5.3.0).
   - Próximo paso: la cabecera con el símbolo nuevo y capturas en los dos temas.
-- Rediseño terminado. Próximo paso: panel del administrador, CU3, CU4 y ciclo SECI (tarea 6) con el sistema nuevo; después mockups y pruebas piloto.
+- Marca Convergencia (hecha en otra sesión): `identidad/marca.md`, archivos en `identidad/marca/`, íconos web en `frontend/public/` y `scripts/marca.py`.
+  - La cabecera y el login usan el símbolo según el tema (`simbolo-claro.svg` y `simbolo.svg`, que ahora también genera `marca.py`). En el login, grande con el nombre; sin repetirlo en la cabecera.
+  - La página del sistema y su PDF muestran el símbolo en vez del §. `forma-firma` se quitó: quedó sin uso.
+- Rediseño terminado.

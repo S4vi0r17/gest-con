@@ -5,6 +5,8 @@ Las adaptaciones del diseño del E4 al piloto están en [adaptaciones](../piloto
 
 ## 2026-11-30
 
+- **En la interfaz va el símbolo Convergencia sin ficha, según el tema: `simbolo-claro.svg` en claro y `simbolo.svg` en oscuro. `marca.py` los copia a `frontend/public/`.**
+  Motivo: sobre el fondo de la app la ficha sobra; y el contenedor `web` solo ve `frontend/`, así que el símbolo tiene que estar ahí, generado desde la misma geometría.
 - **Símbolo de la marca: Convergencia, en horizontal y con la galleta de M3 Expressive.** La geometría vive en `scripts/marca.py`; los archivos se generan.
   Motivo: elección del equipo entre las pruebas con IA. Cuenta lo propio del proyecto: varios repositorios, una respuesta, solo lo que se puede leer.
 - **El ícono no usa el §.**

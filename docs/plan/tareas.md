@@ -11,15 +11,21 @@ Cada bloque termina funcionando y probado antes de pasar al siguiente: siempre h
 2. [x] Días 2-3: ingesta e indexación (corte, idioma, secretos, BGE-M3, upsert por hash) + comando `reindexar` idempotente + tests.
 3. [x] Días 3-4: recuperación híbrida con filtro de permisos + RRF + glosario + detección de proyectos restringidos + generación con Groq (7 reglas, citas [F#]) + guardarraíl + auditoría. `POST /api/consultas` funcionando de punta a punta.
 4. [x] Días 4-5: frontend Svelte: login simulado, chat con streaming, fuentes, aviso, valorar y reportar, subir markdown.
-5. [ ] En paralelo (equipo): mockups en Excalidraw con [mockups](../piloto/mockups.md).
+5. [ ] En paralelo (equipo): mockups en Excalidraw con [mockups](../piloto/mockups.md). Deben seguir el sistema Grafito y rosa.
+
+## Rediseño (agregado el 2026-11-30)
+
+- [x] Identidad visual con el método de direcciones: brief, investigación, dirección Expresiva y paleta Grafito y rosa ([sistema](../identidad/sistema.html) y su PDF).
+- [x] Stack al día: Python 3.14 con uv, PostgreSQL 19 con pgvector 0.8.7, Node 26.
+- [x] Frontend con shadcn-svelte, tokens semánticos, tema claro y oscuro, y animaciones con CSS.
 
 ## Semana 2: extras, pruebas y documentación
 
-6. [ ] Días 6-7: panel del administrador (indexación, secretos, reportes, métricas, vacíos) + CU3/CU4 + ciclo SECI (borrador → editar → publicar).
+6. [ ] Días 6-7: panel del administrador (indexación, secretos, reportes, métricas, vacíos) + CU3/CU4 + ciclo SECI (borrador → editar → publicar). **Siguiente tarea.** Especificación: [api](../piloto/api.md), [interfaz](../piloto/interfaz.md), [ciclo SECI](../piloto/ciclo-seci.md) y [consulta](../piloto/consulta.md) (modos especiales). Pantallas con el sistema Grafito y rosa ([diseño](../convenciones/diseno.md)).
 7. [ ] Día 8: `pytest` completo (funcionales, seguridad, integración) + conjunto de evaluación + `evaluar.py` + corrida de calibración y corrida final + gráficos.
 8. [ ] Días 9-10: informe .docx del E6 con evidencias reales; pulido visual; README final; ensayo de la demo con el [guion](../guias/demo.md).
    - [x] Marca: símbolo, íconos para web y celular, logos y vista previa ([marca](../identidad/marca.md)).
-   - [ ] Cambiar el § de la cabecera (`Marca.svelte`) por el símbolo nuevo y actualizar `forma-firma` en [diseño](../convenciones/diseno.md).
+   - [x] Cambiar el § de la cabecera (`Marca.svelte`) por el símbolo nuevo y actualizar [diseño](../convenciones/diseno.md). `forma-firma` se quitó: quedó sin uso.
 
 ## Si el tiempo aprieta
 
